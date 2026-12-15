@@ -35,9 +35,11 @@ def test_search_api_returns_bm25_result_and_rejects_other_methods(tmp_path, monk
     database_path = tmp_path / "triquery.db"
     _create_database(database_path)
     monkeypatch.setattr(main, "DATABASE_PATH", database_path)
+    monkeypatch.setattr(main, "_search_index", None)
     client = TestClient(main.app)
 
-    response = client.post("/api/search", json={"query": "password reset", "method": "bm25"})
+    request = {"query": "password reset", "method": "bm25"}
+    response = client.post("/api/search", json=request)
 
     assert response.status_code == 200
     payload = response.json()
@@ -45,6 +47,9 @@ def test_search_api_returns_bm25_result_and_rejects_other_methods(tmp_path, monk
     assert payload["results"][0]["section_id"] == "supabase/auth/passwords#reset-password"
     assert payload["results"][0]["score"] > 0
     assert payload["results"][0]["source_url"].startswith("https://supabase.com/docs/")
+    second_response = client.post("/api/search", json=request)
+    assert second_response.status_code == 200
+    assert main._search_index is not None
     assert client.post("/api/search", json={"query": "x", "method": "dense"}).status_code == 501
 
 
@@ -55,6 +60,7 @@ def test_system_api_reports_corpus_and_database_counts(tmp_path, monkeypatch) ->
     manifest_path.write_text('{"file_count": 357}', encoding="utf-8")
     monkeypatch.setattr(main, "DATABASE_PATH", database_path)
     monkeypatch.setattr(main, "MANIFEST_PATH", manifest_path)
+    monkeypatch.setattr(main, "_search_index", None)
     async def ollama_unreachable() -> bool:
         return False
 

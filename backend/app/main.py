@@ -67,6 +67,23 @@ app = FastAPI(
     description="Local TriQuery API with deterministic BM25 retrieval.",
     version="0.1.0",
 )
+_search_index: BM25Index | None = None
+
+
+def get_search_index() -> BM25Index:
+    """Load the indexed corpus once per process; restart to invalidate the cache."""
+    global _search_index
+    if _search_index is None:
+        if not DATABASE_PATH.is_file():
+            raise FileNotFoundError("search index is missing; run python -m app.ingest")
+        with sqlite3.connect(DATABASE_PATH) as connection:
+            rows = connection.execute(
+                """SELECT c.id, c.section_id, s.heading_path, c.text, c.ord
+                   FROM chunks AS c JOIN sections AS s ON s.id = c.section_id
+                   ORDER BY c.id"""
+            ).fetchall()
+        _search_index = BM25Index(SearchChunk(*row) for row in rows)
+    return _search_index
 
 
 async def ollama_is_reachable() -> bool:
@@ -135,25 +152,17 @@ async def api_search(request: SearchRequest) -> SearchResponse:
                 "dense and hybrid arrive in Phase 4."
             ),
         )
-    if not DATABASE_PATH.is_file():
-        raise HTTPException(
-            status_code=503,
-            detail="Search index is missing; run python -m app.ingest.",
-        )
     started = time.perf_counter()
     try:
         with sqlite3.connect(DATABASE_PATH) as connection:
-            rows = connection.execute(
-                """SELECT c.id, c.section_id, s.heading_path, c.text, c.ord
-                   FROM chunks AS c JOIN sections AS s ON s.id = c.section_id
-                   ORDER BY c.id"""
-            ).fetchall()
             source_urls = dict(
                 connection.execute("SELECT id, source_url FROM sections").fetchall()
             )
+        index = get_search_index()
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     except sqlite3.Error as exc:
         raise HTTPException(status_code=500, detail=f"Could not read search index: {exc}") from exc
-    index = BM25Index(SearchChunk(*row) for row in rows)
     ranked = index.search(request.query, request.k)
     elapsed_ms = (time.perf_counter() - started) * 1000
     return SearchResponse(
