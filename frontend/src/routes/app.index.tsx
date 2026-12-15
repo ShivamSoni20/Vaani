@@ -31,12 +31,16 @@ function AskPage() {
   const [result, setResult] = useState<SearchResponse | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [detectMs, setDetectMs] = useState<number | null>(null);
   const style = detectStyle(query);
 
   async function search(value = query) {
     if (!value.trim()) return;
     setQuery(value);
     setError("");
+    const detectStarted = performance.now();
+    detectStyle(value.trim());
+    setDetectMs(performance.now() - detectStarted);
     setLoading(true);
     try {
       const response = await fetch("/api/search", {
@@ -94,6 +98,50 @@ function AskPage() {
             )}
           </Button>
         </div>
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4">
+          <span className="mr-1 text-xs font-medium text-muted-foreground">Method</span>
+          <button
+            type="button"
+            aria-pressed="true"
+            className="rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground"
+          >
+            BM25
+          </button>
+          <button
+            type="button"
+            disabled
+            title="Available in Phase 4"
+            className="cursor-not-allowed rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground opacity-60"
+          >
+            Dense · Phase 4
+          </button>
+          <button
+            type="button"
+            disabled
+            title="Available in Phase 4"
+            className="cursor-not-allowed rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground opacity-60"
+          >
+            Hybrid · Phase 4
+          </button>
+          <span className="ml-2 text-xs text-muted-foreground">Optional:</span>
+          <button
+            type="button"
+            disabled
+            className="cursor-not-allowed rounded-md border border-border px-2.5 py-1.5 text-xs text-muted-foreground opacity-60"
+          >
+            + Rerank
+          </button>
+          <button
+            type="button"
+            disabled
+            className="cursor-not-allowed rounded-md border border-border px-2.5 py-1.5 text-xs text-muted-foreground opacity-60"
+          >
+            + Translate
+          </button>
+          <span className="basis-full text-xs text-muted-foreground sm:basis-auto">
+            Rerank and translation only if failure data justifies it.
+          </span>
+        </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {examples.map((example) => (
             <button
@@ -123,7 +171,31 @@ function AskPage() {
       {result && (
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <section className="panel p-5">
-            <h2 className="font-semibold">Retrieved sections</h2>
+            <h2 className="font-semibold">
+              Top retrieved section — answer generation arrives in Phase 6
+            </h2>
+            {result.results[0] ? (
+              <div className="mt-4 rounded-lg border border-border p-4">
+                <SectionPath path={result.results[0].heading_path.split(" / ")} />
+                <p className="mt-3 text-sm leading-relaxed">{result.results[0].snippet}</p>
+                <a
+                  className="mt-3 inline-block text-sm text-primary underline"
+                  href={result.results[0].source_url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  [1] Open cited source section
+                </a>
+              </div>
+            ) : (
+              <p className="mt-4 rounded-lg bg-secondary p-4 text-sm text-muted-foreground">
+                No sections matched — keyword search cannot bridge Devanagari to English docs. Dense
+                search arrives in Phase 4.
+              </p>
+            )}
+          </section>
+          <section className="panel p-5">
+            <h2 className="font-semibold">Top 5 retrieved sections</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               BM25 results for <StyledText style={style}>{result.query}</StyledText>
             </p>
@@ -133,7 +205,10 @@ function AskPage() {
                   <li key={row.section_id} className="rounded-lg border border-border p-4">
                     <div className="flex items-start justify-between gap-3">
                       <SectionPath path={row.heading_path.split(" / ")} />
-                      <span className="shrink-0 font-mono text-xs">{row.score.toFixed(3)}</span>
+                      <span className="shrink-0 text-right">
+                        <span className="block font-mono text-xs">{row.score.toFixed(3)}</span>
+                        <span className="text-[10px] text-muted-foreground">BM25 score</span>
+                      </span>
                     </div>
                     <p className="mt-2 text-sm text-muted-foreground">{row.snippet}</p>
                     <a
@@ -149,11 +224,12 @@ function AskPage() {
               </ol>
             ) : (
               <p className="mt-5 rounded-lg bg-secondary p-4 text-sm text-muted-foreground">
-                No lexical matches in the English corpus for this query.
+                No sections matched — keyword search cannot bridge Devanagari to English docs. Dense
+                search arrives in Phase 4.
               </p>
             )}
           </section>
-          <aside className="panel h-fit p-5">
+          <aside className="panel p-5 lg:col-span-2">
             <h2 className="font-semibold">Search details</h2>
             <dl className="mt-4 space-y-3 text-sm">
               <div className="flex justify-between">
@@ -165,13 +241,17 @@ function AskPage() {
                 <dd>{result.results.length}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-muted-foreground">Latency</dt>
+                <dt className="text-muted-foreground">Style detect</dt>
+                <dd>{detectMs === null ? "—" : `${detectMs.toFixed(2)} ms`}</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-muted-foreground">API retrieval</dt>
                 <dd>{result.latency_ms.toFixed(1)} ms</dd>
               </div>
             </dl>
             <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">
-              This is retrieval output, not a generated answer. Hindi can return zero results
-              because the corpus is English and search is lexical.
+              The citation contains the retrieved section snippet. TriQuery does not generate an
+              answer in this phase.
             </p>
           </aside>
         </div>
