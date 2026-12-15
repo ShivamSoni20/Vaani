@@ -2,12 +2,18 @@
 
 import asyncio
 import contextlib
+import json
+import sqlite3
+import time
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+from app.bm25 import BM25Index, SearchChunk
+from app.ingest import DATABASE_PATH, MANIFEST_PATH
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
@@ -27,15 +33,38 @@ class ComponentStatus(BaseModel):
 
 
 class SystemResponse(BaseModel):
-    status: Literal["not-configured"] = "not-configured"
-    hardware: ComponentStatus
-    model: ComponentStatus
-    corpus: ComponentStatus
+    corpus_file_count: int
+    section_count: int
+    chunk_count: int
+    index_present: bool
+    ollama_reachable: bool
+    model_label: str
+
+
+class SearchRequest(BaseModel):
+    query: str = Field(min_length=1)
+    method: str = "bm25"
+    k: int = Field(default=5, ge=1, le=50)
+
+
+class SearchResultModel(BaseModel):
+    section_id: str
+    heading_path: str
+    snippet: str
+    score: float
+    source_url: str
+
+
+class SearchResponse(BaseModel):
+    query: str
+    method: Literal["bm25"]
+    latency_ms: float
+    results: list[SearchResultModel]
 
 
 app = FastAPI(
     title="TriQuery API",
-    description="Backend-only Phase 1 shell; retrieval and model inference are not implemented.",
+    description="Local TriQuery API with deterministic BM25 retrieval.",
     version="0.1.0",
 )
 
@@ -75,11 +104,72 @@ async def health() -> HealthResponse:
 
 @app.get("/api/system", response_model=SystemResponse)
 async def system() -> SystemResponse:
-    not_configured = ComponentStatus()
+    corpus_file_count = 0
+    if MANIFEST_PATH.is_file():
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8-sig"))
+        corpus_file_count = int(manifest.get("file_count", 0))
+    section_count = 0
+    chunk_count = 0
+    index_present = DATABASE_PATH.is_file()
+    if index_present:
+        with sqlite3.connect(DATABASE_PATH) as connection:
+            section_count = connection.execute("SELECT COUNT(*) FROM sections").fetchone()[0]
+            chunk_count = connection.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
     return SystemResponse(
-        hardware=not_configured,
-        model=not_configured,
-        corpus=not_configured,
+        corpus_file_count=corpus_file_count,
+        section_count=section_count,
+        chunk_count=chunk_count,
+        index_present=index_present,
+        ollama_reachable=await ollama_is_reachable(),
+        model_label="Qwen3 4B via Ollama (not configured)",
+    )
+
+
+@app.post("/api/search", response_model=SearchResponse)
+async def api_search(request: SearchRequest) -> SearchResponse:
+    if request.method != "bm25":
+        raise HTTPException(
+            status_code=501,
+            detail=(
+                f"Search method '{request.method}' is not implemented; "
+                "dense and hybrid arrive in Phase 4."
+            ),
+        )
+    if not DATABASE_PATH.is_file():
+        raise HTTPException(
+            status_code=503,
+            detail="Search index is missing; run python -m app.ingest.",
+        )
+    started = time.perf_counter()
+    try:
+        with sqlite3.connect(DATABASE_PATH) as connection:
+            rows = connection.execute(
+                """SELECT c.id, c.section_id, s.heading_path, c.text, c.ord
+                   FROM chunks AS c JOIN sections AS s ON s.id = c.section_id
+                   ORDER BY c.id"""
+            ).fetchall()
+            source_urls = dict(
+                connection.execute("SELECT id, source_url FROM sections").fetchall()
+            )
+    except sqlite3.Error as exc:
+        raise HTTPException(status_code=500, detail=f"Could not read search index: {exc}") from exc
+    index = BM25Index(SearchChunk(*row) for row in rows)
+    ranked = index.search(request.query, request.k)
+    elapsed_ms = (time.perf_counter() - started) * 1000
+    return SearchResponse(
+        query=request.query,
+        method="bm25",
+        latency_ms=elapsed_ms,
+        results=[
+            SearchResultModel(
+                section_id=result.section_id,
+                heading_path=result.heading_path,
+                snippet=result.snippet[:1000],
+                score=result.score,
+                source_url=source_urls[result.section_id],
+            )
+            for result in ranked
+        ],
     )
 
 
