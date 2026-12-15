@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://triquery.local/schemas/question.schema.json",
+  "title": "TriQuery question record",
+  "description": "One language-style variant of one evaluation intent. JSONL files contain one such object per line.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "query_id",
+    "intent_id",
+    "style",
+    "text",
+    "split",
+    "answerable",
+    "gold_section_ids",
+    "written_by"
+  ],
+  "properties": {
+    "query_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for this query variant."
+    },
+    "intent_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier shared by the English, Hindi, and Hinglish variants."
+    },
+    "style": {
+      "type": "string",
+      "enum": ["en", "hi", "hinglish"]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "type": "string",
+      "enum": ["dev", "test"]
+    },
+    "answerable": {
+      "type": "boolean",
+      "description": "Explicit answerability flag; identical across all styles of an intent."
+    },
+    "gold_section_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^supabase/(?:[a-z0-9][a-z0-9_-]*/)*[a-z0-9][a-z0-9_-]*#[a-z0-9][a-z0-9-]*$"
+      }
+    },
+    "written_by": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "const": "EXAMPLE-DO-NOT-USE"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "answerable": {"const": true}
+        },
+        "required": ["answerable"]
+      },
+      "then": {
+        "properties": {
+          "gold_section_ids": {"minItems": 1}
+        }
+      },
+      "else": {
+        "properties": {
+          "gold_section_ids": {"maxItems": 0}
+        }
+      }
+    }
+  ]
+}
+
