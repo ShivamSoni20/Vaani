@@ -25,9 +25,7 @@ SOURCE_URL_BASE = "https://supabase.com/docs/guides/"
 
 HEADING = re.compile(r"^(#{2,3})\s+(.+?)\s*#*\s*$")
 FENCE = re.compile(r"^\s*(```+|~~~+)")
-PARTIAL_TAG = re.compile(
-    r"<\$Partial\s+(?P<attrs>[^>]*)/\s*>", re.IGNORECASE | re.DOTALL
-)
+PARTIAL_TAG = re.compile(r"<\$Partial\s+(?P<attrs>[^>]*)/\s*>", re.IGNORECASE | re.DOTALL)
 PARTIAL_IMPORT = re.compile(
     r"(?m)^\s*import\s+(?:[^\n]*?\s+from\s+)?['\"](?P<path>[^'\"]*_partials/[^'\"]+\.mdx)['\"]"
 )
@@ -232,9 +230,7 @@ def verify_manifest() -> tuple[dict[str, object], list[Path]]:
         entry["path"]: entry for entry in manifest.get("files", [])
     }
     actual_files = sorted(SNAPSHOT_ROOT.rglob("*.mdx"))
-    actual_paths = {
-        path.relative_to(SNAPSHOT_ROOT).as_posix(): path for path in actual_files
-    }
+    actual_paths = {path.relative_to(SNAPSHOT_ROOT).as_posix(): path for path in actual_files}
     errors: list[str] = []
     for relative, entry in expected.items():
         path = actual_paths.get(relative)
@@ -347,6 +343,7 @@ def rebuild_database(pages: list[ParsedPage], chunks: list[Chunk], database_path
     with sqlite3.connect(database_path) as connection:
         connection.executescript(
             """
+            DROP TABLE IF EXISTS embedding_map;
             DROP TABLE IF EXISTS chunks;
             DROP TABLE IF EXISTS sections;
             CREATE TABLE sections (
@@ -390,29 +387,46 @@ def write_sections_list(pages: list[ParsedPage], destination: Path = SECTIONS_PA
     destination.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def run_ingest(list_sections: bool = False) -> dict[str, float | int]:
+def run_ingest(
+    list_sections: bool = False, force_embeddings: bool = False
+) -> dict[str, float | int | str | bool | tuple[int, int]]:
     _, files = verify_manifest()
     pages, chunks = build_records(files)
     sections = _all_sections(pages)
     if list_sections:
         write_sections_list(pages)
     rebuild_database(pages, chunks, DATABASE_PATH)
+    from app.embeddings import build_embeddings
+
+    embedding_stats = build_embeddings(DATABASE_PATH, force=force_embeddings)
     total_tokens = sum(chunk.token_count for chunk in chunks)
     return {
         "pages": len(pages),
         "sections": len(sections),
         "chunks": len(chunks),
         "avg_tokens_per_chunk": total_tokens / len(chunks) if chunks else 0.0,
+        "embedded_chunks": embedding_stats.embedded_chunks,
+        "embeddings_reused": embedding_stats.reused,
+        "embedding_device": embedding_stats.device,
+        "embedding_wall_time_seconds": embedding_stats.wall_time_seconds,
+        "embedding_matrix_shape": embedding_stats.matrix_shape,
+        "embedding_file_size_bytes": embedding_stats.file_size_bytes,
+        "embedding_fingerprint": embedding_stats.fingerprint,
     }
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list-sections", action="store_true")
+    parser.add_argument(
+        "--force-embeddings",
+        action="store_true",
+        help="rebuild embeddings even when the ordered chunk fingerprint matches",
+    )
     args = parser.parse_args(argv)
     try:
-        stats = run_ingest(list_sections=args.list_sections)
-    except (OSError, ValueError, sqlite3.Error, yaml.YAMLError) as exc:
+        stats = run_ingest(list_sections=args.list_sections, force_embeddings=args.force_embeddings)
+    except Exception as exc:
         print(f"ingest failed: {exc}", file=sys.stderr)
         return 1
     print(
@@ -420,9 +434,16 @@ def main(argv: list[str] | None = None) -> int:
         f"pages={stats['pages']} sections={stats['sections']} chunks={stats['chunks']} "
         f"avg_tokens_per_chunk={stats['avg_tokens_per_chunk']:.1f}"
     )
+    print(
+        "Embeddings: "
+        f"chunks={stats['embedded_chunks']} reused={stats['embeddings_reused']} "
+        f"device={stats['embedding_device']} "
+        f"wall_time_seconds={stats['embedding_wall_time_seconds']:.2f} "
+        f"shape={stats['embedding_matrix_shape']} "
+        f"file_size_bytes={stats['embedding_file_size_bytes']}"
+    )
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

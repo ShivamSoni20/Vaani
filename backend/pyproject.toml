@@ -5,13 +5,16 @@ build-backend = "hatchling.build"
 [project]
 name = "triquery-backend"
 version = "0.1.0"
-description = "Phase 1 backend shell for the TriQuery multilingual offline RAG study"
+description = "Local retrieval and evaluation backend for the TriQuery multilingual study"
 requires-python = ">=3.12,<3.14"
 dependencies = [
   "fastapi>=0.115,<1.0",
   "httpx>=0.28,<1.0",
+  "numpy>=2.2,<3.0",
   "pydantic>=2.10,<3.0",
   "PyYAML>=6.0,<7.0",
+  "sentence-transformers>=6.3,<7.0",
+  "torch>=2.2,<3.0",
   "uvicorn[standard]>=0.34,<1.0",
 ]
 
