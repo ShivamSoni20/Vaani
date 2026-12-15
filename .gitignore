@@ -15,9 +15,11 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 frontend/dist/
-data/index/*.npy
-data/index/*.db
+data/index/*
+!data/index/.gitkeep
 !data/index/sections.txt
+results/*
+!results/.gitkeep
 .env
 .env.*
 !.env.example

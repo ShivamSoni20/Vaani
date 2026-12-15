@@ -17,13 +17,29 @@ type Result = {
   score: number;
   source_url: string;
 };
-type SearchResponse = { query: string; method: "bm25"; latency_ms: number; results: Result[] };
+type SearchMethod = "bm25" | "dense" | "hybrid";
+type SearchResponse = {
+  query: string;
+  method: SearchMethod;
+  latency_ms: number;
+  results: Result[];
+};
 
 const examples: { style: Style; query: string }[] = [
   { style: "en", query: "how do I reset a user's password" },
   { style: "hi", query: "यूज़र का पासवर्ड कैसे रीसेट करूँ?" },
   { style: "hing", query: "user ka password reset kaise karu?" },
 ];
+
+function emptyMessage(method: SearchMethod): string {
+  if (method === "bm25") {
+    return "No sections matched — keyword search cannot bridge Devanagari to English docs.";
+  }
+  if (method === "dense") {
+    return "Dense search found no sections for this query. No result is available to cite.";
+  }
+  return "Hybrid search found no sections for this query. No result is available to cite.";
+}
 
 function AskPage() {
   const input = useRef<HTMLTextAreaElement>(null);
@@ -32,9 +48,10 @@ function AskPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [detectMs, setDetectMs] = useState<number | null>(null);
+  const [method, setMethod] = useState<SearchMethod>("bm25");
   const style = detectStyle(query);
 
-  async function search(value = query) {
+  async function search(value = query, selectedMethod: SearchMethod = method) {
     if (!value.trim()) return;
     setQuery(value);
     setError("");
@@ -46,7 +63,7 @@ function AskPage() {
       const response = await fetch("/api/search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: value.trim(), method: "bm25", k: 5 }),
+        body: JSON.stringify({ query: value.trim(), method: selectedMethod, k: 5 }),
       });
       if (!response.ok) {
         const body = await response.json().catch(() => null);
@@ -65,7 +82,7 @@ function AskPage() {
     <div className="space-y-6">
       <PageHeader
         title="Ask"
-        description="Search the local English documentation index with BM25. Answers and model generation arrive in Phase 6."
+        description="Search the local English documentation index. Answer generation arrives in Phase 6."
       />
       <section className="panel p-5">
         <label htmlFor="ask-query" className="text-sm font-medium">
@@ -86,7 +103,7 @@ function AskPage() {
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             Detected style <StyleChip style={style} short />
-            <span className="hidden sm:inline">· BM25 keyword search</span>
+            <span className="hidden sm:inline">· {method.toUpperCase()} retrieval</span>
           </div>
           <Button onClick={() => void search()} disabled={!query.trim() || loading}>
             {loading ? (
@@ -100,29 +117,24 @@ function AskPage() {
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4">
           <span className="mr-1 text-xs font-medium text-muted-foreground">Method</span>
-          <button
-            type="button"
-            aria-pressed="true"
-            className="rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground"
-          >
-            BM25
-          </button>
-          <button
-            type="button"
-            disabled
-            title="Available in Phase 4"
-            className="cursor-not-allowed rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground opacity-60"
-          >
-            Dense · Phase 4
-          </button>
-          <button
-            type="button"
-            disabled
-            title="Available in Phase 4"
-            className="cursor-not-allowed rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground opacity-60"
-          >
-            Hybrid · Phase 4
-          </button>
+          {(["bm25", "dense", "hybrid"] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={method === value}
+              onClick={() => {
+                setMethod(value);
+                if (query.trim()) void search(query, value);
+              }}
+              className={
+                method === value
+                  ? "rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground"
+                  : "rounded-md border border-border px-3 py-1.5 text-xs text-foreground hover:bg-accent"
+              }
+            >
+              {value === "bm25" ? "BM25" : value === "dense" ? "Dense" : "Hybrid"}
+            </button>
+          ))}
           <span className="ml-2 text-xs text-muted-foreground">Optional:</span>
           <button
             type="button"
@@ -189,15 +201,15 @@ function AskPage() {
               </div>
             ) : (
               <p className="mt-4 rounded-lg bg-secondary p-4 text-sm text-muted-foreground">
-                No sections matched — keyword search cannot bridge Devanagari to English docs. Dense
-                search arrives in Phase 4.
+                {emptyMessage(method)}
               </p>
             )}
           </section>
           <section className="panel p-5">
             <h2 className="font-semibold">Top 5 retrieved sections</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              BM25 results for <StyledText style={style}>{result.query}</StyledText>
+              {method.toUpperCase()} results for{" "}
+              <StyledText style={style}>{result.query}</StyledText>
             </p>
             {result.results.length ? (
               <ol className="mt-4 space-y-3">
@@ -207,7 +219,9 @@ function AskPage() {
                       <SectionPath path={row.heading_path.split(" / ")} />
                       <span className="shrink-0 text-right">
                         <span className="block font-mono text-xs">{row.score.toFixed(3)}</span>
-                        <span className="text-[10px] text-muted-foreground">BM25 score</span>
+                        <span className="text-[10px] text-muted-foreground">
+                          {method === "hybrid" ? "RRF score" : `${method.toUpperCase()} score`}
+                        </span>
                       </span>
                     </div>
                     <p className="mt-2 text-sm text-muted-foreground">{row.snippet}</p>
@@ -224,8 +238,7 @@ function AskPage() {
               </ol>
             ) : (
               <p className="mt-5 rounded-lg bg-secondary p-4 text-sm text-muted-foreground">
-                No sections matched — keyword search cannot bridge Devanagari to English docs. Dense
-                search arrives in Phase 4.
+                {emptyMessage(method)}
               </p>
             )}
           </section>
@@ -234,7 +247,7 @@ function AskPage() {
             <dl className="mt-4 space-y-3 text-sm">
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Method</dt>
-                <dd>BM25</dd>
+                <dd>{method.toUpperCase()}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Results</dt>

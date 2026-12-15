@@ -5,6 +5,7 @@ import sqlite3
 from fastapi.testclient import TestClient
 
 from app import main
+from app.dense import DenseHit
 
 
 def _create_database(path) -> None:
@@ -50,7 +51,46 @@ def test_search_api_returns_bm25_result_and_rejects_other_methods(tmp_path, monk
     second_response = client.post("/api/search", json=request)
     assert second_response.status_code == 200
     assert main._search_index is not None
-    assert client.post("/api/search", json={"query": "x", "method": "dense"}).status_code == 501
+    assert client.post("/api/search", json={"query": "x", "method": "unknown"}).status_code == 501
+
+
+def test_dense_and_hybrid_search_api_scores(tmp_path, monkeypatch) -> None:
+    database_path = tmp_path / "triquery.db"
+    _create_database(database_path)
+    monkeypatch.setattr(main, "DATABASE_PATH", database_path)
+    monkeypatch.setattr(main, "_search_index", None)
+    monkeypatch.setattr(main, "_dense_searcher", None)
+
+    class FakeDenseSearcher:
+        def search(self, _query: str, k: int = 5):
+            return [
+                DenseHit(
+                    section_id="supabase/auth/passwords#reset-password",
+                    heading_path="Password-based Auth > Reset password",
+                    snippet="Dense result",
+                    score=0.91,
+                    chunk_id="chunk-1",
+                )
+            ][:k]
+
+    monkeypatch.setattr(main, "get_dense_searcher", lambda: FakeDenseSearcher())
+    client = TestClient(main.app)
+
+    dense_response = client.post("/api/search", json={"query": "reset password", "method": "dense"})
+    assert dense_response.status_code == 200
+    dense_hit = dense_response.json()["results"][0]
+    assert dense_hit["score"] == 0.91
+    assert dense_hit["bm25_score"] is None
+    assert dense_hit["dense_score"] == 0.91
+
+    hybrid_response = client.post(
+        "/api/search", json={"query": "reset password", "method": "hybrid"}
+    )
+    assert hybrid_response.status_code == 200
+    hybrid_hit = hybrid_response.json()["results"][0]
+    assert hybrid_hit["score"] > 0
+    assert hybrid_hit["bm25_score"] > 0
+    assert hybrid_hit["dense_score"] == 0.91
 
 
 def test_system_api_reports_corpus_and_database_counts(tmp_path, monkeypatch) -> None:
@@ -61,6 +101,7 @@ def test_system_api_reports_corpus_and_database_counts(tmp_path, monkeypatch) ->
     monkeypatch.setattr(main, "DATABASE_PATH", database_path)
     monkeypatch.setattr(main, "MANIFEST_PATH", manifest_path)
     monkeypatch.setattr(main, "_search_index", None)
+
     async def ollama_unreachable() -> bool:
         return False
 
@@ -78,4 +119,3 @@ def test_system_api_reports_corpus_and_database_counts(tmp_path, monkeypatch) ->
         "ollama_reachable": False,
         "model_label": "Qwen3 4B via Ollama (not configured)",
     }
-
