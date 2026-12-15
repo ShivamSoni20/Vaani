@@ -1,6 +1,7 @@
 """FastAPI application for the TriQuery Phase 1 backend shell."""
 
 import asyncio
+import contextlib
 from pathlib import Path
 from typing import Literal
 
@@ -40,17 +41,31 @@ app = FastAPI(
 
 
 async def ollama_is_reachable() -> bool:
-    """Perform a bounded, real TCP reachability check against local Ollama."""
+    """Perform a bounded request to the local Ollama tags endpoint."""
+    writer: asyncio.StreamWriter | None = None
     try:
-        _, writer = await asyncio.wait_for(
+        reader, writer = await asyncio.wait_for(
             asyncio.open_connection(OLLAMA_HOST, OLLAMA_PORT),
             timeout=OLLAMA_TIMEOUT_SECONDS,
         )
+        writer.write(
+            b"GET /api/tags HTTP/1.1\r\n"
+            b"Host: 127.0.0.1:11434\r\n"
+            b"Connection: close\r\n\r\n"
+        )
+        await asyncio.wait_for(writer.drain(), timeout=OLLAMA_TIMEOUT_SECONDS)
+        status_line = await asyncio.wait_for(
+            reader.readline(),
+            timeout=OLLAMA_TIMEOUT_SECONDS,
+        )
+        return status_line.startswith((b"HTTP/1.1 200", b"HTTP/1.0 200"))
     except (TimeoutError, OSError):
         return False
-    writer.close()
-    await writer.wait_closed()
-    return True
+    finally:
+        if writer is not None:
+            writer.close()
+            with contextlib.suppress(OSError):
+                await writer.wait_closed()
 
 
 @app.get("/api/health", response_model=HealthResponse)

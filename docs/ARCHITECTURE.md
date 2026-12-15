@@ -8,7 +8,7 @@ This document records the decided architecture and current implementation bounda
 |---|---|---|---|
 | Runtime | Python 3.12 with uv | Fast, reproducible environment and lockfile workflow. | Phase 1 scaffold; local verification used Python 3.13 and pip because uv is unavailable. |
 | API | FastAPI, Pydantic v2, Uvicorn | Typed contracts, OpenAPI, and a lightweight local server. | Phase 1 stub. |
-| HTTP client | httpx | Async localhost health checks and later Ollama communication. | Phase 1 health check only. |
+| HTTP client | httpx | Planned async communication with the local Ollama API. | Declared in Phase 1; model communication is not built yet. |
 | Metadata | SQLite from the Python standard library | Zero infrastructure and easy inspection. | Phase 3 - not built yet. |
 | Vector search | NumPy exact cosine over cached `.npy` embeddings | Deterministic and sufficient for a corpus of a few thousand sections. | Phase 4 - not built yet. |
 | Keyword search | Custom BM25 | Full control over code, Devanagari, and Hinglish tokenisation. | Phase 3 - not built yet. |
