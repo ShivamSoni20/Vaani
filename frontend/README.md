@@ -1,6 +1,15 @@
-# Frontend placeholder
+# TriQuery frontend
 
-The TriQuery user interface is being built separately in Lovable. No React, Vite, Tailwind, landing-page, or dashboard code belongs in the revised Phase 1 scope.
+Static React single-page application built with Vite, TypeScript, Tailwind CSS, and TanStack Router. Fonts are bundled locally with Fontsource.
 
-A later integration phase may place the exported static build in `frontend/dist`, which the FastAPI application is already prepared to serve at `/`.
+## Commands
+
+```powershell
+pnpm install
+pnpm dev
+pnpm build
+pnpm test
+```
+
+The Vite development server proxies `/api` to the local FastAPI server at `http://127.0.0.1:8000`. Production files are generated in `frontend/dist`; FastAPI serves that directory at `/` and provides SPA fallback for app routes. Ask and System use the real local API. Compare, Lab, Evals, Failures, and Dataset remain labelled sample-data screens.
 

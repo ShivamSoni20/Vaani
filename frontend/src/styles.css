@@ -1,0 +1,251 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/noto-sans-devanagari";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme {
+  --shadow-soft: 0 1px 2px oklch(0.2 0.01 80 / 0.04), 0 10px 28px -16px oklch(0.2 0.01 80 / 0.14);
+}
+
+@theme inline {
+  --font-sans:
+    "Inter Variable", "Noto Sans Devanagari Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-deva: "Noto Sans Devanagari Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+  --color-en: var(--en);
+  --color-hi: var(--hi);
+  --color-hing: var(--hing);
+  --color-en-ink: var(--en-ink);
+  --color-hi-ink: var(--hi-ink);
+  --color-hing-ink: var(--hing-ink);
+  --color-success: var(--success);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.875rem;
+  /* Warm ivory #FAF8F4, ink #14161A, border #E8E2D9, muted text #5C6470 */
+  --background: oklch(0.979 0.006 85);
+  --foreground: oklch(0.2 0.008 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.008 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.008 265);
+  --primary: oklch(0.2 0.008 265);
+  --primary-foreground: oklch(0.979 0.006 85);
+  --secondary: oklch(0.955 0.008 85);
+  --secondary-foreground: oklch(0.2 0.008 265);
+  --muted: oklch(0.955 0.008 85);
+  --muted-foreground: oklch(0.497 0.022 257);
+  --accent: oklch(0.94 0.011 85);
+  --accent-foreground: oklch(0.2 0.008 265);
+  --destructive: oklch(0.53 0.2 27);
+  --destructive-foreground: oklch(0.984 0.003 85);
+  --success: oklch(0.5 0.13 152);
+  --border: oklch(0.912 0.013 80);
+  --input: oklch(0.912 0.013 80);
+  --ring: oklch(0.511 0.262 276.966);
+  /* Language colours: English indigo #4F46E5, Hindi teal #0F766E, Hinglish amber #D97706 */
+  --en: oklch(0.511 0.262 276.966);
+  --hi: oklch(0.511 0.096 186.391);
+  --hing: oklch(0.666 0.179 58.318);
+  --en-ink: oklch(0.457 0.24 277.023);
+  --hi-ink: oklch(0.437 0.078 188.216);
+  --hing-ink: oklch(0.5 0.15 50);
+  --chart-1: var(--en);
+  --chart-2: var(--hi);
+  --chart-3: var(--hing);
+  --chart-4: oklch(0.5 0.13 152);
+  --chart-5: oklch(0.53 0.2 27);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.2 0.008 265);
+  --sidebar-primary: oklch(0.2 0.008 265);
+  --sidebar-primary-foreground: oklch(0.979 0.006 85);
+  --sidebar-accent: oklch(0.94 0.011 85);
+  --sidebar-accent-foreground: oklch(0.2 0.008 265);
+  --sidebar-border: oklch(0.912 0.013 80);
+  --sidebar-ring: oklch(0.511 0.262 276.966);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.17 0.006 75);
+  --foreground: oklch(0.95 0.006 85);
+  --card: oklch(0.212 0.006 75);
+  --card-foreground: oklch(0.95 0.006 85);
+  --popover: oklch(0.212 0.006 75);
+  --popover-foreground: oklch(0.95 0.006 85);
+  --primary: oklch(0.95 0.006 85);
+  --primary-foreground: oklch(0.17 0.006 75);
+  --secondary: oklch(0.255 0.007 75);
+  --secondary-foreground: oklch(0.95 0.006 85);
+  --muted: oklch(0.255 0.007 75);
+  --muted-foreground: oklch(0.73 0.012 80);
+  --accent: oklch(0.28 0.008 75);
+  --accent-foreground: oklch(0.95 0.006 85);
+  --destructive: oklch(0.7 0.18 24);
+  --destructive-foreground: oklch(0.17 0.006 75);
+  --success: oklch(0.76 0.15 155);
+  --border: oklch(0.31 0.008 75);
+  --input: oklch(0.31 0.008 75);
+  --ring: oklch(0.673 0.182 276.935);
+  --en: oklch(0.673 0.182 276.935);
+  --hi: oklch(0.72 0.13 183);
+  --hing: oklch(0.8 0.17 78);
+  --en-ink: oklch(0.76 0.13 277);
+  --hi-ink: oklch(0.8 0.12 183);
+  --hing-ink: oklch(0.84 0.15 82);
+  --chart-1: var(--en);
+  --chart-2: var(--hi);
+  --chart-3: var(--hing);
+  --chart-4: oklch(0.76 0.15 155);
+  --chart-5: oklch(0.7 0.18 24);
+  --sidebar: oklch(0.212 0.006 75);
+  --sidebar-foreground: oklch(0.95 0.006 85);
+  --sidebar-primary: oklch(0.95 0.006 85);
+  --sidebar-primary-foreground: oklch(0.17 0.006 75);
+  --sidebar-accent: oklch(0.28 0.008 75);
+  --sidebar-accent-foreground: oklch(0.95 0.006 85);
+  --sidebar-border: oklch(0.31 0.008 75);
+  --sidebar-ring: oklch(0.673 0.182 276.935);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss03";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* White card on ivory: 16px radius, hairline border, the one soft shadow level. */
+@utility panel {
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility rise {
+  animation: tq-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes tq-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Landing sections ease in as they scroll into view, only where the browser supports it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: tq-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
