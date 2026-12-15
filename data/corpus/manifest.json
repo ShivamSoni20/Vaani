@@ -1,0 +1,1816 @@
+{
+  "source_repo_url": "https://github.com/supabase/supabase",
+  "commit_sha": "a6d1df9993087678d00a6a8862339982001b8a05",
+  "snapshot_date": "2026-12-15",
+  "license": {
+    "name": "Apache License 2.0",
+    "copyright_line": "Copyright 2024 Supabase"
+  },
+  "included_path_patterns": [
+    "apps/docs/content/guides/auth/**/*.mdx",
+    "apps/docs/content/guides/database/**/*.mdx",
+    "apps/docs/content/guides/storage/**/*.mdx",
+    "apps/docs/content/guides/functions/**/*.mdx",
+    "apps/docs/content/_partials/**/*.mdx"
+  ],
+  "file_count": 357,
+  "total_bytes": 2554076,
+  "statistics": {
+    "files_per_area": {
+      "auth": 89,
+      "database": 95,
+      "storage": 49,
+      "functions": 57,
+      "partials": 67
+    },
+    "mdx_files_importing_partials": 0,
+    "mdx_files_referencing_images": 64
+  },
+  "files": [
+    {
+      "path": "apps/docs/content/_partials/_fixtures/hyphenated-variables.mdx",
+      "bytes": 74,
+      "sha256": "7729b53f39eacaa23b8b55cd4cd516373421271a8417b2de9318519475cb6c19"
+    },
+    {
+      "path": "apps/docs/content/_partials/_fixtures/multiple-variables.mdx",
+      "bytes": 61,
+      "sha256": "bf604f3a7cef59782b138a7ea52cb91b6bb924b49c0f2e889c64516bfb4f9fbe"
+    },
+    {
+      "path": "apps/docs/content/_partials/_fixtures/nested1.mdx",
+      "bytes": 96,
+      "sha256": "069862aabe07f420dc4ed2b565581e3bf1516b41e1e363175abfe31c2cf91d3d"
+    },
+    {
+      "path": "apps/docs/content/_partials/_fixtures/nested2.mdx",
+      "bytes": 26,
+      "sha256": "81fd1b1dbb1cb43b04a693314bfd39ce6a89de35989a377e4e25c9afb8d237ff"
+    },
+    {
+      "path": "apps/docs/content/_partials/_fixtures/test.mdx",
+      "bytes": 696,
+      "sha256": "f4279228cc009d3cc07f660b60ae194ebd53e6c35056d9697aa0d503bf42c383"
+    },
+    {
+      "path": "apps/docs/content/_partials/_fixtures/variables.mdx",
+      "bytes": 44,
+      "sha256": "d611c5047750e28560abbd44115c83983d0ee6461f0750379fb1457bf5c423f1"
+    },
+    {
+      "path": "apps/docs/content/_partials/access-control/scoped_pat_mcp_tools.mdx",
+      "bytes": 6479,
+      "sha256": "9dc66dac6afb25088af747ceada81340fc4f76649470c130adf7670802876d4c"
+    },
+    {
+      "path": "apps/docs/content/_partials/access-control/scoped_pat_permissions.mdx",
+      "bytes": 43260,
+      "sha256": "9c1823e636a0b3fe710c390d31504dd6ab1ddd8cf9a603dfea48f3e6386034db"
+    },
+    {
+      "path": "apps/docs/content/_partials/ai/quickstart_hf_deployment.mdx",
+      "bytes": 329,
+      "sha256": "76d6051450c7d4a35c1032580cbb317b42900c1b570d59ef3e60e4bf4dc58db1"
+    },
+    {
+      "path": "apps/docs/content/_partials/api_keys_deprecation.mdx",
+      "bytes": 685,
+      "sha256": "956e5b6fba20b8fc6305d9ae4a693c9a6d564b5853bb061031ccd90d48f51722"
+    },
+    {
+      "path": "apps/docs/content/_partials/api_rate_limits.mdx",
+      "bytes": 6638,
+      "sha256": "ef0477c53e4e6074f865f516d8b1a7cb8764320932b7dfcdead5d5829b85e9e6"
+    },
+    {
+      "path": "apps/docs/content/_partials/api_settings.mdx",
+      "bytes": 612,
+      "sha256": "4f460359846116411f7f3b9a789cc1313e90d74dd1c7449c38dd28aa2e7b539a"
+    },
+    {
+      "path": "apps/docs/content/_partials/auth_methods.mdx",
+      "bytes": 1882,
+      "sha256": "2d18291fc5c88bd55dcf737257198c81cc5bc8f5b078adc40cc2ec30c64adb28"
+    },
+    {
+      "path": "apps/docs/content/_partials/auth_rate_limits.mdx",
+      "bytes": 6578,
+      "sha256": "0cf6afd14c7dc8ddbef1a485402b5df9eae3563710f8d43804a2091a9e4ca768"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/exceeding_usage_quotas.mdx",
+      "bytes": 512,
+      "sha256": "c40b7c94a0b24f6b9f22e4b301bd958ab9c3dc76c5d72b6406de7991ea41bf7b"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_branching.mdx",
+      "bytes": 180,
+      "sha256": "649691026f5819f479cfff9332bc7e1394fcd61736ea3dc0968b067818a002a2"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_custom_domains.mdx",
+      "bytes": 166,
+      "sha256": "f629e1778e01b923d70d650111fc5b3bc95b5aba21a4d9aacb917b7664fa8a32"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_edge_functions.mdx",
+      "bytes": 580,
+      "sha256": "43703f8f677ac3ef3151a4d37c1256844b8e6c3b71200fa226341e340bee7d50"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_ipv4.mdx",
+      "bytes": 147,
+      "sha256": "5528ed0c75809f55d02bbb6cf7685664ec00f5c994f719b2d93b037ee22c873d"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_logs_ingest.mdx",
+      "bytes": 616,
+      "sha256": "fdcefd603551c87e42f2446a33a8b088894b913c2f3d120f1253e6bc8b11bbc8"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_logs_query.mdx",
+      "bytes": 442,
+      "sha256": "7c1a7c3b6d56e9d3db5d4de7ef6827fd99935ed059bb9e76107f694204f93a38"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_mau_sso.mdx",
+      "bytes": 301,
+      "sha256": "8dd837cba7f784742066627ae1ecbba644b5c742be0737e0d503ec86afb4a87b"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_mau_third_party.mdx",
+      "bytes": 327,
+      "sha256": "c683f29180a1ec19179703bf01ed1a4fb3d85240ea23849fcb944828e8126df0"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_mau.mdx",
+      "bytes": 110,
+      "sha256": "083b0f95a5777adfb13bf1ba4786607bbac085bc173d5914b0baf2531eb5a0d5"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_mfa_phone.mdx",
+      "bytes": 793,
+      "sha256": "b163f2492ea1464055fd844f6b38e45fd691687a6d4f5527d8ed0483503da056"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_pipelines.mdx",
+      "bytes": 654,
+      "sha256": "7a71e070f89baa1f7f7575d7b40b88ece3f209ca8b35ce3a39c650925efdc4fe"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_pitr.mdx",
+      "bytes": 815,
+      "sha256": "07d2dc589277370e52af795e437972c1d2cbab3fb467f7dc65e87aa20663a4af"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_realtime_connections.mdx",
+      "bytes": 576,
+      "sha256": "0035c464f955ea99bda4bd6f938c2af540c17c2cc82ab4c1e6b8877cfbe03924"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_realtime_messages.mdx",
+      "bytes": 580,
+      "sha256": "585e006fee32ffe9a92a15606fd15b3cf4ce74ea775b6621a744181330b7266b"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_storage_image_transformations.mdx",
+      "bytes": 763,
+      "sha256": "d261b4227d0ab4fc882027d87d6b86f548628db65f30cdf95f62deb41e4ffe5f"
+    },
+    {
+      "path": "apps/docs/content/_partials/billing/pricing/pricing_storage_size.mdx",
+      "bytes": 797,
+      "sha256": "ccfabe6d7a2a02cbf8d40ddee9b46be9d563bf445780506a11dd3f246d2300a1"
+    },
+    {
+      "path": "apps/docs/content/_partials/cost_warning.mdx",
+      "bytes": 486,
+      "sha256": "b71346d5417c7502b6febb1099364dd9286dc7b8ac65f8d1a74d0a9c8160060e"
+    },
+    {
+      "path": "apps/docs/content/_partials/create_client_snippet.mdx",
+      "bytes": 429,
+      "sha256": "13d9c14d8ede9aa6c3e9d26c83b875ffb0c4f26430be838ed68df2fca5fd87d0"
+    },
+    {
+      "path": "apps/docs/content/_partials/custom_oauth_providers_note.mdx",
+      "bytes": 223,
+      "sha256": "ab7e0ed150933ac3104dc79da6a8ccd4522de1ca368063bdd9231047d64cd765"
+    },
+    {
+      "path": "apps/docs/content/_partials/database_setup.mdx",
+      "bytes": 856,
+      "sha256": "52e35363020fd842876037bd4b5f4651dcaafa37b8750c075b0ff89080e1e974"
+    },
+    {
+      "path": "apps/docs/content/_partials/db_pre_request_warning.mdx",
+      "bytes": 1486,
+      "sha256": "30926d259cf78b8ffab5f8a67a5c57167bff08355c9d80185f2414577eb5951d"
+    },
+    {
+      "path": "apps/docs/content/_partials/diff_engine_check.mdx",
+      "bytes": 428,
+      "sha256": "d09e5693422824ca75970a06a12cfd1612532bc7d21b76b432cedcada707b5ec"
+    },
+    {
+      "path": "apps/docs/content/_partials/get_session_warning.mdx",
+      "bytes": 537,
+      "sha256": "57bdfb8116462d01b386776ce510eb2eac89f17b655f0e6d4c20d10762c8df33"
+    },
+    {
+      "path": "apps/docs/content/_partials/kotlin_project_setup.mdx",
+      "bytes": 1535,
+      "sha256": "7bdb8113cc8af07aec563371ea52c5d97b68a944cbfc24c2c07d3bdc29fb6161"
+    },
+    {
+      "path": "apps/docs/content/_partials/managed_schemas_diff_capture.mdx",
+      "bytes": 694,
+      "sha256": "993e9c74518d76bc5015f7f435f3017a4afe67e9e45984eda46ae957be0afdbf"
+    },
+    {
+      "path": "apps/docs/content/_partials/mcp_postgres_config.mdx",
+      "bytes": 2170,
+      "sha256": "cacd19bc88a2eccb7ae900f4c4b7a13c66638cc2a749f72b2f0a5b1eec51f902"
+    },
+    {
+      "path": "apps/docs/content/_partials/metrics_access.mdx",
+      "bytes": 3831,
+      "sha256": "4be0dd02e2e6d6faa7939342a0b39ca2c55392e80de234423ae7104134c97e4f"
+    },
+    {
+      "path": "apps/docs/content/_partials/migration_warnings.mdx",
+      "bytes": 669,
+      "sha256": "c2fa9a686f945b635ca3f01fcbc042afa74bec648259c119982807157fc42d42"
+    },
+    {
+      "path": "apps/docs/content/_partials/monitoring_agent_output.mdx",
+      "bytes": 383,
+      "sha256": "15c9990cc59230ee7aff363831e8f7ec5bb7c4184c4225782565dd62e5b2895a"
+    },
+    {
+      "path": "apps/docs/content/_partials/oauth_pkce_flow.mdx",
+      "bytes": 12432,
+      "sha256": "190c9d58a50a6d8f84bca9653368476f039ae30595f7f7182091567cffd03acf"
+    },
+    {
+      "path": "apps/docs/content/_partials/pg_net_queued_key.mdx",
+      "bytes": 317,
+      "sha256": "b1c5d474b1ec580a9a8a157170fd8f5491fe4befe93b106311e8aa3f77cd8e81"
+    },
+    {
+      "path": "apps/docs/content/_partials/pipelines-public-alpha.mdx",
+      "bytes": 188,
+      "sha256": "d0d9ceddadfd98f7fa4de550eebca07ddb04aa3e6d43a7ec1f186062175eba41"
+    },
+    {
+      "path": "apps/docs/content/_partials/pipelines-replication-unsupported.mdx",
+      "bytes": 155,
+      "sha256": "8414a96131e125d17de6adf1ff4323f6d8508dead7adb72499733a0ab1aefe54"
+    },
+    {
+      "path": "apps/docs/content/_partials/pipelines-table-names.mdx",
+      "bytes": 504,
+      "sha256": "f05d09ee432428b5d261cf3a51b582b419cd30d352b56b1a03ade98709f5f2dd"
+    },
+    {
+      "path": "apps/docs/content/_partials/postgres_installation.mdx",
+      "bytes": 3130,
+      "sha256": "333d5ed3bec2c354aa3ba7dea6b0647592dba92e6357c0360593ff610d7893fc"
+    },
+    {
+      "path": "apps/docs/content/_partials/product_management_sql_template.mdx",
+      "bytes": 949,
+      "sha256": "b85806a5f717ba10c1a966771794b1457a132a72cefbbae87e5a42ccd8dbbd29"
+    },
+    {
+      "path": "apps/docs/content/_partials/project_setup.mdx",
+      "bytes": 1798,
+      "sha256": "2959fa8377d621c301b347685fb2b14e74e7aa4a9f4817cb796533a783aaa07e"
+    },
+    {
+      "path": "apps/docs/content/_partials/providers.mdx",
+      "bytes": 434,
+      "sha256": "8bad4db10c9f1f17871bf510a6b4861d62ae2c4813f5c8aabce72cdd51ea52aa"
+    },
+    {
+      "path": "apps/docs/content/_partials/quickstart_ai_tooling.mdx",
+      "bytes": 1037,
+      "sha256": "a4c49b060244c9b33c4b5a672debec6f8dc8e95af50bd2f26e736f35910ed60c"
+    },
+    {
+      "path": "apps/docs/content/_partials/quickstart_connection_string.mdx",
+      "bytes": 1668,
+      "sha256": "f12b017231b30e941e232d13945917567ad100b91ed1409c35732f9d85aab7dd"
+    },
+    {
+      "path": "apps/docs/content/_partials/quickstart_create_project.mdx",
+      "bytes": 451,
+      "sha256": "bfb03a2039947dd953d2bc05390cc9f599f9fd64df9b7244384065d7eaeff88b"
+    },
+    {
+      "path": "apps/docs/content/_partials/quickstart_db_setup.mdx",
+      "bytes": 2908,
+      "sha256": "79694a953e4c5d4b14054ee34554c299043a3432224da37a5b7ba25b852b7e19"
+    },
+    {
+      "path": "apps/docs/content/_partials/quickstart_going_to_production.mdx",
+      "bytes": 664,
+      "sha256": "fafd8acf07a8d884e35b54021e263f132541ebb559fac9600e56b91ed4d9b249"
+    },
+    {
+      "path": "apps/docs/content/_partials/quickstart_intro.mdx",
+      "bytes": 682,
+      "sha256": "9dffa09b8d9b6d61d5c8b050f1b77fd0b7217eda10db59e87310eeb20598336a"
+    },
+    {
+      "path": "apps/docs/content/_partials/quickstart_mobile_env_note.mdx",
+      "bytes": 563,
+      "sha256": "e36d842e7a229ed0ffa3d29d9d570d9e6fb1b8c5e6e2641a4e8e7c95aa9687fd"
+    },
+    {
+      "path": "apps/docs/content/_partials/restore-manual-configurations-non-clone.mdx",
+      "bytes": 220,
+      "sha256": "a11198bcb4c6bb52b517363576bd1dcadd192ef035100cd0cd951098a04bc183"
+    },
+    {
+      "path": "apps/docs/content/_partials/restore-manual-configurations.mdx",
+      "bytes": 965,
+      "sha256": "6cd59bedac480b6002341b8d1d9ccc0865c16a0a76e5b04cf0d2b825458eee8b"
+    },
+    {
+      "path": "apps/docs/content/_partials/social_provider_settings_supabase.mdx",
+      "bytes": 455,
+      "sha256": "9e20db0cdccf7a62e07b97b304a2326be898f6acbb0345489eecb135946a7388"
+    },
+    {
+      "path": "apps/docs/content/_partials/social_provider_setup.mdx",
+      "bytes": 1081,
+      "sha256": "f22c7bda8f8ff86a86a1c20ebcfb367dea8acdcfbec621752b2336a174e1508c"
+    },
+    {
+      "path": "apps/docs/content/_partials/uiLibCta.mdx",
+      "bytes": 313,
+      "sha256": "54adc36f2453ffc8c92b0acb0ad83e6b75092c455d9205df449d67859e9d6440"
+    },
+    {
+      "path": "apps/docs/content/_partials/universal_links_apple.mdx",
+      "bytes": 1678,
+      "sha256": "522905118f58413a57dea766315e4facfa887278ff93a1ebc435cd57b1229ed2"
+    },
+    {
+      "path": "apps/docs/content/_partials/user_management_quickstart_sql_template.mdx",
+      "bytes": 2408,
+      "sha256": "c1262e037df5b1afb8bf4ca157296b0b5e4dcb97704aa07eb57c1fbc958182e5"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/_flow-template.mdx",
+      "bytes": 1586,
+      "sha256": "badece744dbe905cc8925b60a01e2034a940b30eea15ce499c3c7c673d68be72"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/architecture.mdx",
+      "bytes": 5207,
+      "sha256": "f3257f618acb06db239bdf211e09fee3076f16d66dfd864b896fc3050404363f"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/audit-logs.mdx",
+      "bytes": 4170,
+      "sha256": "5b7327db8110c87964b772560fff89e6dafeac2290db9743676a7068318fae95"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-anonymous.mdx",
+      "bytes": 6076,
+      "sha256": "74faff3342df8330fd92cb8294ee8f1291f61e2bb28a08bc303d2039e86185ce"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-anonymous/access-control.mdx",
+      "bytes": 4160,
+      "sha256": "0204ec01d9c5598e57421ec26830ec59f1a69d6a4ffe4eda0e99285a88e6d509"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-anonymous/convert.mdx",
+      "bytes": 9808,
+      "sha256": "2b2305c3240726cc8db27f08d86c2089e620c4a5c7f982070595f8ac6b8045c9"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-captcha.mdx",
+      "bytes": 6167,
+      "sha256": "150805ef1e3b65c1f4943d128945cad69c21d46c856477a25c7d35cc88594280"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-email-passwordless.mdx",
+      "bytes": 13245,
+      "sha256": "3e54e78ba068a9ebc275e341f96255918fe61f2384a1ee2f6609f99b53fc2c5c"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-email-templates.mdx",
+      "bytes": 19185,
+      "sha256": "72bdb9705ae3ef7bb53ebd9cf4a6d19a9c334357283c588d040c71f513534e24"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-hooks.mdx",
+      "bytes": 20198,
+      "sha256": "c9db51be578e79cfac03cbc9d284a1b5ca5d658397804aae7e798d1377aabd5b"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-hooks/before-user-created-hook.mdx",
+      "bytes": 24333,
+      "sha256": "eeb16cbc7720377e2dfe13766c138661760026f035eb44a196cc861ada00667c"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-hooks/custom-access-token-hook.mdx",
+      "bytes": 15221,
+      "sha256": "d07b4f07f2b2c56f7bd8f1f57493f2eb8e452bb82cadcfa86827048e40ec36e1"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-hooks/mfa-verification-hook.mdx",
+      "bytes": 5876,
+      "sha256": "8d3885f754b783de0021139e4a43e046e19fbbf7aeaf44acc3076c0dc699e1a5"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-hooks/password-verification-hook.mdx",
+      "bytes": 10405,
+      "sha256": "636bd41fc022efb1b00bc7105ee619f5f928d4ac2406e20054b112ddfbc39104"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-hooks/send-email-hook.mdx",
+      "bytes": 36381,
+      "sha256": "ca4396778b06f6ee7a39d5b979ecef86142ef575575d767b7a1f91f59f7ea205"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-hooks/send-sms-hook.mdx",
+      "bytes": 19579,
+      "sha256": "f49e8dfc04a174b5b6cb98e3294b2a76924f2a26ab6461b1de64c67bad6333e4"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-identity-linking.mdx",
+      "bytes": 11645,
+      "sha256": "f801237fdf1334d9b3eed6da3e8196ef7ba4d5837fb00367b42c0e074878fde8"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-mfa.mdx",
+      "bytes": 16336,
+      "sha256": "87cc52d1aa7de534c6ff01e3b64c1ac9d078a6ccbc0fe88f5a6cf3b48ca95853"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-mfa/phone.mdx",
+      "bytes": 13307,
+      "sha256": "5aba1cc8f5940ec41750537eb969c0749d09430ab6dde9f9b797fb4aa2ab158b"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-mfa/totp.mdx",
+      "bytes": 13053,
+      "sha256": "ef1733fec80ca4fa9a95e48b7390d7bf75903a237ebe796e4798d120a6eb17e7"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-smtp.mdx",
+      "bytes": 12997,
+      "sha256": "7abf90a4afc74f5b1994da18c6d85fd16baa0a55ccb25f534d83e55284067749"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/auth-web3.mdx",
+      "bytes": 11333,
+      "sha256": "c4dbcff68173b7aedf9b2e0a3bfa26105cf531df71e8419652d38753bbe15abb"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/choosing-a-server-package.mdx",
+      "bytes": 5452,
+      "sha256": "36afcb111397b4c2cf809cd814eb19060786b5eaaf805f7cd51d209dacf4a848"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/custom-oauth-providers.mdx",
+      "bytes": 11198,
+      "sha256": "74541375e7a4bac2a94c9cde012cc7865e56ee0bb21d5b3a354a7794f973f397"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/debugging/error-codes.mdx",
+      "bytes": 6646,
+      "sha256": "43282ea1c2f7196663129c938691962e69dcd14b50a9ec9fef7082de6e5730a8"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/enterprise-sso.mdx",
+      "bytes": 315,
+      "sha256": "3651c32b7e535e9785670f79e70d2386d7018691258e39252706d50eb8e835af"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/enterprise-sso/auth-sso-saml.mdx",
+      "bytes": 31079,
+      "sha256": "7f6695ed09366ab6d521c4b6e3f54d56eae903942bb77ee56f8a7554560035de"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/general-configuration.mdx",
+      "bytes": 3352,
+      "sha256": "323c1535f721fc558c36a93b27fc92959b24bf30d6bc33367d824705606e2d47"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/identities.mdx",
+      "bytes": 4078,
+      "sha256": "405d91f8c13d360f699698209fca2cc44a07365b04e6b79ea56c6f192015adba"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/jwt-fields.mdx",
+      "bytes": 11510,
+      "sha256": "bf9f97d87a6fe06dcdc57da1ad90c911302f8571231dac2a97028323b0eec81d"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/jwts.mdx",
+      "bytes": 13479,
+      "sha256": "1908957de2c338a87665596e4cededd57f1be43e4314580ed213838601dd803d"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/managing-user-data.mdx",
+      "bytes": 11537,
+      "sha256": "cad3e515c04da6660b801f1a32f04137f49477e394a1131d44e35671450c40fb"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/native-mobile-deep-linking.mdx",
+      "bytes": 16587,
+      "sha256": "038d898d3508be59d93a7a17956abd2f68b0554d8fcd489f4d8de1e085e17fe4"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/oauth-server.mdx",
+      "bytes": 5381,
+      "sha256": "c26f1218eb046f085c8da90384011fd9bd19abd361cd1691702d7271ab1f365e"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/oauth-server/getting-started.mdx",
+      "bytes": 28333,
+      "sha256": "cc89dab7af2e1a7b85a189abd8b2f0b2a896c061f7d8037986507baf7ba5b1d7"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/oauth-server/mcp-authentication.mdx",
+      "bytes": 8502,
+      "sha256": "f496c3dd1b6cba6b89a73ea5d95ef3ed18be5320d1fdb52fc3ad61cc128ce5e9"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/oauth-server/oauth-flows.mdx",
+      "bytes": 35849,
+      "sha256": "10571e94cc8fb8a1e2cf06ea681a020408a653901b4951433b27107f74404c58"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/oauth-server/token-security.mdx",
+      "bytes": 12816,
+      "sha256": "aa18e97419c7c5ce7a73dbcd24f150de8dac56b083ac55106dc0c177c72bf386"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/passkeys.mdx",
+      "bytes": 20077,
+      "sha256": "14b9bb981f9b1d8304257b1b6f631bcb2a7fd581d6a361f221d90ca0c399d1b4"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/password-security.mdx",
+      "bytes": 5194,
+      "sha256": "0cdcfa89d31778357bfcfcdfd3d561af3f65dde4e16ccabee02ca53424108355"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/passwords.mdx",
+      "bytes": 45863,
+      "sha256": "cfc2c2de75a14bff2313d92db7a25cf13a791a03021a68dcbe2451ac96aca55e"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/phone-login.mdx",
+      "bytes": 8405,
+      "sha256": "a4f5b98aa51e70bb58a70690d76270b100a2a5de7ffe43f54e63a8d99b8ce9ae"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/quickstarts/astrojs.mdx",
+      "bytes": 20406,
+      "sha256": "19883803e1c0dc05457dc2efd757baf6e343bf8e2328152049ee04431c92b24b"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/quickstarts/nextjs.mdx",
+      "bytes": 3074,
+      "sha256": "6273da7e9b3a8584ccb351787a46e24013e88382fef1c155a01f9ceb5daf103e"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/quickstarts/react-native.mdx",
+      "bytes": 3894,
+      "sha256": "6b65021d6ee3c7c232e9000c3dd109ddec073c9b52af1e2670d0f25ea6a46535"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/quickstarts/react.mdx",
+      "bytes": 3860,
+      "sha256": "d19212e727bb9631eefb95daf7fbd3ef7e203696563218732bcd16632908d9b4"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/quickstarts/with-expo-react-native-social-sign-in.mdx",
+      "bytes": 21587,
+      "sha256": "562406454bafc0bc928b83e90e6e0c725acffeebb9bd4a490372c58df5a4c3f6"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/rate-limits.mdx",
+      "bytes": 2840,
+      "sha256": "fbf0d155c707702baa4853b95ad7c9b1b1d528b9ab5d14fcfae6e0a10c0431a8"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/rate-limits/change.mdx",
+      "bytes": 2279,
+      "sha256": "92c8de61b5a82666d77483c43ff758b37fd697365c10f5df5032e3339a8556f1"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/rate-limits/ip-forwarding.mdx",
+      "bytes": 2387,
+      "sha256": "acc83a4fb4817e0e6685d584ff38f521f17140667385d9595ef5a455ee50fa53"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/redirect-urls.mdx",
+      "bytes": 9547,
+      "sha256": "50b3710bef142d3b55bcec5149006abdd64f78cf6706f964ae82f5a1d26eddd6"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/server-side.mdx",
+      "bytes": 2346,
+      "sha256": "9c89abf5ac9be2e0b72204d4c2b2ff43e268ec5998996b0f7b2efabf87536157"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/server-side/advanced-guide.mdx",
+      "bytes": 11310,
+      "sha256": "3697b0429c0193fa246f3616fe2e822ba77a5f4ba3bc31145532fa0dc6d98043"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/server-side/creating-a-client.mdx",
+      "bytes": 34069,
+      "sha256": "3941b5b23c7cb3478ba5da38ed6274ac9076c6a31e803823277af6e94cf9a63d"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/server-side/migrating-to-ssr-from-auth-helpers.mdx",
+      "bytes": 1720,
+      "sha256": "fa081ccd18c1b760636862988e16de9c03fccc736fabf38f6eff78e3d97f23ef"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/sessions.mdx",
+      "bytes": 12988,
+      "sha256": "29833cddcbf8af419398da1e2b7b2c562aeacaee67d67fbc103f716bbbff7be2"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/sessions/implicit-flow.mdx",
+      "bytes": 1576,
+      "sha256": "4cc663e8059c584fc6cddecb0605eaeed0df71c8976bfe839a989402a0750404"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/sessions/pkce-flow.mdx",
+      "bytes": 4710,
+      "sha256": "80b102f839b88c39fb40e1f78ecda14264150219747caad088c0f9bf4e2140cb"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/signing-keys.mdx",
+      "bytes": 33582,
+      "sha256": "5ff6ecf0ae5502b98e4780502bec03027a5d2b21f118024a56b7d96741fc48d0"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/signout.mdx",
+      "bytes": 4296,
+      "sha256": "3725f39063378c0312dd76abed962d23a7df22cb51e5adf0b01094f967292b43"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in.mdx",
+      "bytes": 3303,
+      "sha256": "1deaeb62ac0f0d4e6a1031b3f5715cceaa484259a146f233bc9ea35e9b183d9d"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-apple.mdx",
+      "bytes": 39658,
+      "sha256": "6e15f133feebc0802a08857573bf807e604a9fa2c7eb4adc3a74f66e875f14ed"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-azure.mdx",
+      "bytes": 12578,
+      "sha256": "48d1da23f788241925cc8306feb4e520e78e7cd5ec13decfde9d04cc634261be"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-bitbucket.mdx",
+      "bytes": 5525,
+      "sha256": "8ae1f73b9bd5faa8948ea19c5d47ccabb32def9c9147d04ec051289c56fc4a68"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-discord.mdx",
+      "bytes": 6211,
+      "sha256": "c8faffbfaaa2e6b3c74c55838dd3272a084f1e18e73655bf55b6882e7ef813a8"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-facebook.mdx",
+      "bytes": 15076,
+      "sha256": "f9e5630ea6a813cbabe5ab07b7c16af61d9a1ebcad66eca51a69b874da840452"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-figma.mdx",
+      "bytes": 5477,
+      "sha256": "23fef8562f6a75cd18dbc3019a6f4ee1285360f11574f938adb4c60f597104cd"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-github.mdx",
+      "bytes": 6442,
+      "sha256": "b50e0bafbed7490d28bf8f46f1e9a8541d1712f6a87b8c9412cf1fda9055b4c3"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-gitlab.mdx",
+      "bytes": 5341,
+      "sha256": "56397a58c4286130667b6cd4571a30bbc6f4d4742fb4c05067c10a372ef76ce5"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-google.mdx",
+      "bytes": 36752,
+      "sha256": "7656466c828a446af652351cfdc82187e8eb9ca9b4e9cb01c98806434272c739"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-kakao.mdx",
+      "bytes": 8627,
+      "sha256": "547d044755bba4540e7e65623c6ca5f0efc2c76ab3efbc84139df3e505860b05"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-keycloak.mdx",
+      "bytes": 6518,
+      "sha256": "6f4f6aaed16dbdeecb7902622f97fb68618431d0dff92c16cd3e7ab6f53e03a3"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-linkedin.mdx",
+      "bytes": 8284,
+      "sha256": "5782b71ff559710f7c631f7502f938a14ebb4f4a313d46d6b28d76836cc7cd88"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-notion.mdx",
+      "bytes": 5851,
+      "sha256": "d93406963599c1cf006358e7f2c1630248a1c15937330307665a061d4863b46a"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-slack.mdx",
+      "bytes": 7010,
+      "sha256": "c45543291bcfe9f52ea69066917e318cb2dad45b15319782ef2d4b944a108fec"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-spotify.mdx",
+      "bytes": 6663,
+      "sha256": "d58e9df338f485faee7e3719be30db5970283802187e5b4cb578fa20aaacdb9f"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-twitch.mdx",
+      "bytes": 6157,
+      "sha256": "341ed62eaf2f441f98c1d619348371be7df15311ea58333bc952689fc7cf8e70"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-twitter.mdx",
+      "bytes": 7650,
+      "sha256": "50c2ae564b47b671253881823189cd44c0267db21cd0ac5ecf6701e1ccb9d35e"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-workos.mdx",
+      "bytes": 5345,
+      "sha256": "e933fb4e4e6498699b2017b9cf244a585e4450732cb0465604b974aa8118d277"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/social-sign-in/auth-zoom.mdx",
+      "bytes": 6051,
+      "sha256": "c3f98037e38afb40114e3b605f89bc0d444a8791a0ab3c96ac43a95d494af0d2"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/testing-auth-flows.mdx",
+      "bytes": 7737,
+      "sha256": "2479366d88959c7df3bcfbe430e239b0052ece53b06f5aa0b5ed207612667147"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/third-party/auth0.mdx",
+      "bytes": 5421,
+      "sha256": "409cd66270fa44246098bccdccb25089010d8ad22e66025012c40c2f8e948856"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/third-party/aws-cognito.mdx",
+      "bytes": 6119,
+      "sha256": "2f41da19748a5782dc6147daa4880779af99c102e9b9c03592b28485ae880bc6"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/third-party/clerk.mdx",
+      "bytes": 5900,
+      "sha256": "9f6fe3827dfe9611ad45b13ba10038dcfe7c170a5d78cb83db85cfe79cfd2ff6"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/third-party/custom-oidc.mdx",
+      "bytes": 5278,
+      "sha256": "a65368f70ba903bcf5edadee5bb0a83049dd87e3f7fd4c756a1c6d082b2995e8"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/third-party/firebase-auth.mdx",
+      "bytes": 17056,
+      "sha256": "dc0d161714b77eea2d02365870829acdc8ea956a8ec7d634d654b0d145dda892"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/third-party/overview.mdx",
+      "bytes": 2684,
+      "sha256": "babae774aa3947669e8b9f0f05f9921a553525f6a0d40d7cbdc30c99379d244d"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/third-party/workos.mdx",
+      "bytes": 2493,
+      "sha256": "4bb4e091b86cf5dc3d395ec9c7b6a2d947ad1356893634bc00609435c3edce1f"
+    },
+    {
+      "path": "apps/docs/content/guides/auth/users.mdx",
+      "bytes": 14217,
+      "sha256": "d53cd3ff53b48486b43fda6eccf1780ed717d052e1d09e684c4d696c610849a5"
+    },
+    {
+      "path": "apps/docs/content/guides/database/arrays.mdx",
+      "bytes": 5521,
+      "sha256": "0e4ac2271ce53ae0f4595211689c8166431d0a9bc7f8ed20116b2827cb117216"
+    },
+    {
+      "path": "apps/docs/content/guides/database/beekeeper-studio.mdx",
+      "bytes": 2251,
+      "sha256": "00be3d8a591d776c100e4360b86d6db2d77849e138744f7c31c54495671ce5b3"
+    },
+    {
+      "path": "apps/docs/content/guides/database/connecting-to-postgres.mdx",
+      "bytes": 18909,
+      "sha256": "62ccc5e7bb23cc78ea72d1f0d64fa041c4de51d3b51ceb5d492acc6862ce2d93"
+    },
+    {
+      "path": "apps/docs/content/guides/database/connecting-to-postgres/pooling-and-limits.mdx",
+      "bytes": 8272,
+      "sha256": "2bf3d341e1bc122ddf09288e2e3a31877be27c3df8758c9c2f00caa92d6dfe32"
+    },
+    {
+      "path": "apps/docs/content/guides/database/connecting-to-postgres/serverless-drivers.mdx",
+      "bytes": 6260,
+      "sha256": "24088b05d42feb4337d45c728bdcec82f5caabee08ed63f3fe99c85be37e2686"
+    },
+    {
+      "path": "apps/docs/content/guides/database/connection-management.mdx",
+      "bytes": 14475,
+      "sha256": "6dc4c5247f4fd58e429220cf988196c2f38a8d7125e65d5a5bc5b15e5d7e823a"
+    },
+    {
+      "path": "apps/docs/content/guides/database/custom-postgres-config.mdx",
+      "bytes": 27106,
+      "sha256": "54e351c5b8cedb1369a6e6819f351f379179859381bf6053fb073a915f3463c2"
+    },
+    {
+      "path": "apps/docs/content/guides/database/dbeaver.mdx",
+      "bytes": 3456,
+      "sha256": "dd3967b0c6de6d5b211e96470dd1b2a789d35c0fa29283acff0282f6c3921919"
+    },
+    {
+      "path": "apps/docs/content/guides/database/debugging-functions.mdx",
+      "bytes": 4611,
+      "sha256": "8da25c153c336d87ec813c1b548df48ac2578664c1b98604979a772343de73bc"
+    },
+    {
+      "path": "apps/docs/content/guides/database/drizzle.mdx",
+      "bytes": 3331,
+      "sha256": "46c9f72f03730147104a97ca8b9e7413f38e942f2694937adea47d4cd3d07e27"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions.mdx",
+      "bytes": 2836,
+      "sha256": "a3feffa576835e41542dbe0982fde36f1453b26ebc0fca9e778fd4b6cf57a4cc"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/http.mdx",
+      "bytes": 2893,
+      "sha256": "53c635e6dd9c16f399e2f2d9e51b684eef3da13c8efd108d23fb8beae5da2f84"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/hypopg.mdx",
+      "bytes": 4771,
+      "sha256": "b3e3352accc35a9fb55ed7c2396742ae3058de6b489a7e9d016299b1ca1f7a8b"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/index_advisor.mdx",
+      "bytes": 5226,
+      "sha256": "3953d0ccb2c843d8e69e34d8cf4c40b06aa57644b65e17b3e39b8b4d5b05a0c3"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pg_cron.mdx",
+      "bytes": 228,
+      "sha256": "3e7145b7dbb5cf6a7c20b9d590d83adc4b171f332c29f3bafb06c2d97739345f"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pg_graphql.mdx",
+      "bytes": 3297,
+      "sha256": "6d7b111abbcc0db02dde68778baca16a50f7edfc0a76e10c7297fd9eadee555d"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pg_hashids.mdx",
+      "bytes": 2330,
+      "sha256": "c131f88aa5920966a8e868c97385f0463ee2655184a4a4b8bf159b2b8f79ce46"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pg_jsonschema.mdx",
+      "bytes": 3358,
+      "sha256": "78fd1628d304522ba238f9a783c3ef22dc43d0013532d46dec716498b8448b45"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pg_net.mdx",
+      "bytes": 14863,
+      "sha256": "b27fe1c78be4c95f8bc5c5876a622440d09ccfa149e04c9226dce6da62d66319"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pg_partman.mdx",
+      "bytes": 2429,
+      "sha256": "145dd682702938f62053beed9d6ae2332926e0fcab02f1c76793fddc9f2a50f0"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pg_plan_filter.mdx",
+      "bytes": 2777,
+      "sha256": "6924351a89b895b5598f688905ceaa6199f076d70c1b5d217d9fa23b61f50664"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pg_repack.mdx",
+      "bytes": 3709,
+      "sha256": "e61f92f9013f1ca73ed0704f65bd03bdd8827a5135a30bb261804c1f2107ffc5"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pg_stat_statements.mdx",
+      "bytes": 4651,
+      "sha256": "2f25b6b49595f3e305c07e5946374d504b13e0acd33803012415df8e9894d1d6"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pgaudit.mdx",
+      "bytes": 15670,
+      "sha256": "a4c76c7b699b9b83b5bc11c28c73a97e83cd63b165f2ec248af0681ac584614d"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pgjwt.mdx",
+      "bytes": 4237,
+      "sha256": "14ea53319ac9620d447352211f83550a1f2081317c2a60c73ca0d8b4c710304b"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pgmq.mdx",
+      "bytes": 150,
+      "sha256": "5c3c998e4fc32b682709f5c800a8a4c188afbd87f33a3d094fac0aee5d265671"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pgroonga.mdx",
+      "bytes": 5329,
+      "sha256": "a813fa1022eecd87b044dc0397cbd82559b00b981a5d0c4c819357f150c380e2"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pgrouting.mdx",
+      "bytes": 5086,
+      "sha256": "7c981db20c72e23cc1dbd25ee539ed01e5f4caab741b3778987fdc52c7726727"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pgsodium.mdx",
+      "bytes": 2546,
+      "sha256": "5239c99560beb3bcc418b43a195abe4a2a0d9df41ee2d4e3d5d7907762c5e787"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pgtap.mdx",
+      "bytes": 4934,
+      "sha256": "e8b40c2dc89a897dcc0d047851d1020e9f7cacf1eb07c8eed1eba669b78a934f"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/pgvector.mdx",
+      "bytes": 4479,
+      "sha256": "d9b3d7b976c242764b3707cfde52a38b9add6336866670911d28bea1955cec9d"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/plpgsql_check.mdx",
+      "bytes": 2980,
+      "sha256": "1fcc423d6e03be3157f5b7f8774112014997a3406d8b7b51456d3347e38b95dd"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/plv8.mdx",
+      "bytes": 4070,
+      "sha256": "1e7574cc976bde9c5572083dbe89164732e32f35187139b35a44827f3950f205"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/postgis.mdx",
+      "bytes": 17727,
+      "sha256": "e4a68edfbd5445d76badfac5989fee998f244a99a70e64b5332142c5aa3fa371"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/postgres_fdw.mdx",
+      "bytes": 4386,
+      "sha256": "4f0cb63ff68ca9b763d471e613f8e880eea4eb41b8daaea5b79e210dcb236afd"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/rum.mdx",
+      "bytes": 5594,
+      "sha256": "3e5b46997342ab2750c1492cdf508ceabb88c9a2c1212b0ef665d69c06d85a70"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/timescaledb.mdx",
+      "bytes": 4623,
+      "sha256": "285b83c2f44644ba0cf8c8fc90c4147e3995c91f5ebd779efc511e6c5a66899f"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/uuid-ossp.mdx",
+      "bytes": 2690,
+      "sha256": "243e94281db37fac939dd3b4c7594197cad463368d71ca786e302fad6762dba8"
+    },
+    {
+      "path": "apps/docs/content/guides/database/extensions/wrappers/overview.mdx",
+      "bytes": 9509,
+      "sha256": "4c0415c37af21ea45c67c66495dd8a2e45f2dbd5d95916b384cbb5f3bf0ffff4"
+    },
+    {
+      "path": "apps/docs/content/guides/database/full-text-search.mdx",
+      "bytes": 40851,
+      "sha256": "ac13b2bd07d6de91e1040b31c92053d70a25f089d7ce0b54113791937fe1bccf"
+    },
+    {
+      "path": "apps/docs/content/guides/database/functions.mdx",
+      "bytes": 14061,
+      "sha256": "1e36eef32a62c53e5ccee524debde60f0352df9f40d8e3c67da58f909c10bf24"
+    },
+    {
+      "path": "apps/docs/content/guides/database/import-data.mdx",
+      "bytes": 7669,
+      "sha256": "c11c3b8d82a1796f61ab14d4114158eda6ab588059cffc1c9f945f597837621a"
+    },
+    {
+      "path": "apps/docs/content/guides/database/joins-and-nesting.mdx",
+      "bytes": 21084,
+      "sha256": "f893e69c54f6771f58488a872f199556acc15c90c6e4436e31cc5bd9de88c6b0"
+    },
+    {
+      "path": "apps/docs/content/guides/database/json.mdx",
+      "bytes": 17869,
+      "sha256": "8f29d7b8b513a9ad2bab35a0fedf688b581790eaf6ebe8f3c79551e35bd53ba8"
+    },
+    {
+      "path": "apps/docs/content/guides/database/metabase.mdx",
+      "bytes": 2293,
+      "sha256": "32e6ff85f2d66ee634d1be7809cf24d471e11b558d97e780e0cf9bc01fd264e2"
+    },
+    {
+      "path": "apps/docs/content/guides/database/migrating-to-pg-partman.mdx",
+      "bytes": 3675,
+      "sha256": "ee431aa709d97042ddd76f7b872aab3efb2249cd6037f6cb2ba2215b5d13b7f1"
+    },
+    {
+      "path": "apps/docs/content/guides/database/multigres.mdx",
+      "bytes": 3289,
+      "sha256": "b8b76e1d65f39349001394576311eb435369b540fd23ec088a80fd77eb2765ce"
+    },
+    {
+      "path": "apps/docs/content/guides/database/multigres/compatibility.mdx",
+      "bytes": 565,
+      "sha256": "b0c99031f82825a4d81689d6b88fc6900eb687bdeadf06c74d80e9427e83870b"
+    },
+    {
+      "path": "apps/docs/content/guides/database/orioledb.mdx",
+      "bytes": 11432,
+      "sha256": "063661631888e8b3f44a82a87753dddbc2eef846abe01c2fa9d548644cff598e"
+    },
+    {
+      "path": "apps/docs/content/guides/database/overview.mdx",
+      "bytes": 1054,
+      "sha256": "5a56786851b6400698af2aba44e03a89c187e0797a042dc5fceb5b6150ef4923"
+    },
+    {
+      "path": "apps/docs/content/guides/database/partitions.mdx",
+      "bytes": 7827,
+      "sha256": "8f0ae4783aac4adef15562c90573d76a8d030d030381effef1fe82b541d39b8f"
+    },
+    {
+      "path": "apps/docs/content/guides/database/pgadmin.mdx",
+      "bytes": 3437,
+      "sha256": "9799313d0b6d55bc875709344a7e3a66fcc603a13b175af09d33e5c394058376"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres-js.mdx",
+      "bytes": 2918,
+      "sha256": "df01040e711e5aa580afede2b1dfca56f762e12adf4a7a988c44d95de6117c73"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/cascade-deletes.mdx",
+      "bytes": 7401,
+      "sha256": "36e759d064fa1a5675c00741f46fe4bce77d28a7cecc16e86ec5fc1548f930f0"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/column-level-security.mdx",
+      "bytes": 6156,
+      "sha256": "690a40dc78ba695d0859b16cdd4e8fc8d2c133077e02bcd17b6258904da812f7"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/configuration.mdx",
+      "bytes": 2681,
+      "sha256": "683edc81ceeff280cc939132f9e66cb3d43e5bfd3de026042ced59f63bb14310"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/data-deletion.mdx",
+      "bytes": 7379,
+      "sha256": "564e6ff99fe95050b7117df1861d2929c0c6287f428b485d63dcbb9d7de12ad8"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/dropping-all-tables-in-schema.mdx",
+      "bytes": 1138,
+      "sha256": "d33ea1b0991ce25c741e90829d11e99262c3ff61bde15e5c66d6ce99c9dc01ab"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/enums.mdx",
+      "bytes": 3872,
+      "sha256": "c39ea24a15be10abf5b7fdb6949089cdec1e268af36f3320c6ace3a9b2f8ce7f"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/event-triggers.mdx",
+      "bytes": 6174,
+      "sha256": "c9dea80135c48d1d41241a2665009b1fe70484aa940f80a18b7c47e534dc402e"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/first-row-in-group.mdx",
+      "bytes": 1221,
+      "sha256": "9c241e6329ea19bbcb0175e50330b600ea58ede3082fcfe9168f498d7ca98a87"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/indexes.mdx",
+      "bytes": 5833,
+      "sha256": "b38b568c9a1d76717b440d27df73754a122bfb998d70cf69c3e8f4339ea2dab2"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/postgres-log-config.mdx",
+      "bytes": 23200,
+      "sha256": "96db7cd0241d7af0462c1f36e9d7fb7a0f125b7607e7e5558255ce1f0b34a618"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/roles-superuser.mdx",
+      "bytes": 701,
+      "sha256": "6cdd863137caacd5dda0376288225e785f14755d7acf77a0168cd843b1c83ced"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/roles.mdx",
+      "bytes": 7115,
+      "sha256": "83d3a8e261e9aec08e667a014027418d9b404afd8e378ead088dedf2435625be"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/row-level-security-performance.mdx",
+      "bytes": 5682,
+      "sha256": "3dcaae5faf2c8cac28c0d172170b25e830f5dce8361bc63f400aee499a3dac1a"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/row-level-security.mdx",
+      "bytes": 36571,
+      "sha256": "dd507ac33e35ab03a5cb226161d87b29a47ff8d4cd228dad52e08a4333a005a7"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/setup-replication-external.mdx",
+      "bytes": 3305,
+      "sha256": "fcb6da6b803b7995039d39f5ffb1a244815b4159966bcfde5569c894693c5c53"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/testing-row-level-security.mdx",
+      "bytes": 12203,
+      "sha256": "6537c7376c202070c312118749c6d9ae60b1e4ca77c6501d533905f6a1328b74"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/timeouts.mdx",
+      "bytes": 6515,
+      "sha256": "7bc12da0a0131c230ef53f6c5f2d7f334df15934b09ef93a7c6a06b9ec5d56f6"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/triggers.mdx",
+      "bytes": 4754,
+      "sha256": "d74b3b4570dfee33619705157942f7ef1e0ad81060996635fe5f597ce8ffe235"
+    },
+    {
+      "path": "apps/docs/content/guides/database/postgres/which-version-of-postgres.mdx",
+      "bytes": 810,
+      "sha256": "02235f8a931562b38e439c7f73448607db9aec83b35542f56de2dcda58ae89f5"
+    },
+    {
+      "path": "apps/docs/content/guides/database/prisma.mdx",
+      "bytes": 17310,
+      "sha256": "a01eb63d54c087040b42949aec3becce223def958591a38333f638b2c090863a"
+    },
+    {
+      "path": "apps/docs/content/guides/database/prisma/prisma-migration-errors.mdx",
+      "bytes": 6143,
+      "sha256": "41bae098473c23595991f558dec92b7949a091844a7df5bd4f8d19d067f7247b"
+    },
+    {
+      "path": "apps/docs/content/guides/database/prisma/prisma-troubleshooting.mdx",
+      "bytes": 9043,
+      "sha256": "2562deb065ce1307b440c15d1426e484bc317542ddbc17146ab26a590b0d6d36"
+    },
+    {
+      "path": "apps/docs/content/guides/database/psql.mdx",
+      "bytes": 1089,
+      "sha256": "f88eef47ff8e3ccfb30fa61226dc055e491a65a6700e8a98b191c709994c502e"
+    },
+    {
+      "path": "apps/docs/content/guides/database/query-optimization.mdx",
+      "bytes": 5520,
+      "sha256": "a6ad013f04557670e8019d9beac7438fba84770d45e5ceaf427915f8b85967c3"
+    },
+    {
+      "path": "apps/docs/content/guides/database/replication.mdx",
+      "bytes": 7923,
+      "sha256": "092bd32999e6ce7d36bcee4885ee48e78037fab4ce1980025acd451ce067b692"
+    },
+    {
+      "path": "apps/docs/content/guides/database/replication/manual-replication-faq.mdx",
+      "bytes": 2970,
+      "sha256": "c0fd3cc82f369dcb99dae1a2780da4a595386bb272718c41e6973599e0254583"
+    },
+    {
+      "path": "apps/docs/content/guides/database/replication/manual-replication-monitoring.mdx",
+      "bytes": 4632,
+      "sha256": "b1be697d1549a5c48d63f81403a43556d21359bb30cd629b80bff6351c9b424e"
+    },
+    {
+      "path": "apps/docs/content/guides/database/replication/manual-replication-setup.mdx",
+      "bytes": 4389,
+      "sha256": "34c08e22ad1996c36cf5c0fad1802117d3df615a553d05354afbe6d518b91f35"
+    },
+    {
+      "path": "apps/docs/content/guides/database/replication/pipelines-faq.mdx",
+      "bytes": 11556,
+      "sha256": "0770b37e5363042b484e1dd8854dc99e8281f1ae19563c2ac8d1e3aca5657ac3"
+    },
+    {
+      "path": "apps/docs/content/guides/database/replication/pipelines-monitoring.mdx",
+      "bytes": 15619,
+      "sha256": "59cf8635d0f318a16417b23f6aaae267b9baa09d258d8b163e81586dbd2353b6"
+    },
+    {
+      "path": "apps/docs/content/guides/database/replication/pipelines.mdx",
+      "bytes": 27947,
+      "sha256": "190c6bff06f95fd2d7b450217a6b4a909e0478607502dfa141be0b03c1062ac9"
+    },
+    {
+      "path": "apps/docs/content/guides/database/replication/pipelines/bigquery.mdx",
+      "bytes": 18804,
+      "sha256": "db1941234a41442c388e42869053a8c4c7069e0e881b8cc5269186778fb258e8"
+    },
+    {
+      "path": "apps/docs/content/guides/database/replication/pipelines/clickhouse.mdx",
+      "bytes": 16578,
+      "sha256": "7b7d98d20ed0e1be39f5257d497c102a44303185cabd823a90d0180aa821cd83"
+    },
+    {
+      "path": "apps/docs/content/guides/database/replication/pipelines/ducklake.mdx",
+      "bytes": 16053,
+      "sha256": "4dbfc10a13e98d202074043d519037944131f2f1a3e552eddb69830e7066410d"
+    },
+    {
+      "path": "apps/docs/content/guides/database/replication/pipelines/snowflake.mdx",
+      "bytes": 32669,
+      "sha256": "644055c2fab6b6955120681c9c734e929b2651d7692485969f3a87e17f35fc8f"
+    },
+    {
+      "path": "apps/docs/content/guides/database/secure-data.mdx",
+      "bytes": 3299,
+      "sha256": "9d1861a2882d581be9fb73f6d836fd9174d63db5ebb6ac7aa91d5012fc213981"
+    },
+    {
+      "path": "apps/docs/content/guides/database/supavisor.mdx",
+      "bytes": 4998,
+      "sha256": "92d14875ab66e896557570f7fcedd8cca5f02a40195ec5449b99c7361acc911f"
+    },
+    {
+      "path": "apps/docs/content/guides/database/tables.mdx",
+      "bytes": 26721,
+      "sha256": "27f0fba77d39c74189f7b7ebd6394c848a3a0ec7cc5f0882fcfb96e76835f1d5"
+    },
+    {
+      "path": "apps/docs/content/guides/database/testing.mdx",
+      "bytes": 2357,
+      "sha256": "508a3acb7527ecb2fc163e499d9150e0433cd2e0f3fc4799d4f7146ac965ef45"
+    },
+    {
+      "path": "apps/docs/content/guides/database/vault.mdx",
+      "bytes": 10915,
+      "sha256": "57ab779ef72434567de08bdb98209eeb8ed995602934198b81243e320b153b90"
+    },
+    {
+      "path": "apps/docs/content/guides/database/views.mdx",
+      "bytes": 7376,
+      "sha256": "17a85840cf522faf73dc3a124bfdffea5847855cfa88cb4cf8ad834033fe1647"
+    },
+    {
+      "path": "apps/docs/content/guides/database/webhooks.mdx",
+      "bytes": 6208,
+      "sha256": "d62500abf652117c36430d6a28a3c5a5763d311ceb82fb8091ff9c69c83e92bf"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/ai-models.mdx",
+      "bytes": 16105,
+      "sha256": "62dcb9de03c429fd65af9288be9b2d5140ca3dbd76913a97dc63b7cc5411b12b"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/architecture.mdx",
+      "bytes": 6813,
+      "sha256": "14f27e957fc50f6f3b944cba72146a70ce47bb8d0ee961fd46a6e32725f8656e"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/auth-headers.mdx",
+      "bytes": 3985,
+      "sha256": "613c7eda52d9542d3fc891a7ec64e40a66ebe38aeb296ea780f9b29ca7328519"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/auth-legacy-jwt.mdx",
+      "bytes": 2827,
+      "sha256": "9dc1610760470486ff94c46059d068081b0b53395e3888bac5d1954ad40803b4"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/auth.mdx",
+      "bytes": 10694,
+      "sha256": "4b69334e3e5543c9dac4829a05077d4e17770d9b37785816ba861f9342e2997f"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/background-tasks.mdx",
+      "bytes": 3582,
+      "sha256": "a5d6226b2fdb8d10c9ba6e1969c539544a9dc387fbd2d9121660e23f36ddb3af"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/compression.mdx",
+      "bytes": 1527,
+      "sha256": "852737b571a044c1c2e809dfcd944e9b12c9a63607b9e370c8478775194975b1"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/connect-to-postgres.mdx",
+      "bytes": 4046,
+      "sha256": "b3ba1af3612a8247eed644a89c3efb339a57c20bc22e7b50c68eaf3f58dbba42"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/cors.mdx",
+      "bytes": 5252,
+      "sha256": "3f242cc7921d8be586ac8cb4550dc54b6c947c2e9b2dc122450cef368ebb7ca8"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/dart-edge.mdx",
+      "bytes": 698,
+      "sha256": "d8f711f21b9056a7082799474ae300fe91ce52e33689608508aa3bfa8e0c2f57"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/debugging-tools.mdx",
+      "bytes": 2701,
+      "sha256": "ecf146eda64047ea17d2ea3621bb09126293d8219e0b81305c4e76526bcd98e4"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/dependencies.mdx",
+      "bytes": 6640,
+      "sha256": "4a9701d2abcf35045034e548a5bc63cf9f1d174a4c34ace4110fdcf6761056d4"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/deploy.mdx",
+      "bytes": 6490,
+      "sha256": "c5dac8b04d6d4da3ceb984dc7efed563ff9af7fd48f099a16eb0337f0ac91357"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/development-environment.mdx",
+      "bytes": 7873,
+      "sha256": "742f2a2b76be950716805a6037c21c5dbc35d898a7d19a875641046484e7d9cd"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/development-tips.mdx",
+      "bytes": 6456,
+      "sha256": "0e6317aee0a357d537cefd8d50bf50f38a6bb49ae1d690d9a0e1ebb70c245417"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/ephemeral-storage.mdx",
+      "bytes": 6835,
+      "sha256": "14035866c36e1474a61a007ccf61d201fc21175026771b80d87eca2608873264"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/error-codes.mdx",
+      "bytes": 10400,
+      "sha256": "d23dcde0fe685ee4d36e8376eff8388e1ed9be38f622be94c81efd852dcce089"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/error-handling.mdx",
+      "bytes": 2802,
+      "sha256": "5c3fa07d3b04d79ad55562e73cc858b78e9611e63a8aa06c770d77e7c617f20c"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/amazon-bedrock-image-generator.mdx",
+      "bytes": 5549,
+      "sha256": "ab5ee352a5fc9d1a189b8339e3ac025ba3d9d6749fbccbb188a30252d8210bdf"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/auth-send-email-hook-react-email-resend.mdx",
+      "bytes": 8422,
+      "sha256": "2436d57c124d23d4103219934755019310e43d16b3580e16bfd57d9c1cd98d73"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/cloudflare-turnstile.mdx",
+      "bytes": 2480,
+      "sha256": "6bd5c123bd635d8c5ecec5b6f54019c10661c4135a2e3683b9a489332584a552"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/discord-bot.mdx",
+      "bytes": 6260,
+      "sha256": "ed2903def26c2d069d8ab0b120e140e35c2ac568435f91453488090e6ed7a172"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/elevenlabs-generate-speech-stream.mdx",
+      "bytes": 8770,
+      "sha256": "223e5a382c6045f8835a19ac95f182bdacdf740851483dba2d6f8c5a5c631a6a"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/elevenlabs-transcribe-speech.mdx",
+      "bytes": 11191,
+      "sha256": "838011b9f9fc544905fbc0492a8c3a8f1ae212cc486d5c9cc364761e436c6161"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/github-actions.mdx",
+      "bytes": 1578,
+      "sha256": "40e897428b8aba61dc532f1a7df42b15388e30f140029e892c657dfbb1612060"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/image-manipulation.mdx",
+      "bytes": 2455,
+      "sha256": "252b9569869d82d3e243f697ba066f8c2600c14ed03c3f47717466fbd3e561d9"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/mcp-server-mcp-lite.mdx",
+      "bytes": 9200,
+      "sha256": "bf6d6f599eb21d4767edef9ac7d70c7ff49e18ae6371a808d063ef01a55bd972"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/og-image.mdx",
+      "bytes": 1390,
+      "sha256": "7fe549598747cc9d6a0dec7423e0d95cc6c15aa370f6bd942585ae26bc328a36"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/push-notifications.mdx",
+      "bytes": 11988,
+      "sha256": "6bd0209417ad35d0c784fb9f02a0405347dd07dfeffc80a86936f098ce633d62"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/rate-limiting.mdx",
+      "bytes": 885,
+      "sha256": "c1ede9c4a1798e45a3a04b6b91530e9cd97bc6c88513de27b7584429c1d060da"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/resumable-websockets.mdx",
+      "bytes": 7059,
+      "sha256": "a758f8076e990051224e1b3a70d9ca1c3818f0892403c404580086ae4c866c8e"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/screenshots.mdx",
+      "bytes": 691,
+      "sha256": "295efde66f1c10f096d29529c47b4a0dec7781420139d2b4644e4c9b99e35453"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/semantic-search.mdx",
+      "bytes": 6590,
+      "sha256": "78aa27ad510fd66948e55882dac68faf7eaccf10f460a615ad1748c23f5b8267"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/send-emails.mdx",
+      "bytes": 2458,
+      "sha256": "81ad2428701450592a3fe6de53af7fe75e99d031cb1acef1e75474c152c66f97"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/sentry-monitoring.mdx",
+      "bytes": 3306,
+      "sha256": "8c42d961d6aafdd44f4888d640b8b13e1da4d4627edf062a309d162e3a2248a3"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/slack-bot-mention.mdx",
+      "bytes": 2376,
+      "sha256": "b3e1b324c50cda3f36cf8959d9b7c0ba21595aae436ad61331211f9c27f8b8f5"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/stripe-webhooks.mdx",
+      "bytes": 521,
+      "sha256": "e759e1ea69a41539ecc65d10e5f940ffb570de04656203d4ac10c543e096cf01"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/telegram-bot.mdx",
+      "bytes": 584,
+      "sha256": "e689ab4520e1a42ea612bcad9abb7e5bc0478ce457b7a70cbe7d154d0dbada7c"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/examples/upstash-redis.mdx",
+      "bytes": 3089,
+      "sha256": "74c1ba8161c83e93817437062b5ab750bad4124ec5f59722263482e9fede3caa"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/function-configuration.mdx",
+      "bytes": 3145,
+      "sha256": "11200b895ed416d7a19c63f17ddcab33deec3c407689c22e8d942d328fc3e364"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/http-methods.mdx",
+      "bytes": 1476,
+      "sha256": "8074db0600d550befb4f1b5c2e017ee4b152547394099d880ec0cb5d5991f2e7"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/kysely-postgres.mdx",
+      "bytes": 8015,
+      "sha256": "c8961ec460842b2560e2d3ae38e6068bfcb12fe1befa6eb98befc1c470137c4c"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/limits.mdx",
+      "bytes": 6101,
+      "sha256": "87a789fba8ee3930f9acb213bc5785808c772e74c857878e68f488315783d969"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/logging.mdx",
+      "bytes": 8617,
+      "sha256": "785c4f5546aa24d57d438572cf60d011e4f96e85d5f534a8dd9c76f40c9acd6b"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/pricing.mdx",
+      "bytes": 313,
+      "sha256": "bfaaad29a0a4d9f8c4e14388f3cacca64289908ad84b546e3a364a276e1bd6e1"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/quickstart-dashboard.mdx",
+      "bytes": 9141,
+      "sha256": "d215e305b87ea57464821c8ff603783d5f1c0160628437dedd869e850d94f92e"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/quickstart.mdx",
+      "bytes": 8868,
+      "sha256": "be5db577d75d51d386184a82c6925ccbef694f07fbaf78acc8e1286a74388cf8"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/recursive-functions.mdx",
+      "bytes": 10059,
+      "sha256": "792f07050a0853e270a9be8f2fe7995a3709c6eabba02f820449a1eec822d600"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/regional-invocation.mdx",
+      "bytes": 3060,
+      "sha256": "93b55bfc37a177ebd293d1a915fd53284d3a6fece8c08377dae2fcfef53a8484"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/routing.mdx",
+      "bytes": 11169,
+      "sha256": "4b12ec96a62341ec6b78afe07832a35afda38ce50a309dc7b13dbcd7010778d9"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/schedule-functions.mdx",
+      "bytes": 2224,
+      "sha256": "0e0124d8eabdd52ddfdccb7ae5ae51042776fca2ea4b0a9d79aead443bfeafb6"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/secrets.mdx",
+      "bytes": 10468,
+      "sha256": "c099b4196c65c5b28f3213a2b54df52802cf9652da8336c7b2cc1a25d2786eb2"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/status-codes.mdx",
+      "bytes": 6057,
+      "sha256": "ff41a3852eed60eb1def77ad4f72b726b33a7439cf210eeb2295f6bea9a5e0f4"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/storage-caching.mdx",
+      "bytes": 2846,
+      "sha256": "a4f7e9bd0dbcf09ab983a9d4567eadc8f82f9e075dd1d9896fb111585087b8f3"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/unit-test.mdx",
+      "bytes": 7326,
+      "sha256": "537e457f395951ae47dc56e35e861aed653f35aef84870a51553c4d5a75b111b"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/wasm.mdx",
+      "bytes": 4381,
+      "sha256": "aeb6dda3911c8e4ca5c1c4cf50169173c28e36b42265d7e6b21265f2c95e50f9"
+    },
+    {
+      "path": "apps/docs/content/guides/functions/websockets.mdx",
+      "bytes": 9423,
+      "sha256": "76940ae94e00cb0ddc46e634374bfc2b4d238b2da36ef9569f20631cea1acf1e"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/analytics/connecting-to-analytics-bucket.mdx",
+      "bytes": 2185,
+      "sha256": "0f18e1c2755ee7cf0c684bf736c74e7597929fb27cd6bbd8103d3f15b345de88"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/analytics/creating-analytics-buckets.mdx",
+      "bytes": 3603,
+      "sha256": "76f1f6f66e22d09faee1bfc6f665494b94e8f9e20623f2e89d66a20244a23e9c"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/analytics/examples/apache-spark.mdx",
+      "bytes": 8013,
+      "sha256": "e3c1ae0b4d611f1b2c40e986d67ca00eef008ecf506c415d149fbe9fafc1a4a8"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/analytics/examples/duckdb.mdx",
+      "bytes": 4158,
+      "sha256": "ce277ef9aabbdfe92ff2d5c01d54a1e6b62b257123d1d978693f77e8f858148b"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/analytics/examples/pyiceberg.mdx",
+      "bytes": 6013,
+      "sha256": "d40a9d41977d5e4bd343eea2630198c48d02d30da7cb237bc52f4d0428e27ff1"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/analytics/introduction.mdx",
+      "bytes": 3906,
+      "sha256": "9d08a86a76e8dac21faaecf7967c0d72fac9bf900b98ade74ad5521f8d425152"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/analytics/limits.mdx",
+      "bytes": 1446,
+      "sha256": "3cd70aaa4ad7f28b5df839621bb4ae962f828bfc676d82f3aed6ea445f779043"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/analytics/pricing.mdx",
+      "bytes": 514,
+      "sha256": "afa1d22bc05106a32f272fe4fac4a135b84883fd1199568358755e72f627245b"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/analytics/query-with-postgres.mdx",
+      "bytes": 2517,
+      "sha256": "992abf04d5bb84e789d660af4880be5e250732ab3fe08df581b78d1eba44d4ed"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/buckets/creating-buckets.mdx",
+      "bytes": 4364,
+      "sha256": "e79aa14c21838705506897b25b300e748067af76193986835cd2119510e0d553"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/buckets/fundamentals.mdx",
+      "bytes": 4122,
+      "sha256": "a7f0c29e11e068cf63422661aab8f1c2bc8a02efcd4d68b32839502b67d3d23b"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/buckets/lifecycle-policies.mdx",
+      "bytes": 4194,
+      "sha256": "f7bfebde8a235ed2ef18ee3a36c063e74ff693db5f8d5f7975240e15c89c2406"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/buckets/object-versioning.mdx",
+      "bytes": 12055,
+      "sha256": "05b55728926b720be2585b02d56870c0a5f37835e292055ecd0c68d893e29119"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/cdn/fundamentals.mdx",
+      "bytes": 4434,
+      "sha256": "80739c81838368668368c4b27b1e7b16e7a573fdfb9110ab822682b0be62fe98"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/cdn/metrics.mdx",
+      "bytes": 1860,
+      "sha256": "c840cc95e9fe5ad0e6bcfa75e7edfb890423feb3474e5ede885c1a9a4fdc5544"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/cdn/purge-cdn-cache.mdx",
+      "bytes": 4471,
+      "sha256": "662a823a6fd96715ff33465a5eb69a117517aaebc555dc3c35c71b0051f599ba"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/cdn/smart-cdn.mdx",
+      "bytes": 7176,
+      "sha256": "c5fe8c5ac4e8a5449cd81d4c6b39614e7ef815eb1dfdadd52c2b87245a92eb76"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/debugging/error-codes.mdx",
+      "bytes": 14999,
+      "sha256": "734c36d62e73cdcbcb5ba6c63976595b5004f2cbb6047d86d5f2e85fe969630c"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/debugging/logs.mdx",
+      "bytes": 2194,
+      "sha256": "256be717e3cad83bb6de055c1ab755490a2d6e790910414d73ed52085e5713f9"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/management/copy-move-objects.mdx",
+      "bytes": 4684,
+      "sha256": "2371109a2edbef2b0044960ac63c58954e59a5dc8fe6dd75159e6faf1102996c"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/management/delete-objects.mdx",
+      "bytes": 4055,
+      "sha256": "ccb9bb225ef54952ea788e777ed11533ea4e3f047c7fad4b8348435b79914a61"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/management/download-objects.mdx",
+      "bytes": 2501,
+      "sha256": "5e7b7d6db6aedf36ed6336e0185e318d56b04b8c8cb04eeab09cbec4429a58f0"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/pricing.mdx",
+      "bytes": 738,
+      "sha256": "296f33996fa27d1312ecfb1999711e7efcbaad57d1044804e82d49d482231752"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/production/scaling.mdx",
+      "bytes": 3532,
+      "sha256": "95728de65f924a3b30a71da1833f4d049aa727321c9e28b4c816570cd7bd03ab"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/quickstart.mdx",
+      "bytes": 8321,
+      "sha256": "81d7ae26b5132269b8875b88f8bc6ddd2832bb3bd7241038e03d131c644f523f"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/s3/authentication.mdx",
+      "bytes": 5078,
+      "sha256": "ef3cb2dad4241ca8081e561a3c9c62d66cea64661706973de4d4d70b9e477013"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/s3/compatibility.mdx",
+      "bytes": 38780,
+      "sha256": "5b7d12e2595c9120d504b220dc4eea2e0df0288717cda9b6c359181d28679557"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/schema/custom-roles.mdx",
+      "bytes": 2391,
+      "sha256": "42ab2b5f059a7b755009d32755d0c1b54092221bd15a31115967c79e2435ccf2"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/schema/design.mdx",
+      "bytes": 4252,
+      "sha256": "10a1f84ced24c8f02cedc35e2360d8bd8ffeb6c9484a4a4cec0232ced9224f7f"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/schema/helper-functions.mdx",
+      "bytes": 3537,
+      "sha256": "6d4505af3770a701cd214ff38f4c55eaebe1f6c4b69185c6d527ab69e52729f4"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/security/access-control.mdx",
+      "bytes": 7001,
+      "sha256": "960dd392550a299ca295858635b56cc54b99deabf761a417e7ed70be3246dcf3"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/security/ownership.mdx",
+      "bytes": 2135,
+      "sha256": "dc9a482235efe60f95ec17851cf6010f8faebedceec451c61961ddf49eb9ce5a"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/security/permissions.mdx",
+      "bytes": 6554,
+      "sha256": "69ea6c9033e7c59dde6d8d100f97f80d37ce2255d6510e8160af518b398a3e33"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/security/signing-keys.mdx",
+      "bytes": 4912,
+      "sha256": "3e12892ce71fefbd858ace0e838739ed08be4ba332462de094ffa795d3ecaa6f"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/serving/bandwidth.mdx",
+      "bytes": 2700,
+      "sha256": "0e56b7aeac2ce0298cca05a008cd34667dc272db0052c691aa6bf797042555f2"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/serving/downloads.mdx",
+      "bytes": 4013,
+      "sha256": "9c96937544ac04e0203b0ef06e297eb06f3fd6ab851d6f20fc499e3ddb005e22"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/serving/image-transformations.mdx",
+      "bytes": 18896,
+      "sha256": "20621ac1b2741555eaa078302b9dba98a111102b637b0508e177698d37536384"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/uploads/faq.mdx",
+      "bytes": 5494,
+      "sha256": "1f6e427ad6520069707c28346a8df2f965e1901e37d9bba9105cef72a67af90b"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/uploads/file-limits.mdx",
+      "bytes": 2035,
+      "sha256": "0b7983d08d2eb49382c53e1d9f89d377f9e620cd328a30eee939c3e3ba938a52"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/uploads/resumable-uploads.mdx",
+      "bytes": 15979,
+      "sha256": "7a7da0aace535db58c6efa4f60d63ced4f7e91969dc108890e0c8a911c5ae60f"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/uploads/s3-uploads.mdx",
+      "bytes": 2549,
+      "sha256": "95a855531d5f8f1d8f3ae36687f684fb473875f4d88b17404533285992e357ba"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/uploads/standard-uploads.mdx",
+      "bytes": 15477,
+      "sha256": "34415ce460beaa471ed54c53d7eafe18cd8784ff3c87d7ee06a4590ff4e2754a"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/vector/creating-vector-buckets.mdx",
+      "bytes": 4244,
+      "sha256": "8234d732341f9f4eba3ec03d4a91ce89193dae4fdb434311056ff77286cb0bfe"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/vector/introduction.mdx",
+      "bytes": 3587,
+      "sha256": "7f4d8a8eabc98bbb19967fbb8e780a182a1809c045aff7d5c17ac3a34d205f1d"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/vector/limits.mdx",
+      "bytes": 2969,
+      "sha256": "6765121278dacc68a540cc7a4bff3ad0775b7eb5cff038c03dcca136fc4bc85c"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/vector/local-development.mdx",
+      "bytes": 2052,
+      "sha256": "cdaca1a6c119707c7987b2681d53d649b69b080d73cbf238b3686c5faf701a3f"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/vector/querying-vectors.mdx",
+      "bytes": 21619,
+      "sha256": "31b65442fb9494810d48cd14b68a52e54d3d6c829b30b6a3cecb484231d81b3c"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/vector/storing-vectors.mdx",
+      "bytes": 15354,
+      "sha256": "2332ca1afb610a944dacf6f61cfd2a57a9686d39ea966969bc0bc3c0971e3a91"
+    },
+    {
+      "path": "apps/docs/content/guides/storage/vector/working-with-indexes.mdx",
+      "bytes": 10370,
+      "sha256": "dd8ae6fa3af1cbe6a6a3727bfaa0ad07af278e388e9f5621a1262cc40526f74a"
+    }
+  ]
+}
