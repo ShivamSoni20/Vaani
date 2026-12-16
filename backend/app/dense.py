@@ -175,7 +175,9 @@ class DenseSearcher:
             or metadata.get("dimension") != EMBEDDING_DIMENSION
             or metadata.get("chunks_sha256") != fingerprint
         ):
-            raise ValueError("dense metadata does not match indexed chunks; run python -m app.ingest")
+            raise ValueError(
+                "dense metadata does not match indexed chunks; run python -m app.ingest"
+            )
         if matrix.shape != (len(chunks), EMBEDDING_DIMENSION) or matrix.dtype != np.float32:
             raise ValueError(
                 f"dense matrix/mapping mismatch: matrix={matrix.shape}, mapped_chunks={len(chunks)}"
