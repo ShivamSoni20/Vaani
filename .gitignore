@@ -11,6 +11,8 @@ lerna-debug.log*
 .venv/
 backend/.venv/
 models/
+/data/collection/
+/data/questions.jsonl
 __pycache__/
 *.py[cod]
 .pytest_cache/

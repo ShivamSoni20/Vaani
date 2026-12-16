@@ -1,6 +1,39 @@
 # TriQuery Dataset Authoring Guide
 
-This guide is for Shivam and friends who will write the study questions. Phase 2 contains tooling and placeholders only: do not turn `data/questions.template.jsonl` into study data, and do not invent gold labels before reading the pinned corpus.
+## Start here · Phase 5
+
+Shivam keeps the [private master sheet](../data/collection/master.csv) locally.
+Open as comma-separated UTF-8 with text columns and save as CSV UTF-8 so Hindi,
+punctuation and code survive. On a fresh checkout, create `data/collection/`
+and copy [the blank template](../data/collection-template.csv) to
+`data/collection/master.csv` once. Never replace a filled sheet with the template.
+The private folder and final JSONL are ignored by Git. Keep a private backup.
+
+1. **Plan each intent.** Fill `brief` with a short description of a distinct
+   developer need and its constraints. Cover Auth, Database, Storage and Edge
+   Functions. Keep the task distinct across splits, including paraphrases.
+   Keep I01–I23 for dev and I24–I35 for hidden test. Use the split totals below.
+   Avoid using the already exercised password-reset demo as a hidden item.
+2. **Check the evidence.** Read the snapshot as described below. Enter
+   `true` or `false` in `answerable`. Separate multiple complete section IDs
+   with `|`. Leave the cell blank for unanswerable items. In `review_notes`,
+   record the supporting passage or the areas and terms checked for absence.
+   If unsure, leave the row pending. A failed search alone cannot establish absence.
+3. **Collect independently.** Write your own variants and invite 2–3 friends.
+   Rotate Hindi and Hinglish assignments. Send each person the
+   [contributor card](contributor-card.md) plus only their ID, brief and requested
+   style. Keep other phrasings, labels and split private. A phone reply is enough.
+   Paste each message verbatim into `en`, `hi` or `hinglish`, with the author's
+   nickname in the matching `_by` column. Keep the original ID and split.
+4. **Review together.** Have a reviewer compare the actor, action, constraints
+   and requested outcome across the three variants. Check scripts and re-read
+   the evidence for all three. Ask the writer to clarify any drift. Preserve
+   natural spelling. Enter the reviewer's nickname in `reviewed_by` last.
+   These review fields stay in the sheet. Only the query fields are exported.
+5. **Separate hidden material.** Keep hidden replies with the collector. Once
+   reviewed, close the hidden rows and exclude them from demos, debugging and
+   tuning. Filtering a spreadsheet does not hide its contents from recipients.
+   Share only selected dev rows with anyone working on fixes.
 
 The frozen rules remain in [`evaluation-spec.md`](evaluation-spec.md). If this guide and the frozen specification ever disagree, stop and resolve the discrepancy before writing data.
 
@@ -63,13 +96,11 @@ Gold section IDs use:
 supabase/<guide-path-without-.mdx>#<heading-slug>
 ```
 
-Example format only:
-
-```text
-supabase/auth/passwords#reset-password
-```
-
-The path is relative to `apps/docs/content/guides/`. Convert the heading to a lowercase hyphenated slug by removing punctuation and replacing spaces with hyphens. The later ingestion phase must use the same deterministic rule. Partials support guide rendering but are not independently labelled as guide sections.
+Copy the first column exactly from [sections.txt](../data/index/sections.txt).
+The second column gives the heading path. To read the source, take the guide
+path between `supabase/` and `#` and append `.mdx` under the guides directory.
+Repeated headings may have numeric suffixes. Exclude the unfinished
+`auth/_flow-template` scaffold. Partials support guides and have no separate gold IDs.
 
 ## JSONL record fields
 
@@ -86,7 +117,37 @@ The path is relative to `apps/docs/content/guides/`. Convert the heading to a lo
 
 The machine-readable contract is [`data/questions.schema.json`](../data/questions.schema.json).
 
-## Validate before review
+## Check progress and export
+
+From the repository root in PowerShell, run the progress check as often as needed.
+
+```powershell
+Set-Location backend
+.\.venv\Scripts\python.exe -m app.collect
+```
+
+Missing fields or wrong counts cause a nonzero exit while collecting. On
+completion this writes a private `data/collection/review.jsonl` and runs the
+existing validator. Each row produces three query IDs using the intent ID
+and style joined by a hyphen. All three share the split and gold list.
+The tool checks section membership, not whether the passage answers the question.
+
+After human review, still in `backend/`, export once. The command refuses to
+overwrite an existing dataset.
+
+```powershell
+.\.venv\Scripts\python.exe -m app.collect --export
+.\.venv\Scripts\python.exe -m app.dataset validate ..\data\questions.jsonl
+Get-FileHash ..\data\questions.jsonl -Algorithm SHA256
+```
+
+Expect 69 dev and 36 hidden records, 35 intents, no errors and no count warnings.
+Record the date and hash with the private backup. Log any corrections with
+ID, old and new values, reason and reviewer. Never remove a failed query.
+Stop at validation. The hidden test runs once after fixes are chosen, with
+no tuning afterwards.
+
+### Standalone validator
 
 From `backend/` with the project environment active:
 
