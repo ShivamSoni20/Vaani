@@ -10,6 +10,7 @@ lerna-debug.log*
 # TriQuery local generated data
 .venv/
 backend/.venv/
+models/
 __pycache__/
 *.py[cod]
 .pytest_cache/

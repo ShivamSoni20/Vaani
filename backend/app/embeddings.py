@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sqlite3
 import time
 import warnings
@@ -21,12 +22,16 @@ from app.ingest import DATABASE_PATH, INDEX_ROOT
 
 MODEL_NAME = "BAAI/bge-m3"
 MODEL_REVISION = "5617a9f61b028005a4858fdac845db406aefb181"
+DEFAULT_MODEL_PATH = Path(__file__).resolve().parents[2] / "models" / "bge-m3"
+MODEL_PATH = Path(os.environ.get("TRIQUERY_BGE_M3_PATH", DEFAULT_MODEL_PATH)).expanduser()
 EMBEDDING_DIMENSION = 1024
 EMBEDDINGS_PATH = INDEX_ROOT / "embeddings.npy"
 METADATA_PATH = INDEX_ROOT / "index_metadata.json"
 EMBEDDING_MAP_TABLE = "embedding_map"
 CPU_BATCH_SIZE = 8
 GPU_BATCH_SIZE = 32
+CPU_MEDIUM_LENGTH = 1024
+CPU_LONG_LENGTH = 2048
 
 
 @dataclass(frozen=True)
@@ -41,10 +46,15 @@ class EmbeddingBuildResult:
 
 
 def load_model(device: str = "cpu", *, local_files_only: bool = False) -> SentenceTransformer:
-    """Load the pinned sentence-transformers model, optionally from the local HF cache."""
+    """Load a local BGE-M3 copy when configured, otherwise the pinned Hub revision."""
+    has_local_model = (MODEL_PATH / "config.json").is_file() and (
+        (MODEL_PATH / "model.safetensors").is_file()
+        or (MODEL_PATH / "pytorch_model.bin").is_file()
+    )
+    model_source = str(MODEL_PATH) if has_local_model else MODEL_NAME
     model = SentenceTransformer(
-        MODEL_NAME,
-        revision=MODEL_REVISION,
+        model_source,
+        revision=MODEL_REVISION if model_source == MODEL_NAME else None,
         device=device,
         local_files_only=local_files_only,
     )
@@ -90,6 +100,55 @@ def encode_texts(
             f"model returned shape {matrix.shape}; expected ({len(texts)}, {EMBEDDING_DIMENSION})"
         )
     return matrix
+
+
+def encode_corpus_texts(
+    model: Any,
+    texts: list[str],
+    *,
+    batch_size: int,
+    checkpoint_dir: Path,
+    show_progress_bar: bool = False,
+) -> np.ndarray:
+    """Use smaller CPU batches for long chunks and restore original chunk order."""
+    tokenizer = getattr(model, "tokenizer", None)
+    if tokenizer is None or batch_size != CPU_BATCH_SIZE or len(texts) < 2:
+        return encode_texts(
+            model, texts, batch_size=batch_size, show_progress_bar=show_progress_bar
+        )
+
+    tokenized = tokenizer(texts, add_special_tokens=True, truncation=False, padding=False)
+    groups: dict[int, list[int]] = {}
+    for index, input_ids in enumerate(tokenized["input_ids"]):
+        length = len(input_ids)
+        group_size = 1 if length > CPU_LONG_LENGTH else (
+            2 if length > CPU_MEDIUM_LENGTH else CPU_BATCH_SIZE
+        )
+        groups.setdefault(group_size, []).append(index)
+
+    vectors = np.empty((len(texts), EMBEDDING_DIMENSION), dtype=np.float32)
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    completed = 0
+    for group_size, indices in sorted(groups.items()):
+        indices.sort(key=lambda i: len(tokenized["input_ids"][i]), reverse=True)
+        for start in range(0, len(indices), group_size):
+            batch = indices[start : start + group_size]
+            path = checkpoint_dir / ("-".join(map(str, batch)) + ".npy")
+            if path.exists():
+                values = np.load(path, allow_pickle=False)
+            else:
+                values = encode_texts(model, [texts[i] for i in batch], batch_size=group_size)
+                temp = path.with_suffix(".tmp")
+                with temp.open("wb") as stream:
+                    np.save(stream, values, allow_pickle=False)
+                temp.replace(path)
+            if values.shape != (len(batch), EMBEDDING_DIMENSION):
+                raise ValueError(f"Invalid embedding checkpoint: {path}")
+            vectors[batch] = values
+            completed += len(batch)
+            if show_progress_bar:
+                print(f"Embedded or resumed {completed}/{len(texts)}", flush=True)
+    return vectors
 
 
 def chunk_fingerprint(rows: Iterable[tuple[str, str, str, str]]) -> str:
@@ -186,7 +245,13 @@ def build_embeddings(
         )
     model = model_factory(device=device, local_files_only=False)
     texts = [f"{heading_path}\n{text}" for _, _, heading_path, text in rows]
-    matrix = encode_texts(model, texts, batch_size=batch_size, show_progress_bar=True)
+    checkpoints = INDEX_ROOT / "checkpoints" / MODEL_REVISION / fingerprint
+    if force or device == "cuda":
+        matrix = encode_texts(model, texts, batch_size=batch_size, show_progress_bar=True)
+    else:
+        matrix = encode_corpus_texts(
+            model, texts, batch_size=batch_size, checkpoint_dir=checkpoints, show_progress_bar=True
+        )
     temp_path = EMBEDDINGS_PATH.with_suffix(".npy.tmp")
     with temp_path.open("wb") as output:
         np.save(output, matrix, allow_pickle=False)

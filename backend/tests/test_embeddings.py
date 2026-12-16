@@ -64,3 +64,26 @@ def test_chunk_fingerprint_changes_when_chunk_text_changes() -> None:
     second = embeddings.chunk_fingerprint([("id", "section", "heading", "new text")])
 
     assert first != second
+
+
+def test_cpu_checkpoints_resume_in_original_order(tmp_path):
+    class Encoder:
+        calls = []
+
+        def tokenizer(self, texts, **kwargs):
+            return {"input_ids": [range(int(text)) for text in texts]}
+
+        def encode(self, texts, **kwargs):
+            self.calls.append(texts)
+            return np.eye(len(texts), embeddings.EMBEDDING_DIMENSION, k=int(texts[0]) % 10)
+
+    encoder = Encoder()
+    texts = ["2", "1025", "2049"]
+    options = dict(batch_size=embeddings.CPU_BATCH_SIZE, checkpoint_dir=tmp_path)
+    matrix = embeddings.encode_corpus_texts(encoder, texts, **options)
+    assert matrix.argmax(axis=1).tolist() == [2, 5, 9]
+    (tmp_path / "1.npy").unlink()
+    encoder.calls.clear()
+    resumed = embeddings.encode_corpus_texts(encoder, texts, **options)
+    assert encoder.calls == [["1025"]]
+    np.testing.assert_array_equal(matrix, resumed)
