@@ -5,7 +5,7 @@ import csv
 from collections import Counter
 from pathlib import Path
 
-from app.dataset import EXPECTED_INTENT_COUNTS, QueryRecord, TEMPLATE_AUTHOR, validate_file
+from app.dataset import EXPECTED_INTENT_COUNTS, TEMPLATE_AUTHOR, QueryRecord, validate_file
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 SHEET = DATA / "collection" / "master.csv"
