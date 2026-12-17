@@ -1,22 +1,22 @@
-# TriQuery · Writing a question
+# TriQuery · Solo authoring card
 
-Shivam will send you a short description of what someone needs to find out,
-an ID and a requested style. Send back one message per assignment.
+Shivam writes all 105 variants. One writer limits linguistic diversity and
+self-review can miss shared assumptions. Disclose both when reporting results.
 
-    ID:
-    Style:
-    Your question:
-    Your name or nickname:
+Work through each round one column of this table at a time. Use the numeric
+part of the ID. Take a break between passes and hide earlier text.
 
-Imagine typing into a developer help chat. Write it yourself in one line.
-Keep the task, constraints, product names and any exact commands or error codes.
-Use the wording that comes naturally. Normal typos and missing punctuation are
-fine. There’s no need to add mistakes, translate word for word or look up an answer.
+| IDs | First pass | Second pass | Third pass |
+|---|---|---|---|
+| I01, I04, I07, … | English | Hindi | Hinglish |
+| I02, I05, I08, … | Hindi | Hinglish | English |
+| I03, I06, I09, … | Hinglish | English | Hindi |
 
-- **en** — English as you normally type it.
-- **hi** — जैसे आप किसी दोस्त से पूछते हैं, वैसे देवनागरी में लिखें। तकनीकी शब्द English में रख सकते हैं।
-- **hinglish** — Roman letters mein likho, jaise chat mein Hindi aur English mix karte ho.
+Read only the situation. Imagine asking a developer in chat. Write each
+version independently. Never translate the English version or transliterate
+another draft. Use Devanagari for Hindi and Roman script for Hinglish.
+Keep natural spelling, mixed technical terms and punctuation. Preserve the
+goal and constraints. Skip search, docs lookup, AI and translators while writing.
 
-If the task is unclear, ask Shivam before adding details. Please skip AI,
-translation tools and TriQuery search. Reply privately and leave out personal
-details and secrets. You only need to send the question and the fields above.
+Set en_by, hi_by and hinglish_by to `Shivam`. After all passes, compare
+meaning, verify evidence and record self-review. Keep hidden text out of tuning.

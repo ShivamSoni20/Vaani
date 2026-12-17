@@ -14,23 +14,24 @@ The private folder and final JSONL are ignored by Git. Keep a private backup.
    Functions. Keep the task distinct across splits, including paraphrases.
    Keep I01–I23 for dev and I24–I35 for hidden test. Use the split totals below.
    Avoid using the already exercised password-reset demo as a hidden item.
-2. **Check the evidence.** Read the snapshot as described below. Enter
+2. **Write in three passes.** Follow the [authoring card](contributor-card.md).
+   Shivam writes all styles. This departs from the frozen spec's request for
+   friend contributions. The dataset reflects one person's vocabulary and
+   spelling habits. Report that limitation with results. Rotation cannot
+   establish how other people would phrase these needs.
+   Use only the neutral situation while writing. Hide prior versions, evidence
+   and labels. Never translate the English version. Do not run search while writing.
+   Set en_by, hi_by and hinglish_by to `Shivam` so every written_by is Shivam.
+3. **Check the evidence after drafting.** Read the snapshot as described below. Enter
    `true` or `false` in `answerable`. Separate multiple complete section IDs
    with `|`. Leave the cell blank for unanswerable items. In `review_notes`,
    record the supporting passage or the areas and terms checked for absence.
    If unsure, leave the row pending. A failed search alone cannot establish absence.
-3. **Collect independently.** Write your own variants and invite 2–3 friends.
-   Rotate Hindi and Hinglish assignments. Send each person the
-   [contributor card](contributor-card.md) plus only their ID, brief and requested
-   style. Keep other phrasings, labels and split private. A phone reply is enough.
-   Paste each message verbatim into `en`, `hi` or `hinglish`, with the author's
-   nickname in the matching `_by` column. Keep the original ID and split.
-4. **Review together.** Have a reviewer compare the actor, action, constraints
-   and requested outcome across the three variants. Check scripts and re-read
-   the evidence for all three. Ask the writer to clarify any drift. Preserve
-   natural spelling. Enter the reviewer's nickname in `reviewed_by` last.
-   These review fields stay in the sheet. Only the query fields are exported.
-5. **Separate hidden material.** Keep hidden replies with the collector. Once
+4. **Self-review later.** Compare actor, action, constraints and outcome across
+   the three variants. Recheck scripts and evidence. If meaning drifted, draft
+   again from the brief. Preserve natural spelling. Enter `Shivam` in reviewed_by
+   after checking and mark self-review in review_notes.
+5. **Separate hidden material.** Keep hidden drafts private. Once
    reviewed, close the hidden rows and exclude them from demos, debugging and
    tuning. Filtering a spreadsheet does not hide its contents from recipients.
    Share only selected dev rows with anyone working on fixes.
@@ -67,8 +68,8 @@ Write how a developer would genuinely ask, not a literal word-for-word translati
 - **Hinglish:** Use Roman script and natural code-switching. Do not mechanically transliterate the Hindi sentence.
 - Across all styles, preserve the same intent and answer requirements.
 - Include realistic spelling variation and mixed words, but do not deliberately make every query noisy.
-- Ask different people to contribute so the dataset does not represent one person's phrasing habits.
-- Record the contributor in `written_by`; use a stable name or agreed pseudonym.
+- Rotate the first style by intent, as shown on the authoring card.
+- Use `Shivam` for every required `written_by`.
 
 Do not copy the placeholder wording from the template into the real dataset.
 
@@ -113,7 +114,7 @@ Repeated headings may have numeric suffixes. Exclude the unfinished
 | `split` | Exactly `dev` or `test`; identical for an intent. |
 | `answerable` | Explicit boolean shared by all styles of an intent. |
 | `gold_section_ids` | Non-empty for answerable records; empty for unanswerable records. |
-| `written_by` | Contributor name or stable pseudonym. |
+| `written_by` | Required author name, `Shivam`. |
 
 The machine-readable contract is [`data/questions.schema.json`](../data/questions.schema.json).
 
