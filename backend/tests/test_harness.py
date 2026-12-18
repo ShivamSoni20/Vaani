@@ -1,0 +1,226 @@
+"""Synthetic fixtures only. Never start or download a model."""
+
+import asyncio
+import json
+import time
+
+import pytest
+from fastapi import HTTPException
+from fastapi.testclient import TestClient
+from langsmith.utils import tracing_is_enabled
+from pydantic import ValidationError
+
+from app import harness, library, local_llm, vaani
+
+ROW = dict(id="a:1:0", text="Private amount 42.", name="secret", dense=0.8, bm25=1.2, score=0.03)
+CLAIM = {"source": "1", "text": "The amount is 42."}
+OK = {"supported": True, "quote": "Private amount 42."}
+
+
+def simulate(monkeypatch, outputs, rows=None):
+    calls = []
+    pending = iter(outputs)
+
+    async def fake(system, data, schema):
+        assert not tracing_is_enabled()
+        calls.append(data)
+        return next(pending)
+
+    monkeypatch.setattr(local_llm, "complete", fake)
+    monkeypatch.setattr(library, "retrieve", lambda q, d: [ROW] if rows is None else rows)
+    return calls
+
+
+def run(**limits):
+    return asyncio.run(harness.run("sensitive question", limits=harness.Limits(**limits)))
+
+
+def test_success_trace_private(monkeypatch):
+    monkeypatch.setenv("LANGSMITH_TRACING", "true")
+    simulate(monkeypatch, [{"claims": [CLAIM]}, OK])
+    reply = run()
+    trace = reply["trace"]
+    assert reply["answer"] == CLAIM["text"] and reply["sources"] == [ROW]
+    assert trace["verification"] == "passed" and trace["outcome"] == "answered"
+    assert [s["node"] for s in trace["spans"]] == [
+        "router",
+        "retrieve",
+        "grade",
+        "generate",
+        "verify",
+        "answer",
+        "memory_update",
+    ]
+    assert trace["spans"][1]["hits"] == [
+        dict(chunk_id="a:1:0", bm25=1.2, dense=0.8, rrf=0.03, rerank=None, eligible=True)
+    ]
+    assert all(s["elapsed_ms"] >= 0 for s in trace["spans"])
+    for private in ("secret", "Private amount", "sensitive question", CLAIM["text"]):
+        assert private not in json.dumps(trace)
+
+
+def test_rewrites_bounded(monkeypatch):
+    calls = simulate(monkeypatch, [{"query": "first"}, {"query": "second"}], [dict(ROW, dense=0.2)])
+    reply = run(max_rewrites=2)
+    assert reply["refused"] and not reply["sources"]
+    assert len(calls) == reply["trace"]["rewrites"] == 2
+    assert sum(s["node"] == "retrieve" for s in reply["trace"]["spans"]) == 3
+    assert reply["trace"]["verification"] == "not_run"
+
+
+def test_rewrite_preserves_scope_and_original_question(monkeypatch):
+    calls = simulate(monkeypatch, [{"query": "better"}, {"claims": [CLAIM]}, OK])
+    seen = []
+
+    def retrieve(q, doc):
+        seen.append((q, doc))
+        return [dict(ROW, dense=0.8 if q == "better" else 0.1)]
+
+    monkeypatch.setattr(library, "retrieve", retrieve)
+    reply = asyncio.run(harness.run("kab hai", "fixture", harness.Limits(max_rewrites=2)))
+    assert seen == [("kab hai", "fixture"), ("better", "fixture")]
+    assert all(c["question"] == "kab hai" for c in calls)
+    assert reply["style"] == "Hinglish" and not reply["refused"]
+
+
+@pytest.mark.parametrize("response", [{}, {"query": "sensitive question"}])
+def test_bad_rewrite_stops(monkeypatch, response):
+    calls = simulate(monkeypatch, [response], [dict(ROW, dense=0.2)])
+    assert run(max_rewrites=2)["refused"]
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize(
+    "draft,verdict",
+    [
+        ({}, "no_claims"),
+        ({"claims": []}, "no_claims"),
+        ({"claims": [{"text": "Unsupported"}]}, "no_claims"),
+        ({"claims": [dict(CLAIM, source="9")]}, "invalid_citation"),
+    ],
+)
+def test_bad_source_regenerate_once(monkeypatch, draft, verdict):
+    calls = simulate(monkeypatch, [draft, draft])
+    result = run()
+    assert result["refused"] and not result["sources"]
+    assert len(calls) == 2 and result["trace"]["regenerations"] == 1
+    assert result["trace"]["verification"] == verdict
+
+
+def test_retry_fixes_unsupported_second_claim(monkeypatch):
+    simulate(
+        monkeypatch,
+        [
+            {"claims": [CLAIM, dict(CLAIM, text="It is red.")]},
+            OK,
+            {"supported": False, "quote": ""},
+            {"claims": [CLAIM]},
+            OK,
+        ],
+    )
+    result = run()
+    assert not result["refused"] and result["answer"] == CLAIM["text"]
+    assert [s["verification"] for s in result["trace"]["spans"] if "verification" in s] == [
+        "unsupported",
+        "passed",
+    ]
+
+
+@pytest.mark.parametrize(
+    "claim,decision,reason",
+    [
+        (CLAIM, dict(OK, quote="fabricated"), "invalid_quote"),
+        (dict(CLAIM, text="The amount is 142."), OK, "unsupported_number"),
+        (dict(CLAIM, text="The amount is not 42."), OK, "polarity_mismatch"),
+        (CLAIM, dict(OK, supported="yes"), "unsupported"),
+    ],
+)
+def test_verification_fails_closed(monkeypatch, claim, decision, reason):
+    simulate(monkeypatch, [{"claims": [claim]}, decision])
+    result = run(max_regenerations=0)
+    assert result["refused"] and not result["sources"]
+    assert result["trace"]["verification"] == reason
+
+
+def test_wrong_unit_rejected_even_if_model_agrees(monkeypatch):
+    quote = "Size limit is 50 MiB."
+    simulate(
+        monkeypatch,
+        [
+            {"claims": [dict(CLAIM, text="Size limit is 50 GiB.")]},
+            dict(OK, quote=quote),
+        ],
+        [dict(ROW, text=quote)],
+    )
+    result = run(max_regenerations=0)
+    assert result["refused"] and result["trace"]["verification"] == "unsupported_number"
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {"max_rewrites": 3},
+        {"max_regenerations": 2},
+        {"model_seconds": 0},
+        {"retrieve_seconds": -1},
+        {"run_seconds": float("inf")},
+    ],
+)
+def test_invalid_limits(options):
+    with pytest.raises(ValidationError):
+        harness.Limits(**options)
+
+
+@pytest.mark.parametrize("deadline", ["retrieve_seconds", "model_seconds", "run_seconds"])
+def test_deadlines_fail_closed(monkeypatch, deadline):
+    def retrieve(q, doc):
+        if deadline == "retrieve_seconds":
+            time.sleep(0.08)
+        return [ROW]
+
+    async def slow(*args):
+        await asyncio.sleep(1)
+
+    monkeypatch.setattr(library, "retrieve", retrieve)
+    monkeypatch.setattr(local_llm, "complete", slow)
+    trace = {}
+    limits = harness.Limits(**{deadline: 0.02})
+    with pytest.raises(HTTPException) as exc:
+        asyncio.run(harness.run("test", limits=limits, trace=trace))
+    assert exc.value.status_code == 504
+    assert trace["outcome"] == "timeout" and trace["elapsed_ms"] > 0
+
+
+def test_http_error_trace(monkeypatch):
+    def missing(q, doc):
+        raise HTTPException(404, "Document unavailable.")
+
+    monkeypatch.setattr(library, "retrieve", missing)
+    response = TestClient(vaani.app).post("/api/ask", json={"query": "sensitive question"})
+    assert response.status_code == 404
+    assert response.json()["trace"]["spans"][-1]["status"] == "error"
+    assert "sensitive question" not in response.text
+
+
+def test_unexpected_error_redacts_private_data(monkeypatch):
+    def broken(q, doc):
+        raise RuntimeError("Private document contents")
+
+    monkeypatch.setattr(library, "retrieve", broken)
+    response = TestClient(vaani.app).post("/api/ask", json={"query": "test"})
+    assert response.status_code == 500
+    assert "Private" not in response.text
+    assert response.json()["trace"]["spans"][-1]["status"] == "error"
+
+
+def test_blank_question():
+    response = TestClient(vaani.app).post("/api/ask", json={"query": "   "})
+    assert response.status_code == 422
+
+
+def test_in_flight_deletion_blocks_answer(monkeypatch, tmp_path):
+    monkeypatch.setattr(library, "ROOT", tmp_path)
+    simulate(monkeypatch, [{"claims": [CLAIM]}, OK], [dict(ROW, document_id="erased")])
+    response = TestClient(vaani.app).post("/api/ask", json={"query": "test"})
+    assert response.status_code == 404 and "Private" not in response.text
+    assert response.json()["trace"]["outcome"] == "error"

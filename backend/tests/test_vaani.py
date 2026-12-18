@@ -2,7 +2,7 @@ import pymupdf
 import pytest
 from fastapi.testclient import TestClient
 
-from app import library, vaani
+from app import library, local_llm, vaani
 
 
 @pytest.fixture
@@ -14,7 +14,13 @@ def client(tmp_path, monkeypatch):
 
     monkeypatch.setattr(library, "embed", embed)
     monkeypatch.setattr(vaani, "setup", lambda: None)
-    monkeypatch.setattr(vaani, "generate", lambda q, lang, rows: ("fixture", rows[:1]))
+
+    async def fake_llm(system, data, schema):
+        if "claim" in data:
+            return {"supported": True, "quote": "blue"}
+        return {"claims": [{"text": "blue", "source": "1"}]}
+
+    monkeypatch.setattr(local_llm, "complete", fake_llm)
     return TestClient(vaani.app)
 
 

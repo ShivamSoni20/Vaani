@@ -1,0 +1,255 @@
+"""Request-scoped LangGraph orchestration and content-free local diagnostics."""
+
+import asyncio
+import os
+import re
+from threading import RLock
+from time import perf_counter
+from typing import TypedDict
+from uuid import uuid4
+
+from fastapi import HTTPException
+from langgraph.graph import END, START, StateGraph
+from langsmith import tracing_context
+from pydantic import BaseModel, ConfigDict, Field
+
+from app import library, local_llm
+
+library_lock = RLock()
+REFUSAL = {
+    "English": "I couldn't find that in your documents.",
+    "Hindi": "आपके दस्तावेज़ों में यह जानकारी नहीं मिली।",
+    "Hinglish": "Aapke documents mein ye jaankari nahi mili.",
+}
+
+
+class Limits(BaseModel):
+    model_config = ConfigDict(frozen=True, allow_inf_nan=False)
+    min_cosine: float = Field(0.50, ge=0, le=1)
+    # Experimental until the PRD recall/refusal gate has been measured.
+    max_rewrites: int = Field(0, ge=0, le=2)
+    max_regenerations: int = Field(1, ge=0, le=1)
+    retrieve_seconds: float = Field(180, gt=0)
+    model_seconds: float = Field(240, gt=0)
+    run_seconds: float = Field(360, gt=0)
+
+
+LIMITS = Limits.model_validate(
+    {
+        name: os.environ["VAANI_" + name.upper()]
+        for name in Limits.model_fields
+        if "VAANI_" + name.upper() in os.environ
+    }
+)
+
+
+class State(TypedDict, total=False):
+    question: str
+    doc: str | None
+    limits: Limits
+    trace: dict
+    queries: list[str]
+    rows: list[dict]
+    has_hits: bool
+    evidence: dict[str, str]
+    claims: list[local_llm.Claim]
+    reply: dict
+    messages: list[dict]
+
+
+def style(q):
+    if re.search(r"[\u0900-\u097f]", q):
+        return "Hindi"
+    if re.search(
+        r"\b(kaise|kya|hai|hain|mein|kab|kitna|kitni|kahan|karu|batao|mujhe|nahi|ka|ki|ke)\b",
+        q,
+        re.I,
+    ):
+        return "Hinglish"
+    return "English"
+
+
+async def router(state):
+    question = state["question"]
+    summary = re.search(r"\b(summarize|summarise|summary|saar)\b|सारांश", question, re.I)
+    state["trace"].update(style=style(question), intent="summary" if summary else "question")
+    return {"queries": [question]}
+
+
+def search(query, doc):
+    # A timed-out worker must release the local Qdrant directory before deletion.
+    with library_lock:
+        return library.retrieve(query, doc)
+
+
+async def retrieve(state):
+    rows = await asyncio.to_thread(search, state["queries"][-1], state["doc"])
+    state["trace"]["spans"][-1]["hits"] = [
+        dict(
+            chunk_id=row["id"],
+            bm25=row["bm25"],
+            dense=row["dense"],
+            rerank=None,
+            rrf=row["score"],
+            eligible=eligible(row, state["limits"]),
+        )
+        for row in rows
+    ]
+    return {"rows": rows, "has_hits": bool(rows)}
+
+
+def eligible(row, limits):
+    return row["dense"] is not None and row["dense"] >= limits.min_cosine
+
+
+async def grade(state):
+    rows = [row for row in state["rows"] if eligible(row, state["limits"])]
+    evidence = local_llm.evidence_for(rows)
+    state["trace"]["spans"][-1]["evidence_ids"] = [rows[int(i) - 1]["id"] for i in evidence]
+    return {"rows": rows, "evidence": evidence}
+
+
+def after_grade(state):
+    if state["evidence"]:
+        return "generate"
+    trace = state["trace"]
+    if state["has_hits"] and trace["rewrites"] < state["limits"].max_rewrites:
+        return "rewrite"
+    return "refuse"
+
+
+async def rewrite(state):
+    state["trace"]["rewrites"] += 1
+    query = await local_llm.rewrite(state["question"], state["queries"][-1])
+    if not query or query.casefold() in {q.casefold() for q in state["queries"]}:
+        return {"queries": []}
+    return {"queries": [*state["queries"], query]}
+
+
+async def generate(state):
+    trace = state["trace"]
+    retry = "claims" in state
+    if retry:
+        trace["regenerations"] += 1
+    claims = await local_llm.generate(state["question"], trace["style"], state["evidence"], retry)
+    return {"claims": claims}
+
+
+async def verify(state):
+    verdict = await local_llm.verify(state["question"], state["claims"], state["evidence"])
+    state["trace"]["verification"] = verdict
+    state["trace"]["spans"][-1]["verification"] = verdict
+    return {}
+
+
+def after_verify(state):
+    trace = state["trace"]
+    if trace["verification"] == "passed":
+        return "answer"
+    if trace["regenerations"] < state["limits"].max_regenerations:
+        return "generate"
+    return "refuse"
+
+
+async def answer(state):
+    rows = state["rows"]
+    claims = state["claims"]
+    sources = [rows[int(key) - 1] for key in dict.fromkeys(c.source for c in claims)]
+    return {
+        "reply": dict(
+            answer=" ".join(c.text for c in claims),
+            sources=sources,
+            refused=False,
+            style=state["trace"]["style"],
+        )
+    }
+
+
+async def refuse(state):
+    language = state["trace"]["style"]
+    return {"reply": dict(answer=REFUSAL[language], sources=[], refused=True, style=language)}
+
+
+async def memory_update(state):
+    # Phase 2 retains a turn only for this request. No cross-session store or checkpointer.
+    return {
+        "messages": [
+            {"role": "user", "content": state["question"]},
+            {"role": "assistant", "content": state["reply"]["answer"]},
+        ]
+    }
+
+
+def elapsed(start):
+    return round((perf_counter() - start) * 1000, 3)
+
+
+def instrument(node):
+    async def run(state: State):
+        started = perf_counter()
+        span = dict(node=node.__name__, span_id=uuid4().hex[:16], status="ok")
+        state["trace"]["spans"].append(span)
+        limits = state["limits"]
+        seconds = limits.retrieve_seconds if node == retrieve else limits.model_seconds
+        try:
+            async with asyncio.timeout(seconds):
+                return await node(state)
+        except (TimeoutError, asyncio.CancelledError):
+            span["status"] = "timeout"
+            raise
+        except Exception:
+            span["status"] = "error"
+            raise
+        finally:
+            span["elapsed_ms"] = elapsed(started)
+
+    return run
+
+
+def build_graph():
+    graph = StateGraph(State)
+    for node in (router, retrieve, grade, rewrite, generate, verify, answer, refuse, memory_update):
+        graph.add_node(node.__name__, instrument(node))
+    graph.add_edge(START, "router")
+    graph.add_edge("router", "retrieve")
+    graph.add_edge("retrieve", "grade")
+    graph.add_conditional_edges("grade", after_grade)
+    graph.add_conditional_edges("rewrite", lambda s: "retrieve" if s["queries"] else "refuse")
+    graph.add_edge("generate", "verify")
+    graph.add_conditional_edges("verify", after_verify)
+    graph.add_edge("answer", "memory_update")
+    graph.add_edge("refuse", "memory_update")
+    graph.add_edge("memory_update", END)
+    return graph.compile()
+
+
+GRAPH = build_graph()
+
+
+async def run(question, doc=None, limits=LIMITS, *, trace=None):
+    started = perf_counter()
+    if trace is None:
+        trace = {}
+    trace.update(
+        run_id=uuid4().hex,
+        rewrites=0,
+        regenerations=0,
+        spans=[],
+        verification="not_run",
+        outcome="error",
+        style=style(question),
+        intent="question",
+    )
+    state = State(question=question, doc=doc, trace=trace, limits=limits)
+    try:
+        with tracing_context(enabled=False):
+            async with asyncio.timeout(limits.run_seconds):
+                result = await GRAPH.ainvoke(state)
+        reply = result["reply"]
+        trace["outcome"] = "refused" if reply["refused"] else "answered"
+        return dict(**reply, trace=trace)
+    except TimeoutError as exc:
+        trace["outcome"] = "timeout"
+        raise HTTPException(504, "Local processing timed out. Please retry.") from exc
+    finally:
+        trace["elapsed_ms"] = elapsed(started)
