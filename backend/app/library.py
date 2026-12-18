@@ -13,6 +13,7 @@ from qdrant_client import QdrantClient, models
 from app.bm25 import BM25Index, SearchChunk
 from app.dense import DenseHit, reciprocal_rank_fusion
 from app.embeddings import MODEL_PATH, encode_texts, load_model
+from app.guardrails import blocked_pages, document_warnings
 
 ROOT = Path(__file__).resolve().parents[2] / "data/vaani"
 LIMIT = 50 * 1024 * 1024
@@ -55,8 +56,11 @@ def extract(name, raw):
     return pages
 
 
-def chunks(doc, pages):
+def chunks(doc, pages, blocked):
+    excluded = set(blocked)
     for page, text in enumerate(pages, 1):
+        if page in excluded:
+            continue
         for start in range(0, len(text), 700):
             end = min(len(text), start + 800)
             if text[start:end].strip():
@@ -72,24 +76,34 @@ def chunks(doc, pages):
                 break
 
 
+def _pages(folder):
+    return json.loads((folder / "pages.json").read_text(encoding="utf8"))
+
+
 def documents():
-    return [
-        json.loads(p.read_text(encoding="utf8"))
-        for p in sorted(ROOT.glob("*/meta.json"))
-        if not p.parent.name.startswith(".")
-    ]
+    docs = []
+    for path in sorted(ROOT.glob("*/meta.json")):
+        if path.parent.name.startswith("."):
+            continue
+        meta = json.loads(path.read_text(encoding="utf8"))
+        if "warnings" not in meta:  # Libraries indexed before screening was introduced.
+            pages = _pages(path.parent)
+            meta["warnings"] = document_warnings(pages, blocked_pages(pages))
+        docs.append(meta)
+    return docs
 
 
 def ingest(name, raw):
     pages = extract(name, raw)
+    blocked = blocked_pages(pages)
     doc = uuid4().hex
     folder = ROOT / ("." + doc)
     folder.mkdir(parents=True)
-    meta = dict(id=doc, name=name, pages=len(pages))
+    meta = dict(id=doc, name=name, pages=len(pages), warnings=document_warnings(pages, blocked))
     try:
         (folder / "original").write_bytes(raw)
         (folder / "pages.json").write_text(json.dumps(pages), encoding="utf8")
-        rows = list(chunks(doc, pages))
+        rows = list(chunks(doc, pages, blocked))
         client = QdrantClient(path=str(folder / "vectors"))
         try:
             client.create_collection(
@@ -122,18 +136,34 @@ def retrieve(query, doc=None):
         raise HTTPException(404, "Document unavailable.")
     if not selected:
         return []
-    vector = embed([query])[0]
+    vector = None
     rows = {}
     dense = []
     for d in selected:
         folder = ROOT / d["id"]
-        pages = json.loads((folder / "pages.json").read_text(encoding="utf8"))
-        for row in chunks(d["id"], pages):
+        pages = _pages(folder)
+        blocked = blocked_pages(pages)
+        if len(blocked) == len(pages):
+            continue
+        for row in chunks(d["id"], pages, blocked):
             rows[row["id"]] = dict(row, name=d["name"])
+        if vector is None:
+            vector = embed([query])[0]
+        # Legacy stores can contain unsafe points. Filter before ranking so
+        # they cannot displace eligible chunks from the top 50.
+        query_filter = None
+        if blocked:
+            query_filter = models.Filter(
+                must_not=[models.FieldCondition(key="page", match=models.MatchAny(any=blocked))]
+            )
         client = QdrantClient(path=str(folder / "vectors"))
         try:
-            for hit in client.query_points("pages", query=vector, limit=50).points:
+            for hit in client.query_points(
+                "pages", query=vector, query_filter=query_filter, limit=50
+            ).points:
                 key = hit.payload["id"]
+                if key not in rows:
+                    continue
                 dense.append(DenseHit(key, d["name"], rows[key]["text"], hit.score, key))
         finally:
             client.close()
