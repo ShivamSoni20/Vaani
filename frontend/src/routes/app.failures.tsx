@@ -53,7 +53,7 @@ const chip = (active: boolean) =>
   );
 
 function FailuresPage() {
-  const search = Route.useSearch();
+  const search: FailureSearch = Route.useSearch();
   const navigate = Route.useNavigate();
   const [open, setOpen] = useState<string | null>(null);
 
