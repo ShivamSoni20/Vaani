@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Local retrieval and evaluation backend for the TriQuery multilingual study"
 requires-python = ">=3.12,<3.14"
 dependencies = [
+  "pymupdf>=1.26",
+  "python-multipart>=0.0.22",
+  "qdrant-client>=1.15,<2",
   "fastapi>=0.115,<1.0",
   "httpx>=0.28,<1.0",
   "numpy>=2.2,<3.0",

@@ -11,6 +11,7 @@ lerna-debug.log*
 .venv/
 backend/.venv/
 models/
+/data/vaani/
 /data/collection/
 /data/questions.jsonl
 __pycache__/
