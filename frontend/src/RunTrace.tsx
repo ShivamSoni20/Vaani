@@ -3,7 +3,7 @@ type Hit = {
   bm25: number | null;
   dense: number | null;
   rerank: number | null;
-  rrf: number;
+  rrf: number | null;
   eligible: boolean;
 };
 
@@ -18,6 +18,7 @@ export type Trace = {
   elapsed_ms: number;
   spans: {
     node: string;
+    tool?: string;
     elapsed_ms: number;
     status: string;
     hits?: Hit[];
@@ -81,7 +82,14 @@ export function RunTrace({ trace }: { trace: Trace }) {
       <ol className="list-decimal list-inside divide-y">
         {trace.spans.map((span, i) => (
           <li key={i} className="py-2">
-            <span className="font-mono">{span.node}</span> · {span.status}
+            <span className="font-mono">{span.node}</span>
+            {span.tool && (
+              <>
+                {" "}
+                · <code>{span.tool}</code>
+              </>
+            )}{" "}
+            · {span.status}
             {span.verification && <> · {span.verification}</>} · {span.elapsed_ms} ms
             {span.hits && <Retrieval hits={span.hits} />}
           </li>
