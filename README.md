@@ -1,8 +1,10 @@
 # Vaani
 
 Vaani answers questions about local PDF, TXT and Markdown files with page
-citations. The Phase 3 build adds saved chats, typed document tools and a
-local MCP server. Voice and the formal language evaluation are pending.
+citations. The Phase 4 build adds microphone input and spoken answers to saved
+chats, typed document tools and the local MCP server. Speech requires separate
+local model files. See [voice setup and limitations](docs/vaani-phase-4.md).
+Formal language evaluation is pending.
 
 ## Run on the configured Windows machine
 
