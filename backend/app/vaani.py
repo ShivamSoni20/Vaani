@@ -11,12 +11,13 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app import document_tools, harness, library, memory
+from app import document_tools, harness, library, memory, voice
 from app.harness import library_lock as lock
 from app.local_llm import setup
 
 FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend/dist"
 app = FastAPI(title="Vaani", docs_url=None, redoc_url=None)
+app.include_router(voice.router)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 
 
