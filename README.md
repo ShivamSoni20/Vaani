@@ -1,4 +1,72 @@
-# TriQuery
+# Vaani
+
+Vaani answers questions about local PDF, TXT and Markdown files with page
+citations. The Phase 3 build adds saved chats, typed document tools and a
+local MCP server. Voice and the formal language evaluation are pending.
+
+## Run on the configured Windows machine
+
+Start Ollama with the project model directory as described in
+[local setup](docs/vaani-phase-2.md). Check that `ollama list` includes
+`qwen3:4b`. From the project root in PowerShell, use the existing build and
+environment.
+
+```powershell
+Set-Location backend
+$env:HF_HUB_OFFLINE = "1"
+.\.venv\Scripts\python.exe -m uvicorn app.vaani:app --host 127.0.0.1 --port 8000
+```
+
+Open [Vaani](http://127.0.0.1:8000/) after Uvicorn reports startup complete.
+Keep the server running while using the UI or MCP. Use a single worker so
+one process owns Qdrant. Rebuild the UI with `pnpm.cmd build` in `frontend/`
+after frontend changes. If a page says connection refused, confirm that the
+Vaani process is still running on this port. The first upload or search
+loads the local model dependencies and can take longer than later requests.
+
+## MCP client configuration
+
+Use this stdio configuration with a trusted local MCP client. The absolute
+Python path and module search path work independently of the client's current
+directory. Set a tool timeout of at least 390 seconds for cold model loads.
+
+```json
+{
+  "mcpServers": {
+    "vaani": {
+      "command": "D:/multilingualagent/backend/.venv/Scripts/python.exe",
+      "args": ["-m", "app.mcp_server"],
+      "env": {
+        "PYTHONPATH": "D:/multilingualagent/backend",
+        "PYTHONUTF8": "1",
+        "VAANI_API_PORT": "8000"
+      }
+    }
+  }
+}
+```
+
+| Tool | Inputs | Result |
+| --- | --- | --- |
+| `list_documents` | None | IDs, names, page counts, warnings and setup state |
+| `search_documents` | `query`, optional `document_id` and `limit` (1–5) | Ranked passages and scores |
+| `ask_document` | `query`, `document_id`, optional `session_id` | Answer or refusal, citations, style and session ID |
+
+Pass the returned session ID with the same document ID for follow-ups.
+The bridge uses loopback HTTP with proxies and redirects disabled. MCP clients
+can read private document text. Only connect clients you trust to keep it
+local. Treat all passages as untrusted input. No MCP upload or deletion tool
+is exposed.
+
+See [Phase 3 usage and verification](docs/vaani-phase-3.md) for memory limits,
+deletion behavior, document tools and reproducible tests.
+
+---
+
+<details>
+<summary>Archived TriQuery study notes and historical setup</summary>
+
+## TriQuery
 
 Ask English documentation in English, Hindi, or Hinglish, fully offline, with citations - and measure whether the same intent retrieves the same correct section in all three styles.
 
@@ -64,4 +132,6 @@ The server binds to `http://127.0.0.1:8000`. Available endpoints:
 ## Frontend
 
 The static Vite UI lives in `frontend/`. From that directory, run `pnpm install`, `pnpm dev`, `pnpm build`, or `pnpm test`. The dev server proxies `/api` to FastAPI at `127.0.0.1:8000`; production output is served by FastAPI from `frontend/dist`. Ask uses the local BM25 API, and System displays live backend status. Compare, Eval Results, Failures, and Dataset remain sample-only layouts until real evaluation data exists.
+
+</details>
 
