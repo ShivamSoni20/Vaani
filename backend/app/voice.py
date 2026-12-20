@@ -77,9 +77,19 @@ def _piper(language: Language):
 class FasterWhisper:
     def transcribe(self, samples, language):
         with model_lock:
-            segments, info = _whisper().transcribe(
+            model = _whisper()
+            if language is None:
+                language, _, _ = model.detect_language(audio=samples)
+            # The language token alone can yield Urdu or Roman script for Hindi.
+            # Supply only a greeting as script context, never document or query text.
+            segments, info = model.transcribe(
                 samples,
                 language=language,
+                initial_prompt="नमस्ते।" if language == "hi" else None,
+                temperature=0.0,
+                # Prevent runaway decoding loops on short, ambiguous utterances.
+                no_repeat_ngram_size=8,
+                without_timestamps=True,
                 task="transcribe",
                 vad_filter=True,
                 condition_on_previous_text=False,

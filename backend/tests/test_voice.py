@@ -197,3 +197,26 @@ def test_local_integrity_check(tmp_path):
     assert asset.check(path)
     path.write_bytes(b"jello\n")
     assert not asset.check(path)
+
+
+@pytest.mark.parametrize("selected", [None, "en", "hi"])
+@pytest.mark.parametrize("detected", ["en", "hi"])
+def test_script_context_follows_selected_or_detected_language(monkeypatch, selected, detected):
+    language = selected or detected
+    samples = np.ones(16000, dtype=np.float32)
+
+    class Model:
+        def detect_language(self, audio):
+            assert selected is None and audio is samples
+            return detected, 0.98, []
+
+        def transcribe(self, audio, **options):
+            assert audio is samples and options["language"] == language
+            assert options["initial_prompt"] == ("नमस्ते।" if language == "hi" else None)
+            assert options["temperature"] == 0.0
+            assert options["without_timestamps"] and options["no_repeat_ngram_size"] > 0
+            return iter([SimpleNamespace(text="speech")]), SimpleNamespace(language=language)
+
+    monkeypatch.setattr(voice, "_whisper", Model)
+    result = voice.FasterWhisper().transcribe(samples, selected)
+    assert result.language == language and result.text == "speech"
