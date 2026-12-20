@@ -58,8 +58,12 @@ checks sizes for availability and verifies integrity again on first model load.
 | `POST /api/voice/speak` | Send JSON with `text` and `style`. Returns a WAV stream for local playback. |
 
 PyAV decodes local WebM, Ogg, MP4 or WAV audio to 16 kHz mono samples.
-Faster Whisper uses CPU int8 with voice activity detection. Piper also runs
-on the CPU. Speech inference is serialized to limit memory use. Browser
+Faster Whisper uses CPU int8 with voice activity detection. For detected or
+selected Hindi, Whisper gets a short Devanagari greeting as script context.
+This can help with script selection. Short Hindi recordings can still lose
+important words, particularly English loanwords. Check the question before
+submitting it. Vaani does not automatically replace transcript text.
+Piper runs on the CPU. Speech inference is serialized to limit memory use. Browser
 cancellation stops playback or abandons a pending response. An inference
 already running on the server may finish.
 
@@ -86,3 +90,48 @@ $env:PYTHONUTF8 = "1"
 $env:VAANI_VOICE_REAL = "1"
 .\.venv\Scripts\python.exe -m pytest -s -v tests/test_voice_local.py
 ```
+
+### Browser playback check
+
+Build the frontend with `pnpm.cmd build` in `frontend` first. This separate,
+opt-in test needs Chrome, the speech files, local BGE-M3 and Ollama serving
+`qwen3:4b`. Set `VAANI_CHROME` to the browser executable if Chrome is installed
+in a different location. Run from `backend` in PowerShell.
+
+```powershell
+$env:HF_HUB_OFFLINE = "1"
+$env:PYTHONUTF8 = "1"
+$env:VAANI_VOICE_BROWSER = "1"
+.\.venv\Scripts\python.exe -m pytest -s -v tests/test_voice_browser.py
+```
+
+The test runs Vaani on an ephemeral loopback port with a temporary library and
+browser profile. It uploads the project's Phase 1 guide. Piper supplies the
+input speech in place of a physical microphone. Chrome records the stream and
+Vaani transcribes it with the selected language. The test reports the raw
+draft and requires a recognizable keyword before **Ask**. It sends the
+English draft unchanged. For Hindi it exercises manual review by editing the
+field to match the spoken question if needed. It reports the submitted text
+and whether it was edited. It requires the upload limit and a page 1 citation
+in each answer. It then stops **Listen** during playback and replays the
+answer to the browser's natural end event.
+
+Chrome runs muted. These checks exercise the speech engines and browser media
+controls. They cannot establish microphone quality, speaker output, natural
+pronunciation or transcription accuracy on human speech.
+
+### What the local smoke test showed
+
+On 21 December 2026, the eight pinned files passed verification at a combined
+274,610,140 bytes. The direct English round trip reproduced “What is the file
+upload size limit?” exactly. The Hindi recording of “फ़ाइल अपलोड करने की सीमा
+कितनी है?” returned “बाला भूर करने की सीमाग कितनी है?”. The keyword check
+matched part of “सीमाग” even though the transcript lost the upload terms.
+
+An unedited Hindi draft in the browser led to an insufficient-evidence
+refusal. In the review test, the English draft went through unchanged and the
+test corrected the Hindi draft before submission. Both answers gave 50 MiB
+and cited page 1 of `vaani-phase-1.md`. Chrome stopped and replayed both.
+The English replay reached the end at 3.36 seconds and Hindi at 3.81 seconds.
+Speech and timings vary across runs. This is a check of the review and
+playback workflow. Accurate hands-free Hindi use remains unverified.
