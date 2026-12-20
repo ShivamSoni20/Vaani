@@ -10,8 +10,12 @@ import {
   TriangleAlert,
   History,
   MessageSquarePlus,
+  Mic,
+  Square,
+  Volume2,
 } from "lucide-react";
 import { RunTrace, type Trace } from "./RunTrace";
+import { useVoice } from "./useVoice";
 import "./styles.css";
 
 type Doc = { id: string; name: string; pages: number; warnings?: string[] };
@@ -65,6 +69,8 @@ export function Vaani() {
   const [docs, setDocs] = useState<Doc[]>([]),
     [scope, select] = useState<string | string[]>(""),
     [query, type] = useState(""),
+    [language, setLanguage] = useState("auto"),
+    [transcribed, setTranscribed] = useState(false),
     [error, fail] = useState<ApiError>(),
     [developerMode, setDeveloperMode] = useState(false),
     [busy, stage] = useState(""),
@@ -73,6 +79,10 @@ export function Vaani() {
     [session, setSession] = useState<string | null>(null),
     [saved, setSaved] = useState<SavedChat[]>(),
     [source, show] = useState<Source>();
+  const voice = useVoice();
+  const recording = voice.phase === "recording";
+  const capturing = voice.phase !== "idle";
+  const canAsk = docs.length > 0 && !busy && !capturing && query.trim() && query.length <= 500;
   // A saved comparison is scoped on the backend by its session ID.
   const documentId = Array.isArray(scope) ? "" : scope;
   function remember(id: string | null) {
@@ -86,6 +96,8 @@ export function Vaani() {
     }
   }
   function changeChat(scope: string | string[], id: string | null = null, turns: Turn[] = []) {
+    voice.cancel();
+    setTranscribed(false);
     select(scope);
     remember(id);
     chat(turns);
@@ -94,6 +106,7 @@ export function Vaani() {
     fail(undefined);
   }
   async function run(label: string, task: () => Promise<void>) {
+    voice.cancel();
     stage(label);
     fail(undefined);
     try {
@@ -126,9 +139,9 @@ export function Vaani() {
     const id = storedSession();
     if (id) await openChat(id, documents);
   }
-  const initialConnect = useRef(connect);
+  const initialConnect = useRef(() => run("Connecting…", connect));
   useEffect(() => {
-    void run("Connecting…", initialConnect.current);
+    void initialConnect.current();
   }, []);
   const action =
     "rounded-xl bg-indigo-600 px-4 py-3 text-white font-medium disabled:opacity-50 cursor-pointer";
@@ -318,7 +331,7 @@ export function Vaani() {
             <h2 className="text-4xl font-semibold tracking-tight">Ask your documents</h2>
             <p className="mt-4 text-slate-600">
               {docs.length
-                ? "Type in English, Hindi or Hinglish. Select a citation to read its source."
+                ? "Type in English, Hindi or Hinglish, or record in English or Hindi. Select a citation to read its source."
                 : "Add your first document to get started."}
             </p>
           </div>
@@ -327,7 +340,31 @@ export function Vaani() {
           <article key={i} className="my-6">
             <p className="ml-auto w-fit bg-indigo-100 p-4 rounded-2xl">{h.question}</p>
             <div className="mt-4 p-5 rounded-2xl bg-white border">
-              <small>{h.refused ? "Insufficient evidence" : h.style}</small>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span className="text-slate-600">
+                  {h.refused ? "Insufficient evidence" : h.style}
+                </span>
+                {voice.speech?.index === i ? (
+                  <button
+                    type="button"
+                    className="flex items-center gap-2 text-indigo-700"
+                    onClick={voice.cancel}
+                  >
+                    <Square size={15} fill="currentColor" />
+                    {voice.speech.loading ? "Cancel audio" : "Stop playback"}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="flex items-center gap-2 text-indigo-700 disabled:opacity-50"
+                    disabled={!!busy || capturing}
+                    onClick={() => void voice.speak(i, h.answer, h.style)}
+                  >
+                    <Volume2 size={18} />
+                    Listen{h.style === "Hinglish" && " · English voice"}
+                  </button>
+                )}
+              </div>
               <p className="whitespace-pre-wrap my-3">{h.answer}</p>
               {h.sources.map((s) => (
                 <button
@@ -357,9 +394,10 @@ export function Vaani() {
           </div>
         )}
         <form
-          className="bg-white flex gap-3 border rounded-2xl p-3 shadow-sm"
+          className="bg-white border rounded-2xl p-3 shadow-sm"
           onSubmit={(e) => {
             e.preventDefault();
+            if (!canAsk) return;
             void run("Reading sources…", async () => {
               try {
                 const r = await api("ask", {
@@ -374,6 +412,7 @@ export function Vaani() {
                 remember(r.session_id);
                 chat([...history, { ...r, question: query }]);
                 type("");
+                setTranscribed(false);
               } catch (e) {
                 if (e instanceof ApiError && (e.status === 404 || e.status === 409)) {
                   changeChat("");
@@ -384,22 +423,91 @@ export function Vaani() {
             });
           }}
         >
-          <input
-            className="flex-1 min-w-0 px-2"
-            aria-label="Question"
-            placeholder="Ask a question…"
-            value={query}
-            maxLength={500}
-            disabled={!!busy}
-            onChange={(e) => type(e.target.value)}
-          />
-          <button
-            className={action}
-            aria-label="Ask"
-            disabled={!docs.length || !!busy || !query.trim()}
-          >
-            <ArrowUp />
-          </button>
+          <div className="flex gap-2 items-center">
+            <textarea
+              rows={transcribed ? 3 : 1}
+              className="flex-1 min-w-0 px-2 py-3 resize-y"
+              aria-label="Question"
+              placeholder="Ask a question…"
+              value={query}
+              maxLength={500}
+              disabled={!!busy || capturing}
+              onChange={(e) => type(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  e.currentTarget.form?.requestSubmit();
+                }
+              }}
+            />
+            <button className={action} aria-label="Ask" disabled={!canAsk}>
+              <ArrowUp />
+            </button>
+          </div>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 border-t pt-2 text-sm">
+            {capturing ? (
+              <>
+                <span role="status" className="text-slate-700 tabular-nums">
+                  {recording
+                    ? "Recording · 0:" + String(voice.seconds).padStart(2, "0")
+                    : voice.phase === "requesting"
+                      ? "Connecting microphone…"
+                      : "Transcribing locally…"}
+                </span>
+                {recording && (
+                  <button
+                    type="button"
+                    className="flex items-center gap-2 rounded-lg bg-red-50 p-2 text-red-700"
+                    onClick={voice.stopRecording}
+                  >
+                    <Square size={14} fill="currentColor" /> Stop recording
+                  </button>
+                )}
+                <button className="p-2 text-slate-700" type="button" onClick={voice.cancel}>
+                  Cancel
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  disabled={!!busy || !docs.length}
+                  onClick={() =>
+                    void voice.record(language, (text) => {
+                      type((draft) => [draft.trimEnd(), text].filter(Boolean).join(" "));
+                      setTranscribed(true);
+                    })
+                  }
+                  className="flex items-center gap-2 rounded-lg bg-indigo-50 p-2 font-medium text-indigo-700 disabled:opacity-50"
+                >
+                  <Mic size={17} /> Record
+                </button>
+                <select
+                  aria-label="Recording language"
+                  className="rounded-lg p-2 text-slate-700"
+                  value={language}
+                  onChange={(event) => setLanguage(event.target.value)}
+                >
+                  <option value="auto">Auto-detect</option>
+                  <option value="en">English</option>
+                  <option value="hi">Hindi</option>
+                </select>
+                <small className="text-slate-600">Up to 1 minute</small>
+              </>
+            )}
+          </div>
+          {voice.problem && (
+            <p className="text-red-700 p-2 text-sm" role="alert">
+              {voice.problem}
+            </p>
+          )}
+          {transcribed && !capturing && query && (
+            <p role="status" className="text-sm text-slate-600 px-2 pt-2">
+              {query.length > 500
+                ? "Shorten your question to 500 characters before sending."
+                : "Review your transcript, then press Ask."}
+            </p>
+          )}
         </form>
         {source && (
           <dialog
