@@ -6,13 +6,9 @@ from functools import cache
 from pathlib import Path
 from uuid import uuid4
 
-import pymupdf
 from fastapi import HTTPException
-from qdrant_client import QdrantClient, models
 
 from app.bm25 import BM25Index, SearchChunk
-from app.dense import DenseHit, reciprocal_rank_fusion
-from app.embeddings import MODEL_PATH, encode_texts, load_model
 from app.guardrails import blocked_pages, document_warnings
 
 ROOT = Path(__file__).resolve().parents[2] / "data/vaani"
@@ -21,12 +17,17 @@ LIMIT = 50 * 1024 * 1024
 
 @cache
 def encoder():
+    # Keep the web UI and saved chats available before the first model load.
+    from app.embeddings import MODEL_PATH, load_model
+
     if not (MODEL_PATH / "pytorch_model.bin").is_file():
         raise HTTPException(503, "Set up local BGE-M3 in models/bge-m3.")
     return load_model("cpu", local_files_only=True)
 
 
 def embed(texts):
+    from app.embeddings import encode_texts
+
     return encode_texts(encoder(), texts).tolist()
 
 
@@ -37,6 +38,8 @@ def extract(name, raw):
     if suffix not in {".pdf", ".txt", ".md"}:
         raise HTTPException(415, "Choose a PDF, TXT or MD file.")
     if suffix == ".pdf":
+        import pymupdf
+
         try:
             with pymupdf.open(stream=raw, filetype="pdf") as pdf:
                 if not pdf.is_pdf or pdf.needs_pass:
@@ -94,6 +97,8 @@ def documents():
 
 
 def ingest(name, raw):
+    from qdrant_client import QdrantClient, models
+
     pages = extract(name, raw)
     blocked = blocked_pages(pages)
     doc = uuid4().hex
@@ -136,6 +141,10 @@ def retrieve(query, doc=None):
         raise HTTPException(404, "Document unavailable.")
     if not selected:
         return []
+    from qdrant_client import QdrantClient, models
+
+    from app.dense import DenseHit, reciprocal_rank_fusion
+
     vector = None
     rows = {}
     dense = []

@@ -88,11 +88,33 @@ async def rewrite(question, previous):
     return query.strip() if isinstance(query, str) and len(query) <= 500 else ""
 
 
-def evidence_for(rows):
+async def resolve_follow_up(question, context):
+    """Resolve references for retrieval. Prior messages cannot serve as citations."""
+    result = await complete(
+        "Turn the latest follow-up into a short standalone search question by replacing "
+        "references with their topic from the conversation. Keep the user's meaning. "
+        "Use the previous question for a request to repeat it. Never supply an answer "
+        "or insert a value from a past answer. For a new topic keep the question unchanged.",
+        dict(history_newest_first=context, question=question),
+        object_schema(query={"type": "string"}),
+    )
+    query = result.get("query")
+    if isinstance(query, str) and 0 < len(query.strip()) <= 500:
+        return query.strip()
+    return question
+
+
+def evidence_for(rows, *, balanced=False):
     """Keep quoted passages inside the conservative Phase 1 byte budget."""
     evidence = {}
     for i, row in enumerate(rows, 1):
         text = row["text"]
+        # Reserve room across the sample for summaries and two-document comparisons.
+        if balanced:
+            while text and len(json.dumps({str(i): text}, ensure_ascii=False).encode()) > (
+                2600 // len(rows)
+            ):
+                text = text[:-20]
         while text:
             candidate = {**evidence, str(i): text}
             if len(json.dumps(candidate, ensure_ascii=False).encode()) <= 2600:

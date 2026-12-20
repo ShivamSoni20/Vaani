@@ -41,7 +41,9 @@ def test_pages_and_delete(client, tmp_path):
     assert source["page"] == 2 and source["text"].strip() == "blue"
     assert source["start"] == 0 and source["end"] == len(source["text"])
     assert client.delete("/api/documents/" + doc["id"]).is_success
-    assert not list(tmp_path.iterdir())
+    assert [p.name for p in tmp_path.iterdir()] == ["memory.sqlite3"]
+    assert client.get("/api/sessions").json() == {"sessions": []}
+    assert client.get("/api/sessions/" + result["session_id"]).status_code == 404
     assert client.post("/api/ask", json={"query": "blue"}).json()["refused"]
 
 

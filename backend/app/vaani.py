@@ -2,6 +2,7 @@
 
 import asyncio
 import shutil
+from pathlib import Path
 from uuid import UUID
 
 from fastapi import FastAPI, HTTPException, UploadFile
@@ -10,19 +11,20 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app import harness, library
+from app import document_tools, harness, library, memory
 from app.harness import library_lock as lock
 from app.local_llm import setup
-from app.main import FRONTEND_DIST
 
+FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend/dist"
 app = FastAPI(title="Vaani", docs_url=None, redoc_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 
 
 class Question(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
     query: str = Field(min_length=1, max_length=500)
     document_id: UUID | None = None
+    session_id: UUID | None = None
 
 
 @app.get("/api/documents")
@@ -46,35 +48,87 @@ def delete(doc: UUID):
         path = library.ROOT / doc.hex
         if not path.is_dir():
             raise HTTPException(404, "Document unavailable.")
+        memory.forget_document(doc.hex)
         shutil.rmtree(path)
     return {"deleted": doc.hex}
 
 
-def sources_available(sources):
-    # Another tab can erase a document while the model is responding.
+@app.get("/api/sessions")
+def sessions():
     with lock:
-        return all((library.ROOT / row["document_id"] / "meta.json").is_file() for row in sources)
+        return {"sessions": memory.listing()}
 
 
-@app.post("/api/ask")
-async def ask(request: Question):
+@app.get("/api/sessions/{sid}")
+def history(sid: UUID):
+    with lock:
+        return memory.history(sid.hex)
+
+
+@app.delete("/api/sessions/{sid}")
+def clear_chat(sid: UUID):
+    with lock:
+        memory.delete(sid.hex)
+    return {"deleted": sid.hex}
+
+
+@app.post("/api/tools/search_documents")
+def search_documents(request: document_tools.SearchInput):
+    with lock:
+        return {"results": document_tools.call("search_documents", **request.model_dump())}
+
+
+@app.post("/api/tools/fetch_page")
+def fetch_page(request: document_tools.PageInput):
+    with lock:
+        return document_tools.call("fetch_page", **request.model_dump())
+
+
+def load_chat(request, comparison):
+    with lock:
+        return memory.open_session(
+            request.session_id.hex if request.session_id else None,
+            request.document_id.hex if request.document_id else None,
+            comparison,
+        )
+
+
+async def execute(request: Question, comparison=None):
     trace = {}
     try:
-        reply = await harness.run(
+        session = await asyncio.to_thread(load_chat, request, comparison)
+        return await harness.run(
             request.query,
-            request.document_id.hex if request.document_id else None,
+            session.document_id,
+            session=session,
+            comparison=list(session.comparison) if session.comparison else None,
             trace=trace,
         )
-        if reply["sources"] and not await asyncio.to_thread(sources_available, reply["sources"]):
-            trace["outcome"] = "error"
-            raise HTTPException(404, "Document unavailable.")
-        return reply
     except HTTPException as exc:
+        if not trace:
+            raise
         return JSONResponse({"detail": exc.detail, "trace": trace}, status_code=exc.status_code)
     except Exception:
         # Index and model exceptions may include private text or local paths.
         trace["outcome"] = "error"
         return JSONResponse({"detail": "Local processing failed.", "trace": trace}, status_code=500)
+
+
+@app.post("/api/ask")
+async def ask(request: Question):
+    return await execute(request)
+
+
+@app.post("/api/tools/summarize_document")
+async def summarize_document(request: document_tools.SummaryInput):
+    return await execute(
+        Question(query="Summarize this document.", document_id=request.document_id)
+    )
+
+
+@app.post("/api/tools/compare_documents")
+async def compare_documents(request: document_tools.ComparisonInput):
+    return await execute(Question(query=request.query), [doc.hex for doc in request.document_ids])
 
 
 if FRONTEND_DIST.is_dir():

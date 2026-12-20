@@ -12,7 +12,19 @@ from pydantic import ValidationError
 
 from app import harness, library, local_llm, vaani
 
-ROW = dict(id="a:1:0", text="Private amount 42.", name="secret", dense=0.8, bm25=1.2, score=0.03)
+DOC = "a" * 32
+ROW = dict(
+    id=f"{DOC}:1:0",
+    document_id=DOC,
+    page=1,
+    start=0,
+    end=len("Private amount 42."),
+    text="Private amount 42.",
+    name="secret",
+    dense=0.8,
+    bm25=1.2,
+    score=0.03,
+)
 CLAIM = {"source": "1", "text": "The amount is 42."}
 OK = {"supported": True, "quote": "Private amount 42."}
 
@@ -52,7 +64,7 @@ def test_success_trace_private(monkeypatch):
         "memory_update",
     ]
     assert trace["spans"][1]["hits"] == [
-        dict(chunk_id="a:1:0", bm25=1.2, dense=0.8, rrf=0.03, rerank=None, eligible=True)
+        dict(chunk_id=ROW["id"], bm25=1.2, dense=0.8, rrf=0.03, rerank=None, eligible=True)
     ]
     assert all(s["elapsed_ms"] >= 0 for s in trace["spans"])
     for private in ("secret", "Private amount", "sensitive question", CLAIM["text"]):
@@ -77,8 +89,8 @@ def test_rewrite_preserves_scope_and_original_question(monkeypatch):
         return [dict(ROW, dense=0.8 if q == "better" else 0.1)]
 
     monkeypatch.setattr(library, "retrieve", retrieve)
-    reply = asyncio.run(harness.run("kab hai", "fixture", harness.Limits(max_rewrites=2)))
-    assert seen == [("kab hai", "fixture"), ("better", "fixture")]
+    reply = asyncio.run(harness.run("kab hai", DOC, harness.Limits(max_rewrites=2)))
+    assert seen == [("kab hai", DOC), ("better", DOC)]
     assert all(c["question"] == "kab hai" for c in calls)
     assert reply["style"] == "Hinglish" and not reply["refused"]
 
@@ -150,7 +162,7 @@ def test_wrong_unit_rejected_even_if_model_agrees(monkeypatch):
             {"claims": [dict(CLAIM, text="Size limit is 50 GiB.")]},
             dict(OK, quote=quote),
         ],
-        [dict(ROW, text=quote)],
+        [dict(ROW, text=quote, end=len(quote))],
     )
     result = run(max_regenerations=0)
     assert result["refused"] and result["trace"]["verification"] == "unsupported_number"
@@ -220,7 +232,7 @@ def test_blank_question():
 
 def test_in_flight_deletion_blocks_answer(monkeypatch, tmp_path):
     monkeypatch.setattr(library, "ROOT", tmp_path)
-    simulate(monkeypatch, [{"claims": [CLAIM]}, OK], [dict(ROW, document_id="erased")])
+    simulate(monkeypatch, [{"claims": [CLAIM]}, OK], [ROW])
     response = TestClient(vaani.app).post("/api/ask", json={"query": "test"})
     assert response.status_code == 404 and "Private" not in response.text
     assert response.json()["trace"]["outcome"] == "error"

@@ -3,7 +3,7 @@
 import asyncio
 import os
 import re
-from threading import RLock
+from threading import Event, RLock
 from time import perf_counter
 from typing import TypedDict
 from uuid import uuid4
@@ -13,7 +13,7 @@ from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 from pydantic import BaseModel, ConfigDict, Field
 
-from app import library, local_llm
+from app import document_tools, local_llm, memory
 
 library_lock = RLock()
 REFUSAL = {
@@ -54,7 +54,10 @@ class State(TypedDict, total=False):
     evidence: dict[str, str]
     claims: list[local_llm.Claim]
     reply: dict
-    messages: list[dict]
+    session: memory.Session | None
+    resolved: str
+    tool: str
+    comparison: list[str] | None
 
 
 def style(q):
@@ -72,18 +75,47 @@ def style(q):
 async def router(state):
     question = state["question"]
     summary = re.search(r"\b(summarize|summarise|summary|saar)\b|सारांश", question, re.I)
-    state["trace"].update(style=style(question), intent="summary" if summary else "question")
-    return {"queries": [question]}
+    session = state["session"]
+    resolved = question
+    if state["comparison"]:
+        intent, tool = "comparison", "compare_documents"
+    elif summary and state["doc"]:
+        intent, tool = "summary", "summarize_document"
+    else:
+        tool = "search_documents"
+        intent = "question"
+        if (
+            session
+            and session.revision
+            and re.search(
+                r"\b(it|its|that|this|those|these|they|them|again|same|and|what about|"
+                r"uska|uski|iska|iski|yeh?|woh?|usme|isme|phir|aur|dobara)\b|"
+                r"इस|उस|वह|यह|दोबारा|फिर|और|वही",
+                question,
+                re.I,
+            )
+        ):
+            intent = "follow_up"
+            resolved = await local_llm.resolve_follow_up(question, session.context())
+    state["trace"].update(style=style(question), intent=intent)
+    return {"queries": [resolved], "resolved": resolved, "tool": tool}
 
 
-def search(query, doc):
+def search(tool, query, doc, comparison):
     # A timed-out worker must release the local Qdrant directory before deletion.
     with library_lock:
-        return library.retrieve(query, doc)
+        if tool == "compare_documents":
+            return document_tools.call(tool, query=query, document_ids=comparison)
+        if tool == "summarize_document":
+            return document_tools.call(tool, document_id=doc)
+        return document_tools.call(tool, query=query, document_id=doc)
 
 
 async def retrieve(state):
-    rows = await asyncio.to_thread(search, state["queries"][-1], state["doc"])
+    state["trace"]["spans"][-1]["tool"] = state["tool"]
+    rows = await asyncio.to_thread(
+        search, state["tool"], state["queries"][-1], state["doc"], state["comparison"]
+    )
     state["trace"]["spans"][-1]["hits"] = [
         dict(
             chunk_id=row["id"],
@@ -91,20 +123,26 @@ async def retrieve(state):
             dense=row["dense"],
             rerank=None,
             rrf=row["score"],
-            eligible=eligible(row, state["limits"]),
+            eligible=eligible(row, state),
         )
         for row in rows
     ]
     return {"rows": rows, "has_hits": bool(rows)}
 
 
-def eligible(row, limits):
-    return row["dense"] is not None and row["dense"] >= limits.min_cosine
+def eligible(row, state):
+    if state["tool"] == "summarize_document":
+        return True
+    return row["dense"] is not None and row["dense"] >= state["limits"].min_cosine
 
 
 async def grade(state):
-    rows = [row for row in state["rows"] if eligible(row, state["limits"])]
-    evidence = local_llm.evidence_for(rows)
+    rows = [row for row in state["rows"] if eligible(row, state)]
+    evidence = local_llm.evidence_for(rows, balanced=state["tool"] != "search_documents")
+    if state["comparison"] and {rows[int(i) - 1]["document_id"] for i in evidence} != set(
+        state["comparison"]
+    ):
+        evidence = {}
     state["trace"]["spans"][-1]["evidence_ids"] = [rows[int(i) - 1]["id"] for i in evidence]
     return {"rows": rows, "evidence": evidence}
 
@@ -120,7 +158,7 @@ def after_grade(state):
 
 async def rewrite(state):
     state["trace"]["rewrites"] += 1
-    query = await local_llm.rewrite(state["question"], state["queries"][-1])
+    query = await local_llm.rewrite(state["resolved"], state["queries"][-1])
     if not query or query.casefold() in {q.casefold() for q in state["queries"]}:
         return {"queries": []}
     return {"queries": [*state["queries"], query]}
@@ -131,12 +169,28 @@ async def generate(state):
     retry = "claims" in state
     if retry:
         trace["regenerations"] += 1
-    claims = await local_llm.generate(state["question"], trace["style"], state["evidence"], retry)
+    if state["comparison"]:
+        # Answer the same question separately for both documents. Never splice the evidence.
+        claims = []
+        for doc in state["comparison"]:
+            evidence = {
+                k: v
+                for k, v in state["evidence"].items()
+                if state["rows"][int(k) - 1]["document_id"] == doc
+            }
+            part = await local_llm.generate(state["resolved"], trace["style"], evidence, retry)
+            if not part or any(c.source not in evidence for c in part):
+                return {"claims": []}
+            claims.extend(part)
+    else:
+        claims = await local_llm.generate(
+            state["resolved"], trace["style"], state["evidence"], retry
+        )
     return {"claims": claims}
 
 
 async def verify(state):
-    verdict = await local_llm.verify(state["question"], state["claims"], state["evidence"])
+    verdict = await local_llm.verify(state["resolved"], state["claims"], state["evidence"])
     state["trace"]["verification"] = verdict
     state["trace"]["spans"][-1]["verification"] = verdict
     return {}
@@ -155,9 +209,17 @@ async def answer(state):
     rows = state["rows"]
     claims = state["claims"]
     sources = [rows[int(key) - 1] for key in dict.fromkeys(c.source for c in claims)]
+    text = " ".join(c.text for c in claims)
+    if state["comparison"]:
+        lines = []
+        for doc in state["comparison"]:
+            group = [c for c in claims if rows[int(c.source) - 1]["document_id"] == doc]
+            name = rows[int(group[0].source) - 1]["name"]
+            lines.append(name + "\n" + " ".join(c.text for c in group))
+        text = "\n\n".join(lines)
     return {
         "reply": dict(
-            answer=" ".join(c.text for c in claims),
+            answer=text,
             sources=sources,
             refused=False,
             style=state["trace"]["style"],
@@ -170,14 +232,24 @@ async def refuse(state):
     return {"reply": dict(answer=REFUSAL[language], sources=[], refused=True, style=language)}
 
 
+def store_turn(state, cancelled):
+    with library_lock:
+        if cancelled.is_set():
+            return
+        docs = {row["document_id"] for row in state["rows"]}
+        memory.save(state["session"], state["question"], state["reply"], docs)
+
+
 async def memory_update(state):
-    # Phase 2 retains a turn only for this request. No cross-session store or checkpointer.
-    return {
-        "messages": [
-            {"role": "user", "content": state["question"]},
-            {"role": "assistant", "content": state["reply"]["answer"]},
-        ]
-    }
+    if state["session"] is None:
+        return {}
+    cancelled = Event()
+    try:
+        await asyncio.to_thread(store_turn, state, cancelled)
+    except asyncio.CancelledError:
+        cancelled.set()
+        raise
+    return {"reply": {**state["reply"], "session_id": state["session"].id}}
 
 
 def elapsed(start):
@@ -226,7 +298,7 @@ def build_graph():
 GRAPH = build_graph()
 
 
-async def run(question, doc=None, limits=LIMITS, *, trace=None):
+async def run(question, doc=None, limits=LIMITS, *, trace=None, session=None, comparison=None):
     started = perf_counter()
     if trace is None:
         trace = {}
@@ -240,7 +312,14 @@ async def run(question, doc=None, limits=LIMITS, *, trace=None):
         style=style(question),
         intent="question",
     )
-    state = State(question=question, doc=doc, trace=trace, limits=limits)
+    state = State(
+        question=question,
+        doc=doc,
+        trace=trace,
+        limits=limits,
+        session=session,
+        comparison=comparison,
+    )
     try:
         with tracing_context(enabled=False):
             async with asyncio.timeout(limits.run_seconds):

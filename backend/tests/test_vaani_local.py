@@ -120,4 +120,35 @@ def test_local_pdf_page_two(loopback):
             for c in result["sources"]
         )
         client.delete(f"/api/documents/{doc}").raise_for_status()
-        assert not any(library.ROOT.iterdir())
+        assert [p.name for p in library.ROOT.iterdir()] == ["memory.sqlite3"]
+        assert client.get("/api/sessions").json() == {"sessions": []}
+
+
+def test_local_document_tools(loopback):
+    sections = [
+        ("vaani-phase-1.md", "The upload limit is 50 MiB per file."),
+        ("vaani-phase-2.md", "The 50 MiB file limit still applies."),
+    ]
+    with TestClient(vaani.app) as client:
+        ids = []
+        for name, excerpt in sections:
+            assert excerpt in " ".join(GUIDE.with_name(name).read_text(encoding="utf8").split())
+            r = client.post("/api/documents", files={"file": (name, excerpt.encode())})
+            ids.append(r.raise_for_status().json()["id"])
+        page = client.post("/api/tools/fetch_page", json=dict(document_id=ids[0], page=1))
+        assert page.raise_for_status().json()["text"] == sections[0][1]
+        for tool, args, expected in [
+            ("summarize_document", dict(document_id=ids[0]), ids[:1]),
+            (
+                "compare_documents",
+                dict(document_ids=ids, query="What is the file upload limit?"),
+                ids,
+            ),
+        ]:
+            reply = client.post("/api/tools/" + tool, json=args).raise_for_status().json()
+            print(tool, reply["answer"], reply["trace"]["verification"], flush=True)
+            assert not reply["refused"] and "50 MiB" in reply["answer"]
+            assert [s["document_id"] for s in reply["sources"]] == expected
+        for doc in ids:
+            client.delete("/api/documents/" + doc).raise_for_status()
+        assert client.get("/api/sessions").json() == {"sessions": []}
