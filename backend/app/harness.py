@@ -62,10 +62,10 @@ class State(TypedDict, total=False):
 
 
 def style(q):
-    if re.search(r"[\u0900-\u097f]", q):
+    if local_llm.DEVANAGARI.search(q):
         return "Hindi"
     if re.search(
-        r"\b(kaise|kya|hai|hain|mein|kab|kitna|kitni|kahan|karu|batao|mujhe|nahi|ka|ki|ke)\b",
+        r"\b(kais[aei]|kya|hai|hain|mein|kab|kitn[aei]|kahan|karu|batao|mujhe|nahi|ka|ki|ke)\b",
         q,
         re.I,
     ):
@@ -170,6 +170,16 @@ async def generate(state):
     retry = "claims" in state
     if retry:
         trace["regenerations"] += 1
+
+    async def draft(evidence):
+        return await local_llm.generate(
+            state["resolved"],
+            trace["style"],
+            evidence,
+            retry,
+            retry_style=trace["verification"] == "wrong_style",
+        )
+
     if state["comparison"]:
         # Answer the same question separately for both documents. Never splice the evidence.
         claims = []
@@ -179,19 +189,24 @@ async def generate(state):
                 for k, v in state["evidence"].items()
                 if state["rows"][int(k) - 1]["document_id"] == doc
             }
-            part = await local_llm.generate(state["resolved"], trace["style"], evidence, retry)
+            part = await draft(evidence)
             if not part or any(c.source not in evidence for c in part):
                 return {"claims": []}
             claims.extend(part)
     else:
-        claims = await local_llm.generate(
-            state["resolved"], trace["style"], state["evidence"], retry
-        )
+        claims = await draft(state["evidence"])
     return {"claims": claims}
 
 
 async def verify(state):
     verdict = await local_llm.verify(state["resolved"], state["claims"], state["evidence"])
+    if verdict == "passed" and state["trace"]["style"] == "Hinglish":
+        for claim in state["claims"]:
+            if style(claim.text) == "English" and local_llm.copied_english(
+                claim.text, state["evidence"][claim.source]
+            ):
+                verdict = "wrong_style"
+                break
     state["trace"]["verification"] = verdict
     state["trace"]["spans"][-1]["verification"] = verdict
     return {}

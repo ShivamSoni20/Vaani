@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import re
 import time
 
 import pytest
@@ -46,6 +47,108 @@ def simulate(monkeypatch, outputs, rows=None):
 
 def run(**limits):
     return asyncio.run(harness.run("sensitive question", limits=harness.Limits(**limits)))
+
+
+@pytest.mark.parametrize(
+    "query,expected",
+    [
+        ("Kitne din pehle?", "Hinglish"),
+        ("Kaise aur kab?", "Hinglish"),
+        ("Kaisi dikhti thi?", "Hinglish"),
+        ("Where is the kitnet directory?", "English"),
+        ("कितने दिन पहले?", "Hindi"),
+    ],
+)
+def test_question_style_inflections(query, expected):
+    assert harness.style(query) == expected
+
+
+def test_roman_hindi_draft_for_devanagari_source(monkeypatch):
+    question = "Kitne din tak wait karu?"
+    quote = "आवेदन के बाद 2 दिन प्रतीक्षा करें।"
+    text = "Application ke baad 2 din rukna hai."
+    source = dict(ROW, text=quote, end=len(quote))
+    calls = simulate(
+        monkeypatch,
+        [
+            {"claims": [dict(CLAIM, text=quote)]},
+            {"claims": [dict(CLAIM, text=text)]},
+            dict(OK, quote=quote),
+        ],
+        [source],
+    )
+    result = asyncio.run(harness.run(question))
+    assert result["trace"]["regenerations"] == 1
+    assert calls[-1]["sentences"] == [quote] and calls[-1]["claim"] == text
+    assert result["style"] == "Hinglish" and result["answer"] == text
+    assert result["sources"][0]["text"] == quote
+
+
+def test_multiple_english_quotes_still_require_literal_support(monkeypatch):
+    first, second = "Request a new pass at reception.", "Bring your old pass."
+    paragraph = first + " " + second
+    source = dict(ROW, text=paragraph, end=len(paragraph))
+    draft = {"claims": [dict(CLAIM, text="Pass replace karne ki fees hai.")]}
+    decision = {"quote": first, "supported": False, "answers_question": False}
+    calls = simulate(monkeypatch, [draft, decision, draft, decision], [source])
+    result = asyncio.run(harness.run("Pass replacement ka charge kitna hai?"))
+    assert calls[1]["sentences"] == calls[3]["sentences"] == [first, second]
+    assert result["refused"] and not result["sources"]
+
+
+def test_hinglish_retries_a_verified_english_sentence_and_verifies_again(monkeypatch):
+    quote = "Visitors must leave by 9 PM."
+    source = dict(ROW, text=quote, end=len(quote))
+    first = {"claims": [dict(CLAIM, text=quote)]}
+    second = {"claims": [dict(CLAIM, text="Visitors ko 9 PM tak nikalna hai.")]}
+    accepted = dict(OK, quote=quote)
+    calls = simulate(monkeypatch, [first, accepted, second, accepted], [source])
+    reply = asyncio.run(harness.run("Kab tak nikalna hai?"))
+    assert reply["trace"]["regenerations"] == 1
+    assert reply["answer"] == calls[3]["claim"] == second["claims"][0]["text"]
+    assert calls[1]["sentences"] == calls[3]["sentences"] == [quote]
+    assert reply["sources"] == [source]
+    assert not local_llm.copied_english("48 hours", "This shop is open for 48 hours.")
+
+
+def test_roman_script_constraint_keeps_symbols_and_source_key(monkeypatch):
+    async def inspect(system, data, schema):
+        fields = schema["properties"]["claims"]["items"]["properties"]
+        pattern = fields["text"]["pattern"]
+        assert re.fullmatch(pattern, "Fees ₹1,500 hai. 5:30 PM tak 20% off.")
+        assert not re.fullmatch(pattern, "समय 5 PM है।")
+        assert fields["source"]["enum"] == ["2"]
+        return {"claims": []}
+
+    monkeypatch.setattr(local_llm, "complete", inspect)
+    assert not asyncio.run(local_llm.generate("Fees kitni hai?", "Hinglish", {"2": "शुल्क"}, False))
+
+
+@pytest.mark.parametrize(
+    "selected,supported,relevant,expected",
+    [
+        ("1", True, True, "passed"),
+        ("2", True, True, "polarity_mismatch"),
+        ("3", True, True, "invalid_quote"),
+        ("1", False, True, "unsupported"),
+        ("1", True, False, "off_topic"),
+    ],
+)
+def test_numbered_excerpts_require_original_quote_and_both_decisions(
+    monkeypatch, selected, supported, relevant, expected
+):
+    first, second = "संग्रहालय सोमवार को खुलेगा।", "दुकान नहीं खुलेगी।"
+    text = f"{first} {second}"
+    draft = {"claims": [dict(CLAIM, text="The museum opens on Monday.")]}
+    decision = dict(quote_id=selected, supported=supported, answers_question=relevant)
+    calls = simulate(monkeypatch, [draft, decision], [dict(ROW, text=text, end=len(text))])
+    reply = run(max_regenerations=0)
+    assert calls[1]["sentences"] == {"1": first, "2": second}
+    assert reply["trace"]["verification"] == expected
+    if expected == "passed":
+        assert reply["sources"][0]["text"] == text
+    else:
+        assert reply["refused"] and not reply["sources"]
 
 
 @pytest.mark.parametrize(

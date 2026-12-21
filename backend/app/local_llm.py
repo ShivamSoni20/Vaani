@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 MODEL = "qwen3:4b"
 HOST = "http://127.0.0.1:11434"
+DEVANAGARI = re.compile(r"[\u0900-\u097f]")
 STYLE = {
     "English": "Use complete sentences in English.",
     "Hindi": "Use complete Hindi sentences in Devanagari.",
@@ -140,25 +141,54 @@ def mark_times(evidence):
     return marked
 
 
-async def generate(question, language, evidence, retry):
-    claim = object_schema(
-        text={"type": "string"}, source={"type": "string", "enum": list(evidence)}
+def copied_english(text, passage):
+    """Detect copied English prose, leaving names and short quantities alone."""
+    words = " ".join(text.casefold().split()).strip(" .!?")
+    if not re.search(r"\b(?:is|are|was|were|must|should|can|may|will|has|have)\b", words):
+        return False
+    return len(words.split()) >= 4 and words in " ".join(passage.casefold().split())
+
+
+async def generate(question, language, evidence, retry, *, retry_style=False):
+    romanize = language == "Hinglish" and any(DEVANAGARI.search(s) for s in evidence.values())
+    text_schema = {"type": "string"}
+    if romanize:
+        # Keep symbols, amounts and times available when copying across scripts.
+        text_schema["pattern"] = r"^[ -~₹°–—’]+$"
+    claim = object_schema(text=text_schema, source={"type": "string", "enum": list(evidence)})
+    copy = (
+        "Keep numeric values and units unchanged in meaning. Write Hindi words and names "
+        "in Roman letters, digits as 0-9. "
+        if romanize
+        else "Copy numbers and units exactly as printed. "
     )
     system = (
         "Answer only from evidence in 1 to 3 short factual claims. Each claim must answer "
         "the question and be fully supported by one source. Set source to that evidence key. "
         "Check the exact subject, requested property and unit or scope. A related fact about "
         "another item, price basis or time period cannot answer the question. If the requested "
-        "fact is missing return an empty claims array. Copy numbers and units exactly as printed. "
-        "Preserve clock times including AM or PM verbatim in every language. " + STYLE[language]
+        "fact is missing return an empty claims array. "
+        + copy
+        + "Preserve clock times including AM or PM verbatim in every language. "
+        + STYLE[language]
     )
+    if romanize:
+        system += (
+            " Use Roman Hindi even when quoting Hindi evidence. Write a complete Hinglish "
+            "sentence, for example 'Shop subah khulti hai.' Use no Devanagari."
+        )
     marked = mark_times(evidence)
     if marked != evidence:
         system += (
             " In your answer copy the text between brackets exactly, including the full time. "
             "Write the reply in the requested language, even if the original is English."
         )
-    if retry:
+    if retry_style:
+        system += (
+            " Your previous answer copied an English sentence. Write the supported fact in "
+            "Roman Hindi using natural Hindi grammar. Example: 'Shop subah khulti hai.'"
+        )
+    elif retry:
         system += " The previous draft failed verification. Give only the best supported fact."
     result = await complete(
         system,
@@ -167,6 +197,8 @@ async def generate(question, language, evidence, retry):
     )
     try:
         claims = Draft.model_validate(result).claims
+        if language == "Hinglish" and any(DEVANAGARI.search(item.text) for item in claims):
+            return []  # Let the graph retry within its existing limit.
         if marked != evidence:
             for item in claims:
                 item.text = BRACKETED_CLOCK.sub(lambda m: m[0][1:-1], item.text)
@@ -222,25 +254,37 @@ async def verify(question, claims, evidence):
         candidates = [s for s in candidates if values <= quantities(s)]
         if not candidates:
             return "unsupported_number"
+        # Competing Devanagari strings can be hard to copy in constrained
+        # decoding. Keep literal selection elsewhere, where it has been more
+        # reliable at rejecting an unsupported claim.
+        use_ids = len(candidates) > 1 and any(DEVANAGARI.search(s) for s in candidates)
+        numbered = {str(i): s for i, s in enumerate(candidates, 1)} if use_ids else {}
+        selection = (
+            "Select one exact quote by its sentence ID. "
+            if numbered
+            else "Select one exact quote. "
+        )
+        field = "quote_id" if numbered else "quote"
         result = await complete(
-            "Select one exact quote. Set supported to true only when all facts in the claim "
+            selection + "Set supported to true only when all facts in the claim "
             "follow from that quote, allowing translations. Set answers_question to true only "
             "when both the claim and the quote directly answer the question about the same "
             "subject, property and units. For a question asking for a specific value, both "
             "must give that value. Merely mentioning the topic or stating that something "
             "exists is insufficient. If unsure, return false.",
-            dict(sentences=candidates, question=question, claim=claim.text),
+            dict(sentences=numbered or candidates, question=question, claim=claim.text),
             object_schema(
-                quote={"type": "string", "enum": candidates},
+                **{field: {"type": "string", "enum": list(numbered) or candidates}},
                 supported={"type": "boolean"},
                 answers_question={"type": "boolean"},
             ),
         )
-        quote = result.get("quote")
-        if result.get("supported") is not True or not isinstance(quote, str):
+        selected = result.get(field)
+        if result.get("supported") is not True or not isinstance(selected, str):
             return "unsupported"
         if result.get("answers_question") is not True:
             return "off_topic"
+        quote = numbered.get(selected) if numbered else selected
         if quote not in candidates:
             return "invalid_quote"
         if bool(NEGATION.search(quote)) != bool(NEGATION.search(claim.text)):
