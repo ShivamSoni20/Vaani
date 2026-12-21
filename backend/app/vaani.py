@@ -1,6 +1,7 @@
 """Vaani local-only API."""
 
 import asyncio
+import os
 import shutil
 from pathlib import Path
 from uuid import UUID
@@ -14,6 +15,10 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from app import document_tools, harness, library, memory, voice
 from app.harness import library_lock as lock
 from app.local_llm import setup
+
+# Apply before the first lazy import of the speech and embedding libraries.
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
 
 FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend/dist"
 app = FastAPI(title="Vaani", docs_url=None, redoc_url=None)
@@ -137,4 +142,14 @@ if FRONTEND_DIST.is_dir():
 
     @app.get("/")
     def home():
-        return FileResponse(FRONTEND_DIST / "index.html")
+        return FileResponse(
+            FRONTEND_DIST / "index.html",
+            headers={
+                "Content-Security-Policy": (
+                    "default-src 'none'; script-src 'self'; style-src 'self'; "
+                    "connect-src 'self'; font-src 'self'; img-src 'self' data:; "
+                    "media-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+                ),
+                "Referrer-Policy": "no-referrer",
+            },
+        )

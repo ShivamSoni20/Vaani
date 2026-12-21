@@ -58,6 +58,7 @@ def require_assets(key: str):
 @cache
 def _whisper():
     require_assets("stt")
+    _disable_telemetry()
     from faster_whisper import WhisperModel
 
     return WhisperModel(
@@ -68,10 +69,18 @@ def _whisper():
 @cache
 def _piper(language: Language):
     require_assets(language)
+    _disable_telemetry()
     from piper_tts import PiperVoice
 
     path = PIPER_DIR / (HI if language == "hi" else EN)
     return PiperVoice.load(str(path), config_path=str(path) + ".json", use_cuda=False)
+
+
+def _disable_telemetry():
+    # Piper and Whisper's voice activity detector both use ONNX Runtime.
+    import onnxruntime
+
+    onnxruntime.disable_telemetry_events()
 
 
 class FasterWhisper:

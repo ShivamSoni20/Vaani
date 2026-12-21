@@ -56,9 +56,11 @@ class ApiError extends Error {
 }
 
 async function api(path: string, options?: RequestInit) {
-  const r = await fetch("/api/" + path, { cache: "no-store", ...options }).catch(() => {
-    throw Error("Backend offline. Start Vaani on port 8000.");
-  });
+  const r = await fetch("/api/" + path, { ...options, cache: "no-store", redirect: "error" }).catch(
+    () => {
+      throw Error("Backend offline. Start Vaani on port 8000.");
+    },
+  );
   if (!r.ok) {
     const body = await r.json().catch(() => null);
     throw new ApiError(body?.detail || "Cannot complete request.", body?.trace, r.status);
