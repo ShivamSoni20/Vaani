@@ -42,6 +42,14 @@ BM25 and cosine scores have different scales. A separate cosine threshold
 controls which hits can support an answer. An experimental rewrite can
 retry weak retrieval. It defaults to off. There is no reranker in this path.
 
+Vaani uses a rank constant of 1 for reciprocal rank fusion. With the
+previous constant of 60, weak matches to common words in the query's
+language could displace the first semantic match in another language.
+The smaller constant gives more influence to either list's top ranks.
+This also makes errors near the top of a list more influential. We keep
+the independent cosine cutoff and check both retrieval and refusals
+on the [synthetic regressions](docs/vaani-evaluation.md).
+
 Generation returns claims with source keys. A second pass judges each
 claim against a specific excerpt. Code also checks numbers and negation.
 The same model performs both passes, which saves memory but allows correlated

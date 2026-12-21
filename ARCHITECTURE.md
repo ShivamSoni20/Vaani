@@ -47,8 +47,11 @@ The earlier TriQuery study has a separate entry point and
    visible when indexing completes.
 5. For a question, Vaani builds BM25 over eligible chunks in the selected
    scope and searches the corresponding vector stores. [Reciprocal rank
-   fusion](backend/app/dense.py) uses the top 50 from each ranking. Each
-   appearance contributes `1 / (60 + rank)` with ranks starting at 1.
+   fusion](backend/app/dense.py) uses the top 50 from each ranking.
+   [Vaani](backend/app/library.py) sets the rank constant to 1. Each
+   appearance contributes `1 / (1 + rank)` with ranks starting at 1.
+   This gives strong semantic matches more weight when the source and
+   question share few words. The separate TriQuery default remains 60.
    Up to five top-ranked chunks enter grading. Multiple chunks can come
    from the same page.
 
@@ -62,9 +65,9 @@ history to recover the topic. It still needs fresh document evidence.
 | --- | --- |
 | Retrieve | The [tool registry](backend/app/document_tools.py) validates inputs and outputs for search, page lookup, summaries and comparisons. |
 | Grade | A search hit needs a dense cosine score of at least 0.50 by default. A summary samples up to five chunks across the document. A comparison needs evidence from both files. |
-| Generate | [Qwen3 4B](backend/app/local_llm.py) receives keyed excerpts and returns up to three claims per draft, each with a source key. Comparisons draft each side separately. |
-| Verify | Vaani checks the source key and filters sentences by the claim's quantities, keeping AM and PM attached to times. Qwen selects a literal quote and must confirm both factual support and relevance to the question. Vaani checks the quote and negation. A failed draft gets one retry by default. |
-| Respond | Accepted claims include their cited passages. Insufficient evidence or exhausted retries produce a refusal without sources. Model outages and timeouts surface as service errors. |
+| Generate | [Qwen3 4B](backend/app/local_llm.py) receives keyed excerpts and returns up to three claims per draft, each with a source key. For Hinglish requests with Devanagari evidence, the schema restricts the draft to Roman text, digits and punctuation. Comparisons draft each side separately. |
+| Verify | Vaani filters sentences by the claim's quantities, including AM and PM. When multiple candidates include Devanagari, Qwen selects a sentence ID that maps to an original excerpt. Otherwise it selects the literal quote. Both paths require factual support, relevance and matching negation. The graph allows one extra draft by default. |
+| Respond | A Hinglish draft that copies English prose from its evidence can use the same bounded retry. Vaani localizes unit words in accepted claims and keeps the original citations. Insufficient evidence or exhausted retries produce a refusal without sources. Model outages and timeouts surface as service errors. |
 | Save | [SQLite](backend/app/memory.py) records the submitted question, answer or refusal, style, citation coordinates and document dependencies. A revision check protects concurrent turns. |
 
 The grade step can retry weak results with a rewritten query. This is off by

@@ -5,6 +5,10 @@ current setup and measured synthetic results.
 
 ## Phase 5 · Evaluation and runtime audit · Unreleased
 
+- Adjusted Vaani's rank fusion for cross-language search. Improved Hinglish
+  routing, script handling and selection of Devanagari evidence. Both
+  synthetic sets now serve as regressions, with the original held-out
+  scores retained for comparison.
 - Localized numeric unit words in verified Hindi and Hinglish answers.
   Recorded the [synthetic language regression and separate held-out
   evaluation](docs/vaani-evaluation.md) with failures by intent.

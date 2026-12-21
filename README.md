@@ -13,11 +13,12 @@ See [known limitations](KNOWN_LIMITATIONS.md).
 
 ## Synthetic results
 
-On **22 December 2026**, Vaani answered **17 of 27 answerable questions**
-with correct citations on a [frozen synthetic set](evals/synthetic/held-out/README.md)
-of 36 typed questions. It refused the other ten and correctly refused
-all nine unsupported questions. The two previously unseen PDFs cover
-community garden rules in English and a college festival in Hindi.
+On **22 December 2026**, Vaani answered **17/27 answerable questions
+with correct citations on the first held-out run** of a
+[frozen synthetic set](evals/synthetic/held-out/README.md) of 36 typed
+questions. It refused the other ten and correctly refused all nine
+unsupported questions. The two previously unseen PDFs cover community
+garden rules in English and a college festival in Hindi.
 
 | Synthetic held-out language | Recall@5 | MRR | Citations | Refusals | Language check | Mean / median Ask time |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -26,10 +27,17 @@ community garden rules in English and a college festival in Hindi.
 | Hinglish | 9/9 | 0.944 | 7/9 | 3/3 | 9/12 | 12.40 / 12.17 s |
 
 The language check counts refusals. Only 4/7 substantive Hinglish replies
-passed it. Citation checks cover page and text offsets. Neither check
-establishes fluency or the truth of every claim.
+passed on that first run. Citation checks cover page and text offsets.
+Neither check establishes fluency or the truth of every claim.
 
-The separate [27-question synthetic regression set](evals/synthetic/language-regression.json)
+After using those failures to improve retrieval and Hinglish responses,
+the [36-question regression](evals/synthetic/multilingual-36.json) reached
+27/27 retrieval hits, 25/27 correct citations and 9/9 correct refusals.
+All 8/8 substantive Hinglish replies passed the language check. These
+figures measure progress on known cases. Only the first run measured
+performance on those documents before development.
+
+The separate [27-question synthetic regression set](evals/synthetic/multilingual-27-final.json)
 was used to develop the fixes. It passed 18/18 citations and 9/9 refusals.
 See the [held-out rows](evals/synthetic/held-out-results.json) and
 [scoring rules, failure review and run history](docs/vaani-evaluation.md).

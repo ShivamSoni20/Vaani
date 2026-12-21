@@ -7,7 +7,7 @@ documents. Both use fictional source material and AI-authored questions.
 | Synthetic set | Documents | Answerable + unsupported per language | Role |
 | --- | --- | --- | --- |
 | [Regression](../evals/synthetic/questions.json) | English library and travel PDFs | 6 + 3, 27 queries total | Used to develop the fixes. |
-| [Held-out](../evals/synthetic/held-out/questions.json) | English garden rules and Hindi college notice | 9 + 3, 36 queries total | Unseen by Vaani until the first evaluation after the freeze. |
+| [Originally held out](../evals/synthetic/held-out/questions.json) | English garden rules and Hindi college notice | 9 + 3, 36 queries total | Unseen at the first evaluation. Used for the subsequent cross-language fixes. |
 
 ## Synthetic regression set · 27 questions
 
@@ -254,5 +254,117 @@ pages lower. The three language failures passed citation checks.
 One initial invocation stopped at Ollama preflight before any upload or
 query. After two successful loopback availability checks, the identical
 command completed once. The runtime audit recorded only loopback hosts.
-No tuning, prompt, threshold or scoring changes followed the held-out
-observations. The set is now available for regression testing.
+The first evaluation ended without tuning. Subsequent work below used
+those observations, so both sets are now regression tests.
+
+## Cross-language regression investigation · 22 December 2026
+
+The first held-out scores remain the estimate on previously unseen
+synthetic documents. The following comparisons reuse the same questions,
+source PDFs, model, relevance cutoff, refusal rules and scoring code.
+
+### Why the six pages missed the top five
+
+Replaying retrieval with a temporary library showed that BGE-M3 ranked
+the correct passage **first in all six cases**. BM25 rewarded common words
+in the question's own language. For example, the unrelated English pages
+in H08 matched “a”, “for”, “on” and “the”. For H01 the Hindi distractors
+matched “पर”, “में” and “से”.
+
+| Synthetic query | Source | Dense rank | Cosine | Original fused rank |
+| --- | --- | ---: | ---: | ---: |
+| H01 Hindi | Garden p. 1 | 1 | 0.6267 | 6 |
+| H04 Hindi | Garden p. 5 | 1 | 0.6382 | 6 |
+| H05 English | College p. 1 | 1 | 0.6188 | 7 |
+| H06 English | College p. 2 | 1 | 0.6087 | 6 |
+| H08 English | College p. 4 | 1 | 0.6874 | 6 |
+| H09 English | College p. 5 | 1 | 0.6729 | 6 |
+
+With a rank constant of 60, even two last-place hits in the top 50 earn
+more weight than one first-place hit. Vaani now uses 1 for both rankings,
+so high ranks carry more weight. The change applies to all Vaani document
+searches. The shared TriQuery default stays at 60. The five-result limit,
+0.50 cosine check and verification requirements are unchanged.
+
+### Generation and verification
+
+The router now recognizes inflections including “kitne” in H05. For H07
+and H08, the router was already correct. The draft copied Devanagari
+from the evidence. Vaani now requests Roman Hindi and constrains the
+Hinglish draft to Roman text, digits and common symbols when the evidence
+includes Devanagari. A draft containing Devanagari triggers the existing
+bounded retry. The original passage remains the source for verification.
+
+H09 exposed a separate error after retrieval recovered the page. The
+English draft correctly named the closing ceremony, but verification
+chose the sentence about certificates. Selecting a numbered sentence
+instead recovered the correct passage in either order. The server resolves
+the ID back to the exact excerpt and checks support, relevance and negation.
+
+Applying numbered selection to every multi-sentence choice weakened S07
+Hinglish. The [first 27-question attempt](../evals/synthetic/cross-language-27.json)
+had 8/9 correct refusals because the model implied an unspecified library
+card fee. The [first 36-question attempt](../evals/synthetic/cross-language-36.json)
+had 9/9. The revised verifier limits numbered selection to multiple candidates
+that include Devanagari. English excerpts retain literal quote selection.
+
+The [next 27-question run](../evals/synthetic/multilingual-27.json)
+restored all 9/9 refusals but S03 Hinglish copied an English sentence.
+Vaani now checks for a verified English sentence copied from evidence
+when a Hinglish reply was requested. A match uses the existing retry
+budget and the replacement must pass verification again. Short quantities
+still go to the unit renderer. This heuristic does not catch every
+English paraphrase or prove the fluency of a Roman Hindi sentence.
+
+### Synthetic regression results after the fixes
+
+In the [36-question rerun](../evals/synthetic/multilingual-36.json), all
+six prior misses produced correct page citations. H01 and H04 Hindi
+rose from sixth to second. H05 English rose from seventh to second.
+H06 and H09 English rose from sixth to second and H08 English from
+sixth to third. H09 Hindi and Hinglish also recovered their citations.
+
+| Synthetic set of 36 | Recall@5 | MRR | Correct citations | Correct refusals | Language, all replies | Language, answers only |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| English | 5/9 → 9/9 | 0.571 → 0.759 | 5/9 → 9/9 | 3/3 → 3/3 | 12/12 → 12/12 | 5/5 → 9/9 |
+| Hindi | 7/9 → 9/9 | 0.637 → 0.778 | 5/9 → 8/9 | 3/3 → 3/3 | 12/12 → 12/12 | 5/5 → 8/8 |
+| Hinglish | 9/9 → 9/9 | 0.944 → 0.944 | 7/9 → 8/9 | 3/3 → 3/3 | 9/12 → 12/12 | 4/7 → 8/8 |
+| All | 21/27 → 27/27 | 0.718 → 0.827 | 17/27 → 25/27 | 9/9 → 9/9 | 33/36 → 36/36 | 14/17 → 25/25 |
+
+H05, H07 and H08 Hinglish returned cited Roman Hindi replies about
+registration, the venue and the dance time. The automated check covers
+script and a limited vocabulary. It can pass awkward transliterations.
+Two answerable questions still received refusals.
+
+- H02 Hindi retrieved the compost page second. Its cosine score of
+  0.4927 fell below the unchanged 0.50 evidence cutoff.
+- H04 Hinglish retrieved the plot rules first. Verification ended with
+  `off_topic` after a retry. The redacted record cannot distinguish an
+  irrelevant draft from a mistaken rejection.
+
+The [final library and travel rerun](../evals/synthetic/multilingual-27-final.json)
+preserved every scored outcome from the [prior language regression](../evals/synthetic/language-regression.json).
+Each language had 6/6 retrieval hits at rank one, 6/6 correct citations,
+3/3 correct refusals, 9/9 language passes and 6/6 language passes on
+substantive answers. The full top-five lists were identical for 22/27
+questions. S03 Hinglish passed after one retry and kept the 5 PM deadline.
+
+Both final runs recorded only loopback traffic. The table compares the
+prior and final in-process Ask times in seconds, including refusals.
+Model startup and machine load varied, so the timings do not isolate
+the effect of the code changes.
+
+| Synthetic questions | Mean before → after | Median before → after |
+| --- | ---: | ---: |
+| Library and travel, English | 20.88 → 6.66 | 9.12 → 6.61 |
+| Library and travel, Hindi | 10.11 → 7.52 | 10.24 → 8.07 |
+| Library and travel, Hinglish | 8.78 → 6.71 | 8.34 → 6.15 |
+| All 27 | 13.26 → 6.96 | 8.88 → 6.61 |
+| Garden and college, English | 6.68 → 7.35 | 1.79 → 6.99 |
+| Garden and college, Hindi | 14.24 → 8.90 | 16.74 → 9.83 |
+| Garden and college, Hinglish | 12.40 → 6.64 | 12.17 → 6.99 |
+| All 36 | 11.10 → 7.63 | 10.87 → 7.36 |
+
+The CLI flag `--held-out` and saved dataset field identify the original
+input set. Only [the first run](../evals/synthetic/held-out-results.json)
+was held out. The fixes used the failures from both sets.
