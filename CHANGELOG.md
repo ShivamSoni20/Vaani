@@ -5,6 +5,9 @@ current setup and measured synthetic results.
 
 ## Phase 5 · Evaluation and runtime audit · Unreleased
 
+- Localized numeric unit words in verified Hindi and Hinglish answers.
+  Recorded the [synthetic language regression and separate held-out
+  evaluation](docs/vaani-evaluation.md) with failures by intent.
 - Fixed false refusals when a nearby sentence distracted the verifier from
   a deadline. Generation preserves AM and PM. Verification now requires
   separate judgments for factual support and relevance to the question.

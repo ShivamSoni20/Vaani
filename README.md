@@ -13,30 +13,27 @@ See [known limitations](KNOWN_LIMITATIONS.md).
 
 ## Synthetic results
 
-On **21 December 2026**, we reran **27 synthetic text questions** over
-two fictional English PDFs with ten pages total after fixing two failures.
-Each language had the same six answerable and three unsupported intents.
-Local Qwen3 4B drafted the questions and an AI review corrected wording and
-intent before scoring. These synthetic samples cannot replace real users.
-They do not measure speech recognition or guarantee language fluency.
+On **22 December 2026**, Vaani answered **17 of 27 answerable questions**
+with correct citations on a [frozen synthetic set](evals/synthetic/held-out/README.md)
+of 36 typed questions. It refused the other ten and correctly refused
+all nine unsupported questions. The two previously unseen PDFs cover
+community garden rules in English and a college festival in Hindi.
 
-| Language | Recall@5 | MRR | Citation accuracy | Refusal accuracy | Mean / median Ask time, n=9 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| English | 6/6 (100%) | 1.000 | 6/6 (100%) | 3/3 (100%) | 10.09 / 8.69 s |
-| Hindi | 6/6 (100%) | 1.000 | 6/6 (100%) | 3/3 (100%) | 12.02 / 11.05 s |
-| Hinglish | 6/6 (100%) | 1.000 | 6/6 (100%) | 3/3 (100%) | 8.25 / 8.50 s |
+| Synthetic held-out language | Recall@5 | MRR | Citations | Refusals | Language check | Mean / median Ask time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| English | 5/9 | 0.571 | 5/9 | 3/3 | 12/12 | 6.68 / 1.79 s |
+| Hindi | 7/9 | 0.637 | 5/9 | 3/3 | 12/12 | 14.24 / 16.74 s |
+| Hinglish | 9/9 | 0.944 | 7/9 | 3/3 | 9/12 | 12.40 / 12.17 s |
 
-The correct page ranked first in all 18 answerable cases in both the
-[original run](evals/synthetic/measured.json) and the
-[final rerun](evals/synthetic/verified.json). Correct citations rose from
-15/18 to 18/18 and correct refusals from 8/9 to 9/9. Mean Ask time across
-all 27 requests, including refusals, rose from 9.70 to 10.12 seconds.
+The language check counts refusals. Only 4/7 substantive Hinglish replies
+passed it. Citation checks cover page and text offsets. Neither check
+establishes fluency or the truth of every claim.
 
-We used these same questions to diagnose the failures. Citation accuracy
-checks the cited page and text offsets. It cannot establish the accuracy or
-language of every answer. Two replies gave only an English duration for
-Hindi or Hinglish questions. See the [questions](evals/synthetic/questions.json)
-and [scoring, intermediate results and reproduction](docs/vaani-evaluation.md).
+The separate [27-question synthetic regression set](evals/synthetic/language-regression.json)
+was used to develop the fixes. It passed 18/18 citations and 9/9 refusals.
+See the [held-out rows](evals/synthetic/held-out-results.json) and
+[scoring rules, failure review and run history](docs/vaani-evaluation.md).
+These small AI-authored samples cannot replace testing with people.
 
 ## How local processing works
 

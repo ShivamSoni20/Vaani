@@ -1,11 +1,15 @@
 # Vaani synthetic evaluation
 
-This is a small regression check for **typed** questions. AI-generated
-samples approximate a few user needs and cannot replace testing with people.
-They do not measure speech recognition, conversation memory or performance
-on a private library.
+These two small synthetic evaluations cover **typed** questions. Neither
+measures speech recognition, conversation memory or performance on private
+documents. Both use fictional source material and AI-authored questions.
 
-## What gets tested
+| Synthetic set | Documents | Answerable + unsupported per language | Role |
+| --- | --- | --- | --- |
+| [Regression](../evals/synthetic/questions.json) | English library and travel PDFs | 6 + 3, 27 queries total | Used to develop the fixes. |
+| [Held-out](../evals/synthetic/held-out/questions.json) | English garden rules and Hindi college notice | 9 + 3, 36 queries total | Unseen by Vaani until the first evaluation after the freeze. |
+
+## Synthetic regression set · 27 questions
 
 The [synthetic source](../evals/synthetic/pages.json) describes two fictional
 English documents, one about a library and one about employee travel. Each
@@ -42,7 +46,7 @@ Hinglish question was entirely English. No English questions or reference
 pages changed. The same model family wrote the initial questions, generated
 answers and judged claims. This can create correlated errors.
 
-## Run the regression
+## Running the synthetic evaluation
 
 Start local Ollama with `qwen3:4b` and install BGE-M3 as in the
 [README](../README.md). From the project root in PowerShell, use the
@@ -58,12 +62,21 @@ $stamp = Get-Date -Format yyyyMMdd-HHmmss
 ```
 
 The [runner](../backend/app/vaani_eval.py) creates a temporary library,
-uploads both PDFs through FastAPI, then calls `POST /api/ask` 27 times
-through an in-process client. Each request starts a fresh all-document chat.
+uploads the selected PDFs through FastAPI, then calls `POST /api/ask`
+once per question through an in-process client. Each request starts a
+fresh all-document chat.
 The first language rotates by intent. It uses the production default
 configuration, rejects limit overrides and runs the [network
 audit](vaani-network-audit.md). A failed HTTP request aborts the run rather
 than counting as a refusal. The output path must be new.
+
+The default selects the regression questions. For the frozen garden and
+college inputs, add `--held-out` and use a new output path. Only the first
+evaluation counts as held-out. Later runs on those inputs are regressions.
+The runner checks the frozen fingerprints and rejects a question override
+with this option. Synthetic uploads get sequential IDs in document order
+to make equal-score ties reproducible. Production uploads still use random
+IDs. Only the evaluator reads the reference pages.
 
 The console prints the synthetic replies for review. The results keep
 source fingerprints, settings, counts, top-five page keys, citation keys,
@@ -87,13 +100,14 @@ file. Package and model downloads are separate setup steps.
 
 | Metric | Rule per language |
 | --- | --- |
-| Recall@5 | Among six answerable cases, count the correct document and page in the five fused chunks before grading. A later refusal does not erase a retrieval hit. |
-| MRR | Average the reciprocal of the first correct one-based rank over the six answerable cases. For a top-five miss, request a deeper ranking outside timing and require an identical top five. Ten chunks fit inside depth 50. Missing gold contributes zero. |
-| Citation accuracy | Over all six answerable cases, require an answer and at least one citation. Every citation must match the gold document and page, a retrieved ID and the exact extracted text at its offsets. A refusal, empty citation list or wrong extra page fails. This measures reference location and integrity, not the truth of every claim. |
+| Recall@5 | Among answerable cases, count the correct document and page in the five fused chunks before grading. A later refusal does not erase a retrieval hit. |
+| MRR | Average the reciprocal of the first correct one-based rank over answerable cases. For a top-five miss, request a deeper ranking outside timing and require an identical top five. Ten chunks fit inside depth 50. Missing gold contributes zero. |
+| Citation accuracy | Over all answerable cases, require an answer and at least one citation. Every citation must match the gold document and page, a retrieved ID and the exact extracted text at its offsets. A refusal, empty citation list or wrong extra page fails. The score measures reference location and integrity. It cannot establish whether every claim is true. |
 | Refusal accuracy | Over three unanswerable cases, require the refusal flag, no sources, the expected style and its exact refusal text. |
-| Latency | Time from submitting the in-process Ask request to obtaining the response. Includes retrieval, graph work, model calls if needed, verification and session writes. Mean and median include all nine requests, including refusals. Excludes indexing, browser, speech and extra rank checks. |
+| Language adherence | Evaluate visible text across all replies, then separately across non-refusals. The [frozen protocol](../evals/synthetic/held-out/README.md) specifies script, Roman Hindi markers and numeric unit checks. This proxy can miss unnatural phrasing and reject correct short phrases. |
+| Latency | Time from submitting the in-process Ask request to obtaining the response. Includes retrieval, graph work, model calls if needed, verification and session writes. Mean and median include all requests, including refusals. Excludes indexing, browser, speech and extra rank checks. |
 
-## Investigating the original run · 21 December 2026
+## Synthetic regression history · 21 December 2026
 
 The [original run](../evals/synthetic/measured.json) retrieved the correct
 page first in all 18 answerable cases. Only 15 produced a correct citation.
@@ -128,7 +142,7 @@ $env:VAANI_REAL = "1"
 .\.venv\Scripts\python.exe -m pytest tests/test_vaani_local.py -k verifier
 ```
 
-## Final rerun · 21 December 2026
+### Verifier rerun · 21 December 2026
 
 The [final run](../evals/synthetic/verified.json) used the same question and
 page hashes, Qwen3 4B, BGE-M3 revision, limits and scoring code. All 27
@@ -153,9 +167,92 @@ language issues outside the scoring rules. The original S02 Hinglish
 reply was in English. In the final run S04 Hindi returned only “14 days”
 and S06 Hinglish only “48 hours”. Both passed the citation check.
 
-The two PDFs are short and the topics are distinct. Synthetic results here
-do not establish accuracy with real users. Before a release, rerun the same
-reviewed set and compare failures by case. Enable retrieval upgrades only
-when recall improves without reducing refusal accuracy. Recall is already
-at the ceiling on this set. Use a harder, separately reviewed set to test
-improvements. No reranker or rewrite upgrade was evaluated in this run.
+### Synthetic language regression · 22 December 2026
+
+[Answer rendering](../backend/app/answer_units.py) now localizes common
+numeric unit phrases after verification. It preserves the digits, the
+original citation text and the source offsets. It has a finite vocabulary
+and does not translate entire sentences. S04 Hindi displayed **14 दिन**
+and S06 Hinglish displayed **48 ghante**.
+
+The [27 new rows](../evals/synthetic/language-regression.json) matched
+the previous 27 ordered top-five lists and scored outcomes. In every
+language, Recall@5 and citations were 6/6 (100%), MRR was 1.000 and
+correct refusals were 3/3 (100%). The new language check passed 9/9
+replies per language, including all 6/6 non-refusals. Earlier runs
+did not score language automatically.
+
+| Synthetic regression | Mean Ask time, prior → new | Median Ask time, prior → new |
+| --- | ---: | ---: |
+| English, 9 queries | 10.09 → 20.88 s | 8.69 → 9.12 s |
+| Hindi, 9 queries | 12.02 → 10.11 s | 11.05 → 10.24 s |
+| Hinglish, 9 queries | 8.25 → 8.78 s | 8.50 → 8.34 s |
+| All 27 | 10.12 → 13.26 s | 8.99 → 8.88 s |
+
+The first English request took 103.65 seconds, up from 7.65 seconds.
+Both means include the first request. This comparison cannot isolate
+the cost of rendering from model loading or machine load.
+
+## Synthetic held-out set · 36 questions · 22 December 2026
+
+Commit `b020648` froze the [source pages](../evals/synthetic/held-out/pages.json),
+[questions](../evals/synthetic/held-out/questions.json) and
+[protocol](../evals/synthetic/held-out/README.md) before the first run.
+Codex authored the fictional materials independently of the local answering
+model. Each document has five single-section pages. The Hindi PDF has a
+visually shaped layer and a selectable Unicode layer generated from the
+same text. Extraction reproduced every heading and body after whitespace
+normalization. Only the two new documents entered this temporary library.
+
+| Synthetic intents | Document | Coverage |
+| --- | --- | --- |
+| H01–H04 | English garden rules | Hose time, compost bin, seed allowance, plot reassignment |
+| H05–H09 | Hindi college notice | Registration, singers, poster venue, dance time, prize ceremony |
+| H10–H12 | Absent from both | Plot rent, maximum singers, cash prize amount |
+
+### First held-out results
+
+**Citation accuracy fell from 18/18 on the regression set to 17/27
+(63.0%) here.** All ten citation failures were refusals on answerable
+questions. Vaani correctly refused all nine questions whose answers were
+absent. The [36 synthetic results](../evals/synthetic/held-out-results.json)
+retain ranks, evidence page keys, verifier outcomes and timing.
+
+| Language | Recall@5 | MRR | Correct citations | Correct refusals | Language, all replies | Language, answers only | Mean / median Ask time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| English | 5/9 (55.6%) | 0.571 | 5/9 (55.6%) | 3/3 (100%) | 12/12 (100%) | 5/5 (100%) | 6.68 / 1.79 s |
+| Hindi | 7/9 (77.8%) | 0.637 | 5/9 (55.6%) | 3/3 (100%) | 12/12 (100%) | 5/5 (100%) | 14.24 / 16.74 s |
+| Hinglish | 9/9 (100%) | 0.944 | 7/9 (77.8%) | 3/3 (100%) | 9/12 (75.0%) | 4/7 (57.1%) | 12.40 / 12.17 s |
+| All | 21/27 (77.8%) | 0.718 | 17/27 (63.0%) | 9/9 (100%) | 33/36 (91.7%) | 14/17 (82.4%) | 11.10 / 10.87 s |
+
+The raw ranks below include ranks beyond five, which contribute to MRR.
+Seven English replies were refusals. Quick exits before generation help
+explain the low English median.
+
+| Synthetic gold rank | H01 | H02 | H03 | H04 | H05 | H06 | H07 | H08 | H09 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| English | 1 | 1 | 1 | 1 | 7 | 6 | 2 | 6 | 6 |
+| Hindi | 6 | 5 | 5 | 6 | 1 | 1 | 1 | 1 | 1 |
+| Hinglish | 1 | 1 | 1 | 1 | 2 | 1 | 1 | 1 | 1 |
+
+### Failure review
+
+| Cases | Observed failure and cause |
+| --- | --- |
+| H01 and H04 Hindi | The English garden page ranked sixth for both queries. Neither query had eligible evidence in the top five. |
+| H05, H06, H08 and H09 English | The Hindi college pages ranked seventh, sixth, sixth and sixth respectively. No top-five passage reached generation. |
+| H02 Hindi | The garden page ranked fifth, but no candidate passed the 0.50 cosine cutoff. Verification never ran. |
+| H04 Hinglish | Garden page 5 ranked first and reached generation. The final verification outcome was `off_topic`. |
+| H09 Hindi and Hinglish | College page 5 ranked first and reached generation in both cases. Verification ended with `unsupported`. The redacted traces cannot distinguish a bad draft from a verifier mistake. |
+| H05 Hinglish | None of the router's recognized Roman Hindi tokens matched. Vaani routed to English and returned an English answer with “6 days”. The renderer followed that route. |
+| H07 and H08 Hinglish | Both routed correctly and cited the right pages, but the model answered in Devanagari. Unit rendering does not change the script of a whole sentence. |
+
+The six retrieval misses all crossed the question and source languages.
+That pattern alone cannot establish why the scoring models ranked the
+pages lower. The three language failures passed citation checks.
+
+One initial invocation stopped at Ollama preflight before any upload or
+query. After two successful loopback availability checks, the identical
+command completed once. The runtime audit recorded only loopback hosts.
+No tuning, prompt, threshold or scoring changes followed the held-out
+observations. The set is now available for regression testing.
