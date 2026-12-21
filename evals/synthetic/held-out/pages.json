@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "documents": {
+    "synthetic-garden.pdf": [
+      ["Shared hose", "Each gardener may use the shared hose for up to 15 minutes per turn. Hand it to the next person in line when you finish.", "longest permitted use of the shared garden hose in one turn"],
+      ["Compost drop-off", "Put fruit and vegetable scraps in the green bin beside the greenhouse. The brown bin takes dry leaves.", "which bin takes vegetable scraps at the garden"],
+      ["Seed exchange", "Each household may take up to 4 seed packets per month from the exchange. Record the varieties in the ledger.", "monthly seed packet allowance for one household"],
+      ["Plot inspections", "The garden committee inspects plots every Saturday. Members can attend the inspection."],
+      ["Unattended plots", "A plot left untended for 21 consecutive days is reassigned to the next household on the waiting list. Members can arrange for a neighbour to tend their plot.", "number of consecutive days of neglect before a garden plot is reassigned"]
+    ],
+    "synthetic-college.pdf": [
+      ["वार्षिक उत्सव का पंजीकरण", "कॉलेज के वार्षिक उत्सव में भाग लेने के लिए ऑनलाइन फॉर्म भरें। पंजीकरण उत्सव शुरू होने से 6 दिन पहले बंद हो जाएगा।", "how many days before the annual college festival registration closes"],
+      ["समूह गान", "समूह गान की हर टीम में कम से कम 5 गायक होने चाहिए। संगत करने वाले वादकों को गिनती में शामिल नहीं किया जाएगा।", "minimum number of singers in a group singing team"],
+      ["पोस्टर प्रदर्शनी", "पोस्टर प्रदर्शनी विज्ञान भवन की पहली मंजिल पर लगेगी। हर पोस्टर पर कलाकार का नाम लिखना जरूरी है।", "which college building houses the poster exhibition"],
+      ["एकल नृत्य", "एकल नृत्य के लिए हर प्रतिभागी को मंच पर अधिकतम 3 मिनट मिलेंगे। संगीत की फाइल पहले जमा करें।", "maximum stage time for a solo dance performance"],
+      ["पुरस्कार वितरण", "समूह गान के विजेताओं को समापन समारोह में पुरस्कार दिए जाएंगे। सभी प्रतिभागियों को प्रमाणपत्र मिलेगा।", "when the winning group singers receive their prizes"]
+    ]
+  },
+  "absent_topics": [
+    "monthly fee to rent a garden plot",
+    "maximum number of singers allowed in a group singing team",
+    "cash prize amount for the winning group singing team"
+  ]
+}

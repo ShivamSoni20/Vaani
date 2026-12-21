@@ -1,0 +1,152 @@
+{
+  "synthetic": true,
+  "generator": "OpenAI Codex",
+  "review": "AI-authored synthetic held-out questions reviewed for intent, script and document support before evaluation.",
+  "pages_sha256": "27daa17161e59b9b32fda90bbe22dbf6ee6d7e2144090de6f4d18946863656c2",
+  "cases": [
+    {
+      "id": "H01",
+      "gold": {
+        "document": "synthetic-garden.pdf",
+        "page": 1,
+        "section": "Shared hose"
+      },
+      "questions": {
+        "English": "How long can I keep the garden hose before I have to let someone else use it?",
+        "Hindi": "बगीचे में अपनी बारी आने पर मैं कितनी देर तक पाइप से पानी दे सकता हूँ?",
+        "Hinglish": "Garden ka common hose ek turn mein max kitni der use kar sakte hain?"
+      }
+    },
+    {
+      "id": "H02",
+      "gold": {
+        "document": "synthetic-garden.pdf",
+        "page": 2,
+        "section": "Compost drop-off"
+      },
+      "questions": {
+        "English": "Which compost bin should I use for vegetable peelings?",
+        "Hindi": "सब्ज़ियों के छिलके खाद बनाने के लिए किस डिब्बे में डालूँ?",
+        "Hinglish": "Garden mein sabzi ke chilke kaunse compost bin mein daalu?"
+      }
+    },
+    {
+      "id": "H03",
+      "gold": {
+        "document": "synthetic-garden.pdf",
+        "page": 3,
+        "section": "Seed exchange"
+      },
+      "questions": {
+        "English": "How many packets of seeds can our family take from the exchange each month?",
+        "Hindi": "बीज केंद्र से एक परिवार को महीने भर में ज़्यादा से ज़्यादा कितने पैकेट मिल सकते हैं?",
+        "Hinglish": "Seed exchange se ek ghar ke liye mahine mein kitne packets le sakte hain?"
+      }
+    },
+    {
+      "id": "H04",
+      "gold": {
+        "document": "synthetic-garden.pdf",
+        "page": 5,
+        "section": "Unattended plots"
+      },
+      "questions": {
+        "English": "If nobody looks after my garden plot, how many days in a row before someone else gets it?",
+        "Hindi": "लगातार कितने दिन देखभाल न होने पर बगीचे का प्लॉट किसी और को दे दिया जाता है?",
+        "Hinglish": "Garden plot lagataar kitne din unattended rahe to doosre ko allot ho jaata hai?"
+      }
+    },
+    {
+      "id": "H05",
+      "gold": {
+        "document": "synthetic-college.pdf",
+        "page": 1,
+        "section": "वार्षिक उत्सव का पंजीकरण"
+      },
+      "questions": {
+        "English": "How many days before the annual college festival does registration close?",
+        "Hindi": "कॉलेज का सालाना उत्सव शुरू होने से कितने दिन पहले तक नाम लिखवा सकते हैं?",
+        "Hinglish": "College fest shuru hone se kitne din pehle registration band ho jayega?"
+      }
+    },
+    {
+      "id": "H06",
+      "gold": {
+        "document": "synthetic-college.pdf",
+        "page": 2,
+        "section": "समूह गान"
+      },
+      "questions": {
+        "English": "What's the smallest number of singers we can enter in the group singing contest?",
+        "Hindi": "समूह गान की प्रतियोगिता में एक टीम के लिए कम से कम कितने गायक ज़रूरी हैं?",
+        "Hinglish": "Group singing mein team banane ke liye minimum kitne singers chahiye?"
+      }
+    },
+    {
+      "id": "H07",
+      "gold": {
+        "document": "synthetic-college.pdf",
+        "page": 3,
+        "section": "पोस्टर प्रदर्शनी"
+      },
+      "questions": {
+        "English": "Which building should I go to for the college poster exhibition?",
+        "Hindi": "कॉलेज की पोस्टर प्रदर्शनी किस भवन में लगेगी?",
+        "Hinglish": "Poster exhibition dekhne ke liye campus mein kis building mein jaana hai?"
+      }
+    },
+    {
+      "id": "H08",
+      "gold": {
+        "document": "synthetic-college.pdf",
+        "page": 4,
+        "section": "एकल नृत्य"
+      },
+      "questions": {
+        "English": "What's the time limit on stage for a solo dancer?",
+        "Hindi": "अकेले नृत्य करने वाले प्रतिभागी को मंच पर ज़्यादा से ज़्यादा कितना समय मिलेगा?",
+        "Hinglish": "Solo dance ke liye stage pe max kitna time milega?"
+      }
+    },
+    {
+      "id": "H09",
+      "gold": {
+        "document": "synthetic-college.pdf",
+        "page": 5,
+        "section": "पुरस्कार वितरण"
+      },
+      "questions": {
+        "English": "When will the winners of the group singing contest get their prizes?",
+        "Hindi": "समूह गान में जीतने वालों को पुरस्कार कब मिलेंगे?",
+        "Hinglish": "Group singing jeetne waalon ko prize kab diya jayega?"
+      }
+    },
+    {
+      "id": "H10",
+      "gold": null,
+      "questions": {
+        "English": "How much is the monthly rent for a plot in the community garden?",
+        "Hindi": "सामुदायिक बगीचे में एक प्लॉट का हर महीने कितना किराया देना होगा?",
+        "Hinglish": "Community garden ka ek plot rent pe lene ka monthly charge kitna hai?"
+      }
+    },
+    {
+      "id": "H11",
+      "gold": null,
+      "questions": {
+        "English": "What's the upper limit on the number of singers in one group singing team?",
+        "Hindi": "समूह गान की एक टीम में ज़्यादा से ज़्यादा कितने गायक हो सकते हैं?",
+        "Hinglish": "Group singing ki ek team mein max kitne singers allowed hain?"
+      }
+    },
+    {
+      "id": "H12",
+      "gold": null,
+      "questions": {
+        "English": "How much prize money does the winning group singing team get?",
+        "Hindi": "समूह गान जीतने वाली टीम को इनाम में कितने रुपये मिलेंगे?",
+        "Hinglish": "Group singing jeetne par team ko kitna cash prize milega?"
+      }
+    }
+  ]
+}
