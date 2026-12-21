@@ -93,16 +93,65 @@ file. Package and model downloads are separate setup steps.
 | Refusal accuracy | Over three unanswerable cases, require the refusal flag, no sources, the expected style and its exact refusal text. |
 | Latency | Time from submitting the in-process Ask request to obtaining the response. Includes retrieval, graph work, model calls if needed, verification and session writes. Mean and median include all nine requests, including refusals. Excludes indexing, browser, speech and extra rank checks. |
 
-## Measured synthetic run · 21 December 2026
+## Investigating the original run · 21 December 2026
 
-The [27 synthetic rows](../evals/synthetic/measured.json) and the
-[README results](../README.md#synthetic-results) record one local run.
-All 18 answerable questions ranked first. Only 15 produced a correct page
-citation. The system refused S03 in all three styles despite retrieving the
-right page. S08 in Hinglish cited the taxi page for a hotel expense.
-These observations do not isolate a cause inside generation or verification.
-The retained rows identify the requested style and route, not the fluency
-of each answer. For example, S02 in Hinglish received an English answer.
+The [original run](../evals/synthetic/measured.json) retrieved the correct
+page first in all 18 answerable cases. Only 15 produced a correct citation.
+Replaying the failures with the original prompts revealed two problems.
+
+- **S03, laptop return deadline.** On library page 5 the verifier chose
+  the sentence about bringing the charger. It rejected the deadline in the
+  preceding sentence in all three languages. The Hindi draft also lost PM.
+  Vaani now marks clock times in the generation prompt and checks AM or PM
+  together with the time. Before asking the model to choose a quote, it
+  excludes sentences missing any claimed quantity. Original page text and
+  citation offsets stay unchanged.
+- **S08, nightly hotel limit.** The only passage that cleared the similarity
+  cutoff for the Hinglish question described taxi reimbursement. The model
+  accepted a fact about a ride as an answer about a hotel night. The verifier
+  now makes separate decisions about support and relevance. Both must pass.
+
+The [first rerun](../evals/synthetic/first-pass.json) recovered all three
+S03 citations and correctly refused S08. But S07 in Hinglish implied that
+a replacement library card carries a charge. The page only describes how
+to get one. This left refusal accuracy at 8/9. The revised verifier asks
+whether **both** the claim and its quote give the requested value, with
+the right subject, property and units.
+
+For an additional local model check, run the following from `backend` with
+the same offline environment. The test presents the same taxi sentence
+for a taxi question and a hotel question. It also checks the deadline and
+the library card procedure.
+
+```powershell
+$env:VAANI_REAL = "1"
+.\.venv\Scripts\python.exe -m pytest tests/test_vaani_local.py -k verifier
+```
+
+## Final rerun · 21 December 2026
+
+The [final run](../evals/synthetic/verified.json) used the same question and
+page hashes, Qwen3 4B, BGE-M3 revision, limits and scoring code. All 27
+top-five page lists matched the original run. The intermediate run differed
+only at rank five for S03 English. Each run retrieved the correct page
+first for all 18 answerable questions, so Recall@5 was 18/18 and MRR was
+1.000 throughout. The network guard saw only loopback traffic.
+
+| Synthetic set | Correct citations | Correct refusals | Mean Ask time | Median Ask time |
+| --- | ---: | ---: | ---: | ---: |
+| English | 5/6 → 6/6 | 3/3 → 3/3 | 8.85 → 10.09 s | 7.24 → 8.69 s |
+| Hindi | 5/6 → 6/6 | 3/3 → 3/3 | 12.66 → 12.02 s | 13.97 → 11.05 s |
+| Hinglish | 5/6 → 6/6 | 2/3 → 3/3 | 7.58 → 8.25 s | 7.44 → 8.50 s |
+| All 27 | 15/18 → 18/18 | 8/9 → 9/9 | 9.70 → 10.12 s | 8.48 → 8.99 s |
+
+Only four scored outcomes changed. S03 gave **5 PM** with library page 5
+in all three languages. S08 Hinglish refused without a citation. Timing
+varies across runs and this comparison cannot isolate the cause.
+
+These are regression cases used to develop the fix. They also reveal
+language issues outside the scoring rules. The original S02 Hinglish
+reply was in English. In the final run S04 Hindi returned only “14 days”
+and S06 Hinglish only “48 hours”. Both passed the citation check.
 
 The two PDFs are short and the topics are distinct. Synthetic results here
 do not establish accuracy with real users. Before a release, rerun the same

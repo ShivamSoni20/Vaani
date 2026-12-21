@@ -13,8 +13,8 @@ See [known limitations](KNOWN_LIMITATIONS.md).
 
 ## Synthetic results
 
-On **21 December 2026**, the real local pipeline processed **27 synthetic
-text questions** over two fictional English PDFs with ten pages total.
+On **21 December 2026**, we reran **27 synthetic text questions** over
+two fictional English PDFs with ten pages total after fixing two failures.
 Each language had the same six answerable and three unsupported intents.
 Local Qwen3 4B drafted the questions and an AI review corrected wording and
 intent before scoring. These synthetic samples cannot replace real users.
@@ -22,17 +22,21 @@ They do not measure speech recognition or guarantee language fluency.
 
 | Language | Recall@5 | MRR | Citation accuracy | Refusal accuracy | Mean / median Ask time, n=9 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| English | 6/6 (100%) | 1.000 | 5/6 (83.3%) | 3/3 (100%) | 8.85 / 7.24 s |
-| Hindi | 6/6 (100%) | 1.000 | 5/6 (83.3%) | 3/3 (100%) | 12.66 / 13.97 s |
-| Hinglish | 6/6 (100%) | 1.000 | 5/6 (83.3%) | 2/3 (66.7%) | 7.58 / 7.44 s |
+| English | 6/6 (100%) | 1.000 | 6/6 (100%) | 3/3 (100%) | 10.09 / 8.69 s |
+| Hindi | 6/6 (100%) | 1.000 | 6/6 (100%) | 3/3 (100%) | 12.02 / 11.05 s |
+| Hinglish | 6/6 (100%) | 1.000 | 6/6 (100%) | 3/3 (100%) | 8.25 / 8.50 s |
 
-The correct page ranked first in all 18 answerable cases. Vaani still
-refused the laptop-return deadline in all three styles. Asked in Hinglish
-about the hotel rate limit, it cited the taxi reimbursement rule. Citation
-accuracy counts a refusal on an answerable question as a failure. Latency
-includes refusals. See [scoring and reproduction](docs/vaani-evaluation.md),
-[synthetic questions](evals/synthetic/questions.json) and
-[per-question measurements](evals/synthetic/measured.json).
+The correct page ranked first in all 18 answerable cases in both the
+[original run](evals/synthetic/measured.json) and the
+[final rerun](evals/synthetic/verified.json). Correct citations rose from
+15/18 to 18/18 and correct refusals from 8/9 to 9/9. Mean Ask time across
+all 27 requests, including refusals, rose from 9.70 to 10.12 seconds.
+
+We used these same questions to diagnose the failures. Citation accuracy
+checks the cited page and text offsets. It cannot establish the accuracy or
+language of every answer. Two replies gave only an English duration for
+Hindi or Hinglish questions. See the [questions](evals/synthetic/questions.json)
+and [scoring, intermediate results and reproduction](docs/vaani-evaluation.md).
 
 ## How local processing works
 

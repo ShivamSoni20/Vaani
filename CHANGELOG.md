@@ -5,6 +5,9 @@ current setup and measured synthetic results.
 
 ## Phase 5 · Evaluation and runtime audit · Unreleased
 
+- Fixed false refusals when a nearby sentence distracted the verifier from
+  a deadline. Generation preserves AM and PM. Verification now requires
+  separate judgments for factual support and relevance to the question.
 - Added a [synthetic question generator](backend/app/synthetic.py) and
   [evaluation workflow](docs/vaani-evaluation.md) for English, Hindi and
   Hinglish. Reference pages and sections come from the sample documents.

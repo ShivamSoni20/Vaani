@@ -63,7 +63,7 @@ history to recover the topic. It still needs fresh document evidence.
 | Retrieve | The [tool registry](backend/app/document_tools.py) validates inputs and outputs for search, page lookup, summaries and comparisons. |
 | Grade | A search hit needs a dense cosine score of at least 0.50 by default. A summary samples up to five chunks across the document. A comparison needs evidence from both files. |
 | Generate | [Qwen3 4B](backend/app/local_llm.py) receives keyed excerpts and returns up to three claims per draft, each with a source key. Comparisons draft each side separately. |
-| Verify | For each claim, Qwen selects a literal excerpt and judges support. Code checks the key, excerpt, quantities and negation. A failed draft gets one retry by default. |
+| Verify | Vaani checks the source key and filters sentences by the claim's quantities, keeping AM and PM attached to times. Qwen selects a literal quote and must confirm both factual support and relevance to the question. Vaani checks the quote and negation. A failed draft gets one retry by default. |
 | Respond | Accepted claims include their cited passages. Insufficient evidence or exhausted retries produce a refusal without sources. Model outages and timeouts surface as service errors. |
 | Save | [SQLite](backend/app/memory.py) records the submitted question, answer or refusal, style, citation coordinates and document dependencies. A revision check protects concurrent turns. |
 

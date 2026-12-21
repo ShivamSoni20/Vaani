@@ -9,8 +9,9 @@ import pytest
 from app import harness, library, synthetic, vaani_eval
 
 
-def test_published_synthetic_run_matches_inputs_and_counts():
-    data = json.loads((synthetic.ROOT / "measured.json").read_text(encoding="utf8"))
+@pytest.mark.parametrize("filename", ["measured.json", "first-pass.json", "verified.json"])
+def test_published_synthetic_run_matches_inputs_and_counts(filename):
+    data = json.loads((synthetic.ROOT / filename).read_text(encoding="utf8"))
     assert data["synthetic"] is True and data["network"]["blocked"] == 0
     assert data["pages_sha256"] == synthetic.digest(synthetic.PAGES)
     assert data["questions_sha256"] == synthetic.digest(synthetic.QUESTIONS)
