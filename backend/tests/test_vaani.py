@@ -5,6 +5,36 @@ from fastapi.testclient import TestClient
 from app import library, local_llm, vaani
 
 
+@pytest.mark.parametrize(
+    "query,semantic,other",
+    [
+        ("Where is the station?", "रेलवे परिसर उत्तर दिशा में है।", "The unrelated passage."),
+        ("स्टेशन कहाँ है?", "The railway terminus is north.", "पुस्तक नई है।"),
+    ],
+)
+def test_top_semantic_hit_survives_five_keyword_distractors(
+    tmp_path, monkeypatch, query, semantic, other
+):
+    monkeypatch.setattr(library, "ROOT", tmp_path)
+
+    def embed(texts):
+        return [
+            [1.0, 0.0] + [0.0] * 1022 if t in (semantic, query) else [0.0, 1.0] + [0.0] * 1022
+            for t in texts
+        ]
+
+    monkeypatch.setattr(library, "embed", embed)
+    target = library.ingest("a.txt", semantic.encode())["id"]
+    library.ingest("b.txt", ((other + " ") * 250).encode())
+    results = library.retrieve(query)
+    assert len(results) == 5
+    assert results == library.retrieve(query, depth=50)[:5]
+    match = next(row for row in results if row["document_id"] == target)
+    assert match["dense"] == pytest.approx(1) and match["bm25"] is None
+    assert match["score"] == pytest.approx(1 / 2)
+    assert all(row["bm25"] for row in results if row["document_id"] != target)
+
+
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(library, "ROOT", tmp_path)

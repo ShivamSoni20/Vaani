@@ -180,7 +180,10 @@ def retrieve(query, doc=None, *, depth=5):
             client.close()
     dense.sort(key=lambda h: (-h.score, h.chunk_id))
     keyword = BM25Index(SearchChunk(k, k, r["name"], r["text"]) for k, r in rows.items())
-    hits = reciprocal_rank_fusion(keyword.search(query, 50), dense, k=depth)
+    # At 60 even the last hit in both lists beats a semantic-only rank 1.
+    # At 1 a top hit earns 1/2, so weak same-script overlap cannot crowd
+    # the strongest cross-script match out of the five evidence candidates.
+    hits = reciprocal_rank_fusion(keyword.search(query, 50), dense, k=depth, rrf_k=1)
     return [
         dict(rows[h.chunk_id], score=h.score, dense=h.dense_score, bm25=h.bm25_score) for h in hits
     ]
