@@ -1,0 +1,113 @@
+{
+  "synthetic": true,
+  "generator": "qwen3:4b",
+  "review": "AI-edited for natural phrasing, script and intent before evaluation. Original synthetic drafts in qwen-draft.json.",
+  "pages_sha256": "4f539faecbcf8ba7d16f60dfad22d5856454419c8e9910281c980898c1097a7a",
+  "cases": [
+    {
+      "id": "S01",
+      "gold": {
+        "document": "synthetic-library.pdf",
+        "page": 1,
+        "section": "Book loans"
+      },
+      "questions": {
+        "English": "What is the maximum number of printed books a student can borrow at one time?",
+        "Hindi": "एक छात्र एक बार में ज़्यादा से ज़्यादा कितनी छपी हुई किताबें उधार ले सकता है?",
+        "Hinglish": "Student ek baar mein max kitni printed books borrow kar sakta hai?"
+      }
+    },
+    {
+      "id": "S02",
+      "gold": {
+        "document": "synthetic-library.pdf",
+        "page": 3,
+        "section": "Study room bookings"
+      },
+      "questions": {
+        "English": "How long does one study room reservation last?",
+        "Hindi": "एक स्टडी रूम रिज़र्वेशन की अवधि कितनी होती है?",
+        "Hinglish": "Study room ki ek booking kitni der ke liye hoti hai?"
+      }
+    },
+    {
+      "id": "S03",
+      "gold": {
+        "document": "synthetic-library.pdf",
+        "page": 5,
+        "section": "Laptop returns"
+      },
+      "questions": {
+        "English": "What is the deadline for returning a borrowed laptop?",
+        "Hindi": "उधार लिया हुआ लैपटॉप कितने बजे तक लौटाना है?",
+        "Hinglish": "Borrow kiya hua laptop kab tak wapas karna hai?"
+      }
+    },
+    {
+      "id": "S04",
+      "gold": {
+        "document": "synthetic-travel.pdf",
+        "page": 2,
+        "section": "Expense claims"
+      },
+      "questions": {
+        "English": "What is the deadline for submitting travel expense claims after returning from a trip?",
+        "Hindi": "यात्रा से लौटने के कितने दिन के अंदर खर्च का दावा जमा करना है?",
+        "Hinglish": "Trip se lautne ke baad travel expense claim submit karne ki deadline kya hai?"
+      }
+    },
+    {
+      "id": "S05",
+      "gold": {
+        "document": "synthetic-travel.pdf",
+        "page": 3,
+        "section": "Taxi reimbursement"
+      },
+      "questions": {
+        "English": "What is the maximum amount the company will reimburse for a single airport taxi ride?",
+        "Hindi": "एयरपोर्ट की एक टैक्सी यात्रा का अधिकतम कितना किराया कंपनी वापस देती है?",
+        "Hinglish": "Ek airport taxi ride ke liye company max kitna reimburse karti hai?"
+      }
+    },
+    {
+      "id": "S06",
+      "gold": {
+        "document": "synthetic-travel.pdf",
+        "page": 5,
+        "section": "Hotel reservations"
+      },
+      "questions": {
+        "English": "What is the minimum time frame staff must give to cancel a hotel booking without incurring a fee?",
+        "Hindi": "होटल बुकिंग रद्द करने पर शुल्क न लगे तो कम से कम कितने समय पहले बताना होगा?",
+        "Hinglish": "Hotel booking kitni der pehle cancel karni hai taaki fee na lage?"
+      }
+    },
+    {
+      "id": "S07",
+      "gold": null,
+      "questions": {
+        "English": "What is the cost in rupees for replacing a lost library card?",
+        "Hindi": "लाइब्रेरी कार्ड खो जाए तो नया बनवाने के कितने रुपये लगते हैं?",
+        "Hinglish": "Library card kho gaya, replacement ka charge kitna hai?"
+      }
+    },
+    {
+      "id": "S08",
+      "gold": null,
+      "questions": {
+        "English": "What is the maximum amount that can be reimbursed per night for a hotel room?",
+        "Hindi": "होटल के कमरे के लिए एक रात का अधिकतम कितना खर्च वापस मिलता है?",
+        "Hinglish": "Hotel room ke liye prati raat maximum reimbursable price kitna hai?"
+      }
+    },
+    {
+      "id": "S09",
+      "gold": null,
+      "questions": {
+        "English": "What is the average distance from Earth to the Moon?",
+        "Hindi": "पृथ्वी से चाँद तक की औसत दूरी कितनी है?",
+        "Hinglish": "Earth se chand tak ka average distance kitna hai?"
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "synthetic": true,
+  "generator": "qwen3:4b",
+  "pages_sha256": "4f539faecbcf8ba7d16f60dfad22d5856454419c8e9910281c980898c1097a7a",
+  "cases": [
+    {
+      "id": "S01",
+      "gold": {
+        "document": "synthetic-library.pdf",
+        "page": 1,
+        "section": "Book loans"
+      },
+      "questions": {
+        "English": "What is the maximum number of printed books a student can borrow at one time?",
+        "Hindi": "छात्र कितने प्रिंटेड किताबों को एक साथ ले सकते हैं?",
+        "Hinglish": "Student kitne printed books ek bar le sakte hai?"
+      }
+    },
+    {
+      "id": "S02",
+      "gold": {
+        "document": "synthetic-library.pdf",
+        "page": 3,
+        "section": "Study room bookings"
+      },
+      "questions": {
+        "English": "How long does one study room reservation last?",
+        "Hindi": "एक स्टडी रूम रिज़र्वेशन की अवधि कितनी होती है?",
+        "Hinglish": "Study room reservation kitni duraation hai?"
+      }
+    },
+    {
+      "id": "S03",
+      "gold": {
+        "document": "synthetic-library.pdf",
+        "page": 5,
+        "section": "Laptop returns"
+      },
+      "questions": {
+        "English": "What is the deadline for returning a borrowed laptop?",
+        "Hindi": "लेनदेन की लाइटपैड कितने बजे वापस लौटाना है?",
+        "Hinglish": "Borrowed laptop kya time pe wapas aata hai?"
+      }
+    },
+    {
+      "id": "S04",
+      "gold": {
+        "document": "synthetic-travel.pdf",
+        "page": 2,
+        "section": "Expense claims"
+      },
+      "questions": {
+        "English": "What is the deadline for submitting travel expense claims after returning from a trip?",
+        "Hindi": "त्रिप के बाद रिटर्न करने के बाद ट्रैवल एक्सपेंस क्लेम सबमिट करने का समय सीमा क्या है?",
+        "Hinglish": "Trip ke baad return karne ke baad travel expense claims submit karna ka deadline kitna hai?"
+      }
+    },
+    {
+      "id": "S05",
+      "gold": {
+        "document": "synthetic-travel.pdf",
+        "page": 3,
+        "section": "Taxi reimbursement"
+      },
+      "questions": {
+        "English": "What is the maximum amount the company will reimburse for a single airport taxi ride?",
+        "Hindi": "एक एयरपोर्ट टैक्सी राइड के लिए कंपनी कितना अधिकतम रिम्बुर्समेंट करती है?",
+        "Hinglish": "How much max reimbursement does company give for one airport taxi ride?"
+      }
+    },
+    {
+      "id": "S06",
+      "gold": {
+        "document": "synthetic-travel.pdf",
+        "page": 5,
+        "section": "Hotel reservations"
+      },
+      "questions": {
+        "English": "What is the minimum time frame staff must give to cancel a hotel booking without incurring a fee?",
+        "Hindi": "क्या स्टाफ को होटल बुकिंग कैंसिल करने के लिए कम से कम समय देना है बिना फीस के?",
+        "Hinglish": "Staff kya time dena hai hotel booking cancel karte waqt fee ke bina?"
+      }
+    },
+    {
+      "id": "S07",
+      "gold": null,
+      "questions": {
+        "English": "What is the cost in rupees for replacing a lost library card?",
+        "Hindi": "क्या खोया गया लाइब्रेरी कार्ड को बदलने का रुपये की कीमत है?",
+        "Hinglish": "Kya khoya gaya library card ko badalne ka rupees ki kimaat hai?"
+      }
+    },
+    {
+      "id": "S08",
+      "gold": null,
+      "questions": {
+        "English": "What is the maximum amount that can be reimbursed per night for a hotel room?",
+        "Hindi": "होटल रूम के लिए प्रति रात अधिकतम रिम्बर्स्ड प्राइस कितना है?",
+        "Hinglish": "Hotel room ke liye prati raat maximum reimbursable price kitna hai?"
+      }
+    },
+    {
+      "id": "S09",
+      "gold": null,
+      "questions": {
+        "English": "What is the average distance from Earth to the Moon?",
+        "Hindi": "पृथ्वी से चाँद तक की औसत दूरी कितनी है?",
+        "Hinglish": "Earth se chand tak ka average distance kitna hai?"
+      }
+    }
+  ]
+}

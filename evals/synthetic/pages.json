@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "documents": {
+    "synthetic-library.pdf": [
+      ["Book loans", "Students may borrow up to 6 printed books at a time. Books must be returned to the circulation desk.", "maximum number of printed books a student may borrow at once"],
+      ["Archive visits", "The archive reading room is open on Tuesdays and Fridays. Visitors sign the register on arrival."],
+      ["Study room bookings", "A study room reservation lasts 90 minutes. The booking ends automatically when the session expires.", "duration of one study room reservation"],
+      ["Library cards", "Replacement library cards are issued by the membership office. Students must bring a photo ID."],
+      ["Laptop returns", "Borrowed laptops must be returned to the media desk by 5 PM. Bring the charger when returning a laptop.", "deadline for returning a borrowed laptop"]
+    ],
+    "synthetic-travel.pdf": [
+      ["Travel approval", "The department head must approve work trips before tickets are purchased. Send the proposed itinerary to the department office."],
+      ["Expense claims", "Employees must submit travel expense claims within 14 days after returning from a trip. Attach scanned receipts.", "deadline for submitting travel expense claims after a trip"],
+      ["Taxi reimbursement", "The company reimburses up to 800 rupees per airport taxi ride. Keep the original taxi receipt.", "maximum reimbursement for one airport taxi ride"],
+      ["Train tickets", "Reserve train tickets through the staff travel portal. The booking confirmation goes to the employee's work email."],
+      ["Hotel reservations", "Staff must cancel a hotel booking at least 48 hours before check-in to avoid a fee. Notify the travel desk after cancellation.", "minimum notice to cancel a hotel booking without a fee"]
+    ]
+  },
+  "absent_topics": [
+    "cost in rupees of replacing a lost library card",
+    "maximum reimbursable price per night for a hotel room",
+    "distance from Earth to the Moon"
+  ]
+}
