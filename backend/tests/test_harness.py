@@ -26,7 +26,7 @@ ROW = dict(
     score=0.03,
 )
 CLAIM = {"source": "1", "text": "The amount is 42."}
-OK = {"supported": True, "quote": "Private amount 42."}
+OK = {"answers_question": True, "supported": True, "quote": "Private amount 42."}
 
 
 def simulate(monkeypatch, outputs, rows=None):
@@ -166,6 +166,77 @@ def test_wrong_unit_rejected_even_if_model_agrees(monkeypatch):
     )
     result = run(max_regenerations=0)
     assert result["refused"] and result["trace"]["verification"] == "unsupported_number"
+
+
+@pytest.mark.parametrize("clock", ["7 PM", "7:00 pm", "७ P.M."])
+def test_clock_claim_filters_out_a_lexical_distractor(monkeypatch, clock):
+    quote = "All deliveries must arrive by 7 PM."
+    text = quote + " Bring identification when making a delivery at 7 AM."
+    draft = dict(CLAIM, text=f"The deadline is {clock}.")
+    calls = simulate(
+        monkeypatch,
+        [{"claims": [draft]}, dict(OK, quote=quote)],
+        [dict(ROW, text=text, end=len(text))],
+    )
+    result = asyncio.run(harness.run("What time is the delivery deadline?"))
+    assert calls[1]["sentences"] == [quote]
+    assert result["answer"] == draft["text"] and not result["refused"]
+
+
+def test_copy_clock_without_altering_verification_source(monkeypatch):
+    quote = "The workshop starts at 9:15 AM."
+    draft = dict(CLAIM, text="कार्यशाला [9:15 AM] पर शुरू होती है।")
+    calls = simulate(
+        monkeypatch,
+        [{"claims": [draft]}, dict(OK, quote=quote)],
+        [dict(ROW, text=quote, end=len(quote))],
+    )
+    reply = asyncio.run(harness.run("कार्यशाला कितने बजे शुरू होगी?"))
+    assert calls[0]["evidence"]["1"] == "The workshop starts at [9:15 AM]."
+    assert calls[1]["sentences"] == [quote]
+    assert reply["answer"] == "कार्यशाला 9:15 AM पर शुरू होती है।"
+    assert reply["sources"][0]["text"] == quote
+    full = {"1": "8 PM " * 518}
+    assert local_llm.mark_times(full) == full
+
+
+def test_echoed_question_is_not_an_answer(monkeypatch):
+    draft = {"claims": [dict(CLAIM, text="Sensitive question?")]}
+    calls = simulate(monkeypatch, [draft, draft])
+    reply = run()
+    assert len(calls) == 2 and reply["refused"] and not reply["sources"]
+    assert reply["trace"]["verification"] == "off_topic"
+
+
+@pytest.mark.parametrize("changed", ["7 AM", "7:30 PM", "7", "7 days"])
+def test_clock_mismatch_rejected_before_verification(monkeypatch, changed):
+    text = "The deadline is 7 PM."
+    calls = simulate(
+        monkeypatch,
+        [{"claims": [dict(CLAIM, text=f"The deadline is {changed}.")]}],
+        [dict(ROW, text=text, end=len(text))],
+    )
+    result = run(max_regenerations=0)
+    assert len(calls) == 1
+    assert result["refused"] and result["trace"]["verification"] == "unsupported_number"
+
+
+@pytest.mark.parametrize(
+    "relevance", [{}, {"answers_question": False}, {"answers_question": "yes"}]
+)
+def test_true_but_irrelevant_fact_cannot_answer_another_question(monkeypatch, relevance):
+    quote = "The baggage allowance is 23 kg per passenger."
+    decision = {"quote": quote, "supported": True, **relevance}
+    draft = {"claims": [dict(CLAIM, text=quote)]}
+    simulate(
+        monkeypatch,
+        [draft, decision, draft, decision],
+        [dict(ROW, text=quote, end=len(quote))],
+    )
+    result = asyncio.run(harness.run("Parcel ka weight limit kitna hai?"))
+    assert result["trace"]["verification"] == "off_topic"
+    assert result["trace"]["regenerations"] == 1
+    assert result["refused"] and result["sources"] == []
 
 
 @pytest.mark.parametrize(

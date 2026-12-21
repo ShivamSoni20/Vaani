@@ -17,7 +17,7 @@ def client(tmp_path, monkeypatch):
 
     async def fake_llm(system, data, schema):
         if "claim" in data:
-            return {"supported": True, "quote": "blue"}
+            return {"answers_question": True, "supported": True, "quote": "blue"}
         return {"claims": [{"text": "blue", "source": "1"}]}
 
     monkeypatch.setattr(local_llm, "complete", fake_llm)

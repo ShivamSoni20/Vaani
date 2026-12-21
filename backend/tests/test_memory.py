@@ -23,7 +23,7 @@ def client(monkeypatch, tmp_path):
         if "history_newest_first" in data:
             return {"query": "When is pickup?"}
         if "claim" in data:
-            return {"supported": True, "quote": data["sentences"][0]}
+            return {"answers_question": True, "supported": True, "quote": data["sentences"][0]}
         key, passage = next(iter(data["evidence"].items()))
         return {"claims": [{"source": key, "text": passage}]}
 

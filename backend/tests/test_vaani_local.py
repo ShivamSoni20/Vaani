@@ -1,5 +1,6 @@
 """Opt-in integration check using the installed models and a public project document."""
 
+import asyncio
 import os
 import re
 import socket
@@ -10,7 +11,7 @@ import pymupdf
 import pytest
 from fastapi.testclient import TestClient
 
-from app import library, vaani
+from app import library, local_llm, synthetic, vaani, vaani_eval
 
 pytestmark = pytest.mark.skipif(os.getenv("VAANI_REAL") != "1", reason="requires local models")
 GUIDE = Path(__file__).resolve().parents[2] / "docs/vaani-phase-1.md"
@@ -38,6 +39,29 @@ def loopback(tmp_path, monkeypatch):
     monkeypatch.setattr(httpx.AsyncClient, "send", ollama_only)
     monkeypatch.setattr(socket.socket, "connect", local_only)
     return requests
+
+
+@pytest.mark.parametrize(
+    "case,document,page,expected",
+    [
+        ("S03", "synthetic-library.pdf", 5, True),
+        ("S05", "synthetic-travel.pdf", 3, True),
+        ("S07", "synthetic-library.pdf", 4, False),
+        ("S08", "synthetic-travel.pdf", 3, False),
+    ],
+)
+def test_local_verifier_checks_what_a_true_sentence_answers(
+    loopback, case, document, page, expected
+):
+    """Hold the taxi claim fixed across two questions. Only one asks about taxis."""
+    questions = {row["id"]: row["questions"]["Hinglish"] for row in synthetic.load_cases()}
+    pages = synthetic.source()["documents"][document]
+    text = library.extract(document, vaani_eval.make_pdf(pages))[page - 1]
+    fact = pages[page - 1][1].split(". ", 1)[0] + "."
+    claim = local_llm.Claim(source="1", text=fact)
+    verdict = asyncio.run(local_llm.verify(questions[case], [claim], {"1": text}))
+    assert len(loopback) == 1
+    assert (verdict == "passed") is expected
 
 
 def test_local_answers(loopback):

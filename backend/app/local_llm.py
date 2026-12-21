@@ -2,6 +2,7 @@
 
 import json
 import re
+import unicodedata
 
 import httpx
 from fastapi import HTTPException
@@ -12,7 +13,10 @@ HOST = "http://127.0.0.1:11434"
 STYLE = {
     "English": "Use complete sentences in English.",
     "Hindi": "Use complete Hindi sentences in Devanagari.",
-    "Hinglish": "Use complete Hindi sentences in Roman script with English terms.",
+    "Hinglish": (
+        "Answer conversationally in Hindi using Latin script (Hinglish). "
+        "Use Hindi grammar like 'ko', 'tak', 'hai', 'chahiye'."
+    ),
 }
 
 
@@ -124,6 +128,18 @@ def evidence_for(rows, *, balanced=False):
     return evidence
 
 
+CLOCK = re.compile(r"(?<![\w.:])(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap])\.?m(?!\w)", re.I)
+BRACKETED_CLOCK = re.compile(r"\[" + CLOCK.pattern + r"\]", re.I)
+
+
+def mark_times(evidence):
+    """Group clock literals for copying during generation. Leave the source untouched."""
+    marked = {key: CLOCK.sub(r"[\g<0>]", text) for key, text in evidence.items()}
+    if len(json.dumps(marked, ensure_ascii=False).encode()) > 2600:
+        return evidence
+    return marked
+
+
 async def generate(question, language, evidence, retry):
     claim = object_schema(
         text={"type": "string"}, source={"type": "string", "enum": list(evidence)}
@@ -131,18 +147,30 @@ async def generate(question, language, evidence, retry):
     system = (
         "Answer only from evidence in 1 to 3 short factual claims. Each claim must answer "
         "the question and be fully supported by one source. Set source to that evidence key. "
-        "If unsupported return empty claims. Copy numbers and units exactly as printed. "
-        + STYLE[language]
+        "Check the exact subject, requested property and unit or scope. A related fact about "
+        "another item, price basis or time period cannot answer the question. If the requested "
+        "fact is missing return an empty claims array. Copy numbers and units exactly as printed. "
+        "Preserve clock times including AM or PM verbatim in every language. " + STYLE[language]
     )
+    marked = mark_times(evidence)
+    if marked != evidence:
+        system += (
+            " In your answer copy the text between brackets exactly, including the full time. "
+            "Write the reply in the requested language, even if the original is English."
+        )
     if retry:
         system += " The previous draft failed verification. Give only the best supported fact."
     result = await complete(
         system,
-        dict(question=question, evidence=evidence),
+        dict(question=question, evidence=marked),
         object_schema(claims=dict(type="array", items=claim, maxItems=3)),
     )
     try:
-        return Draft.model_validate(result).claims
+        claims = Draft.model_validate(result).claims
+        if marked != evidence:
+            for item in claims:
+                item.text = BRACKETED_CLOCK.sub(lambda m: m[0][1:-1], item.text)
+        return claims
     except ValidationError:
         return []
 
@@ -163,7 +191,14 @@ NEGATION = re.compile(
 
 
 def quantities(text):
-    return {re.sub(r"\s+", "", match) for match in QUANTITY.findall(text)}
+    """Keep a clock time and its meridiem together, including across digit scripts."""
+    text = "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in text)
+    times = {
+        f"{int(hour)}:{minute or '00'}{period.lower()}m"
+        for hour, minute, period in CLOCK.findall(text)
+    }
+    rest = CLOCK.sub(" ", text)
+    return times | {re.sub(r"\s+", "", match) for match in QUANTITY.findall(rest)}
 
 
 async def verify(question, claims, evidence):
@@ -171,29 +206,43 @@ async def verify(question, claims, evidence):
     if not claims:
         return "no_claims"
     for claim in claims:
+        if (question.endswith("?") or claim.text.endswith("?")) and (
+            claim.text.casefold().rstrip(" ?।.") == question.casefold().rstrip(" ?।.")
+        ):
+            return "off_topic"
         passage = evidence.get(claim.source)
         if not passage:
             return "invalid_citation"
         candidates = excerpts(passage)
         if not candidates:
             return "invalid_quote"
+        # A sentence missing the claimed value cannot support that claim, even
+        # if it repeats more of the question's wording than the right one.
+        values = quantities(claim.text)
+        candidates = [s for s in candidates if values <= quantities(s)]
+        if not candidates:
+            return "unsupported_number"
         result = await complete(
-            "Choose the one sentence most relevant to the question as quote. Then judge "
-            "the proposed answer against that quote. Set supported to true only if it answers "
-            "the question and every fact follows from that sentence. Translation is allowed. "
-            "For missing, uncertain or contradictory evidence return false.",
+            "Select one exact quote. Set supported to true only when all facts in the claim "
+            "follow from that quote, allowing translations. Set answers_question to true only "
+            "when both the claim and the quote directly answer the question about the same "
+            "subject, property and units. For a question asking for a specific value, both "
+            "must give that value. Merely mentioning the topic or stating that something "
+            "exists is insufficient. If unsure, return false.",
             dict(sentences=candidates, question=question, claim=claim.text),
             object_schema(
-                quote={"type": "string", "enum": candidates}, supported={"type": "boolean"}
+                quote={"type": "string", "enum": candidates},
+                supported={"type": "boolean"},
+                answers_question={"type": "boolean"},
             ),
         )
         quote = result.get("quote")
         if result.get("supported") is not True or not isinstance(quote, str):
             return "unsupported"
+        if result.get("answers_question") is not True:
+            return "off_topic"
         if quote not in candidates:
             return "invalid_quote"
-        if not quantities(claim.text) <= quantities(quote):
-            return "unsupported_number"
         if bool(NEGATION.search(quote)) != bool(NEGATION.search(claim.text)):
             return "polarity_mismatch"
     return "passed"
