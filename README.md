@@ -1,17 +1,115 @@
 # Vaani
 
-Vaani answers questions about local PDF, TXT and Markdown files with page
-citations. The Phase 4 build adds microphone input and spoken answers to saved
-chats, typed document tools and the local MCP server. Speech requires separate
-local model files. See [voice setup and limitations](docs/vaani-phase-4.md).
-Formal language evaluation is pending.
+Ask questions about your own documents in English, Hindi or Hinglish. Vaani
+shows a page citation you can open, or says when it cannot find support.
+Upload a text-based PDF, TXT or Markdown file up to 50 MiB. Type a question
+or review a microphone transcript, press **Ask**, then select a source or
+**Listen**. The original file and chat history stay on this computer.
+
+**Review Hindi transcripts before asking.** They can lose key words.
+Vaani also sometimes refuses answerable questions, cites an unrelated page
+or answers in a different style. Check the passage before relying on a reply.
+See [known limitations](KNOWN_LIMITATIONS.md).
+
+## Synthetic results
+
+On **21 December 2026**, the real local pipeline processed **27 synthetic
+text questions** over two fictional English PDFs with ten pages total.
+Each language had the same six answerable and three unsupported intents.
+Local Qwen3 4B drafted the questions and an AI review corrected wording and
+intent before scoring. These synthetic samples cannot replace real users.
+They do not measure speech recognition or guarantee language fluency.
+
+| Language | Recall@5 | MRR | Citation accuracy | Refusal accuracy | Mean / median Ask time, n=9 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| English | 6/6 (100%) | 1.000 | 5/6 (83.3%) | 3/3 (100%) | 8.85 / 7.24 s |
+| Hindi | 6/6 (100%) | 1.000 | 5/6 (83.3%) | 3/3 (100%) | 12.66 / 13.97 s |
+| Hinglish | 6/6 (100%) | 1.000 | 5/6 (83.3%) | 2/3 (66.7%) | 7.58 / 7.44 s |
+
+The correct page ranked first in all 18 answerable cases. Vaani still
+refused the laptop-return deadline in all three styles. Asked in Hinglish
+about the hotel rate limit, it cited the taxi reimbursement rule. Citation
+accuracy counts a refusal on an answerable question as a failure. Latency
+includes refusals. See [scoring and reproduction](docs/vaani-evaluation.md),
+[synthetic questions](evals/synthetic/questions.json) and
+[per-question measurements](evals/synthetic/measured.json).
+
+## How local processing works
+
+React and the stdio MCP bridge share one FastAPI worker. PyMuPDF preserves
+page boundaries. A CPU BGE-M3 encoder and local Qdrant index provide dense
+matches. Reciprocal rank fusion combines them with BM25. LangGraph grades
+the top five and asks local Qwen3 4B to generate and verify claims against
+their cited excerpts. SQLite stores the session. Turn on **Developer mode**
+to inspect retrieval scores and verification steps.
+
+After setup the application needs no Internet connection. The browser
+and MCP bridge use loopback HTTP to FastAPI, which talks to Ollama on
+`127.0.0.1:11434`. There are no hosted models, remote fonts or analytics
+in this runtime. The [network audit](docs/vaani-network-audit.md) records
+what was checked and the limits of those checks. It cannot control a separate
+MCP client, browser extension or cloud-synced folder. Keep storage local and
+use a trusted computer. The API has no login and files are unencrypted.
+
+[Architecture](ARCHITECTURE.md) · [Decisions](DECISIONS.md) ·
+[Changelog](CHANGELOG.md) · [Voice setup](docs/vaani-phase-4.md)
+
+## One-time setup on Windows
+
+The configured laptop uses 16 GB RAM and a 4 GB RTX 2050. Use Python 3.12
+or 3.13, uv, Node.js and pnpm. Skip setup when the model files and build
+are already present. Review download sizes before installing on a new
+machine. Package downloads and local indexes take additional space.
+
+| Item | Bytes observed on this machine | Destination |
+| --- | ---: | --- |
+| [Ollama v0.40.24 installer](https://github.com/ollama/ollama/releases/tag/v0.40.24) | 2,080,988,552 | `models/installers/OllamaSetup.exe` |
+| Qwen3 4B, Ollama tag `qwen3:4b` | 2,497,293,931 | `models/ollama/` |
+| [Pinned BGE-M3 files](https://huggingface.co/BAAI/bge-m3/tree/5617a9f61b028005a4858fdac845db406aefb181) | 2,293,319,317 | `models/bge-m3/` |
+| [Optional Whisper Base and two Piper voices](docs/vaani-phase-4.md#pinned-files) | 274,610,140 | `models/faster-whisper-base/` and `models/piper/` |
+
+From the repository root install the locked dependencies and build the UI.
+
+```powershell
+Set-Location frontend
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd build
+Set-Location ..\backend
+uv sync --locked --extra dev
+Set-Location ..
+New-Item -ItemType Directory -Force models\ollama,models\bge-m3 | Out-Null
+```
+
+Install Ollama and use the local server command below. On first setup only,
+run `ollama pull qwen3:4b` in another window with that server running.
+The measured model digest was
+`359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7`.
+An Ollama tag may change over time.
+
+Use the linked BGE-M3 revision. Keep `pytorch_model.bin` (2,271,145,830 bytes),
+`config.json`, `config_sentence_transformers.json`, `modules.json`,
+`sentence_bert_config.json`, `sentencepiece.bpe.model`, `special_tokens_map.json`,
+`tokenizer.json`, `tokenizer_config.json`, `1_Pooling/config.json` and
+`sparse_linear.pt` under `models/bge-m3/`. Verify the weights against the
+pinned file's published SHA-256. Use only this weight format. To install the
+optional voices after approval, run
+`.\.venv\Scripts\python.exe -m app.voice_assets --install` from `backend`.
+Omit `--install` to verify them offline.
 
 ## Run on the configured Windows machine
 
-Start Ollama with the project model directory as described in
-[local setup](docs/vaani-phase-2.md). Check that `ollama list` includes
-`qwen3:4b`. From the project root in PowerShell, use the existing build and
-environment.
+If Ollama is already serving the project models, check that `ollama list`
+includes `qwen3:4b`. Otherwise run this in PowerShell from the project root.
+Quit any tray instance using a different model directory first.
+
+```powershell
+$env:OLLAMA_MODELS = (Resolve-Path .\models\ollama).Path
+$env:OLLAMA_HOST = "127.0.0.1:11434"
+$env:OLLAMA_NO_CLOUD = "1"
+& "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe" serve
+```
+
+In another PowerShell window from the repository root start the backend.
 
 ```powershell
 Set-Location backend

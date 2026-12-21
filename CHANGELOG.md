@@ -1,0 +1,42 @@
+# Vaani changelog
+
+Local development milestones, newest first. See the [README](README.md) for
+current setup and measured synthetic results.
+
+## Phase 5 · Evaluation and runtime audit · Unreleased
+
+- Added a [synthetic question generator](backend/app/synthetic.py) and
+  [evaluation workflow](docs/vaani-evaluation.md) for English, Hindi and
+  Hinglish. Reference pages and sections come from the sample documents.
+  Synthetic examples cannot replace testing with people.
+- Documented [runtime network calls](docs/vaani-network-audit.md),
+  [architecture](ARCHITECTURE.md), [design decisions](DECISIONS.md) and
+  [known limitations](KNOWN_LIMITATIONS.md).
+
+## Phase 4 · Voice · 21 December 2026
+
+- Added editable browser recordings, local faster-whisper transcription
+  and Piper playback with stop and replay.
+- Verified the speech files and exercised the browser with synthesized
+  speech. Added Hindi script context and a repetition limit. [Hindi input
+  still needs review](docs/vaani-phase-4.md).
+
+## Phase 3 · Memory and tools · 20–21 December 2026
+
+- Added SQLite chat history, scoped follow-ups, restored source passages and
+  deletion of dependent conversations.
+- Added typed search, page lookup, summary and comparison tools. Exposed list,
+  search and ask through the [local MCP bridge](docs/vaani-phase-3.md).
+
+## Phase 2 · Guardrails and diagnostics · 19 December 2026
+
+- Added page screening and sensitive-data warnings, a bounded LangGraph
+  workflow, per-claim verification and developer-mode retrieval traces.
+  See the [workflow settings](docs/vaani-phase-2.md#diagnostics-and-configuration).
+
+## Phase 1 · Document questions · 18–19 December 2026
+
+- Added PDF, TXT and Markdown uploads, page-aware chunks, local BGE-M3
+  vectors in Qdrant, BM25 search and rank fusion.
+- Connected the React library and chat to FastAPI and local Qwen3 4B for
+  cited answers and refusals.
