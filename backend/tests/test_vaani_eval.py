@@ -45,12 +45,17 @@ def test_language_adherence_keeps_refusals_separate():
         "verified.json",
         "language-regression.json",
         "held-out-results.json",
+        "cross-language-27.json",
+        "cross-language-36.json",
+        "multilingual-27.json",
+        "multilingual-27-final.json",
+        "multilingual-36.json",
     ],
 )
 def test_published_synthetic_run_matches_inputs_and_counts(filename):
     data = json.loads((synthetic.ROOT / filename).read_text(encoding="utf8"))
     assert data["synthetic"] is True and data["network"]["blocked"] == 0
-    held = filename == "held-out-results.json"
+    held = filename == "held-out-results.json" or filename.endswith("-36.json")
     pages = synthetic.HELD_PAGES if held else synthetic.PAGES
     questions = synthetic.HELD_QUESTIONS if held else synthetic.QUESTIONS
     assert data["pages_sha256"] == synthetic.digest(pages)
@@ -62,7 +67,7 @@ def test_published_synthetic_run_matches_inputs_and_counts(filename):
         assert {r["case"] for r in rows} == set(cases)
         assert data["metrics"][lang] == vaani_eval.metrics(rows)
         for row in rows:
-            if held or filename == "language-regression.json":
+            if "language_passes" in data["metrics"][lang]:
                 assert type(row["language_ok"]) is bool
                 assert set(row["evidence"]) <= set(row["top5"])
             gold = cases[row["case"]]
@@ -87,6 +92,33 @@ def test_synthetic_language_regression_preserved_rankings_and_decisions():
         }
 
     assert outcomes("language-regression.json") == outcomes("verified.json")
+
+
+@pytest.mark.parametrize(
+    "original,rerun",
+    [
+        ("language-regression.json", "multilingual-27-final.json"),
+        ("held-out-results.json", "multilingual-36.json"),
+    ],
+)
+def test_cross_language_runs_preserve_refusals_and_recover_misses(original, rerun):
+    before, after = [
+        json.loads((synthetic.ROOT / name).read_text(encoding="utf8")) for name in (original, rerun)
+    ]
+    for key in ("questions_sha256", "pages_sha256", "model", "bge_revision", "limits"):
+        assert before[key] == after[key]
+    for old, new in zip(before["rows"], after["rows"], strict=True):
+        for key in ("case", "language", "gold"):
+            assert old[key] == new[key]
+        if not old["gold"]:
+            assert new["refusal_ok"] and not new["cited"]
+        else:
+            assert new["rank"] and new["rank"] <= 5
+            if old["citation_ok"] or not old["rank"] or old["rank"] > 5:
+                assert new["citation_ok"]
+        assert new["language_ok"]
+        if not old["language_ok"]:
+            assert not new["refused"] and new["routed_style"] == new["language"]
 
 
 def test_sample_questions_match_the_pdf_pages():

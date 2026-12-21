@@ -1,0 +1,860 @@
+{
+  "synthetic": true,
+  "dataset": "regression",
+  "limitation": "AI-generated samples do not replace evaluation with real users.",
+  "started": "2026-12-22T01:04:07+05:30",
+  "finished": "2026-12-22T01:07:55+05:30",
+  "pages_sha256": "4f539faecbcf8ba7d16f60dfad22d5856454419c8e9910281c980898c1097a7a",
+  "questions_sha256": "8e152c4b3f1018a95d112e69ce9f35d9f6f7f826024952c3bb7de7dcf7281c2d",
+  "model": "qwen3:4b",
+  "bge_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "limits": {
+    "min_cosine": 0.5,
+    "max_rewrites": 0,
+    "max_regenerations": 1,
+    "retrieve_seconds": 180,
+    "model_seconds": 240,
+    "run_seconds": 360
+  },
+  "network": {
+    "events": {
+      "socket.connect": 2,
+      "socket.getaddrinfo": 1
+    },
+    "loopback_hosts": {
+      "127.0.0.1": 3
+    },
+    "httpx": {
+      "/api/tags": 1,
+      "/api/chat": 58
+    },
+    "blocked": 0
+  },
+  "metrics": {
+    "English": {
+      "n": 9,
+      "answerable": 6,
+      "unanswerable": 3,
+      "hits_at_5": 6,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mrr": 1.0,
+      "correct_citations": 6,
+      "answered": 6,
+      "correct_refusals": 3,
+      "mean_ms": 7763.859,
+      "median_ms": 7536.823,
+      "median_retrieval_ms": 483.761,
+      "language_passes": 9,
+      "non_refusals": 6,
+      "non_refusal_language_passes": 6
+    },
+    "Hindi": {
+      "n": 9,
+      "answerable": 6,
+      "unanswerable": 3,
+      "hits_at_5": 6,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mrr": 1.0,
+      "correct_citations": 6,
+      "answered": 6,
+      "correct_refusals": 3,
+      "mean_ms": 9180.146,
+      "median_ms": 9368.29,
+      "median_retrieval_ms": 373.338,
+      "language_passes": 9,
+      "non_refusals": 6,
+      "non_refusal_language_passes": 6
+    },
+    "Hinglish": {
+      "n": 9,
+      "answerable": 6,
+      "unanswerable": 3,
+      "hits_at_5": 6,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mrr": 1.0,
+      "correct_citations": 6,
+      "answered": 6,
+      "correct_refusals": 2,
+      "mean_ms": 6888.849,
+      "median_ms": 6967.861,
+      "median_retrieval_ms": 438.284,
+      "language_passes": 9,
+      "non_refusals": 7,
+      "non_refusal_language_passes": 7
+    }
+  },
+  "rows": [
+    {
+      "case": "S01",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#1"
+      ],
+      "gold": "synthetic-library.pdf#1",
+      "top5": [
+        "synthetic-library.pdf#1",
+        "synthetic-library.pdf#2",
+        "synthetic-library.pdf#4",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 483.761,
+      "elapsed_ms": 7039.274
+    },
+    {
+      "case": "S01",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#1"
+      ],
+      "gold": "synthetic-library.pdf#1",
+      "top5": [
+        "synthetic-library.pdf#1",
+        "synthetic-library.pdf#4",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 406.315,
+      "elapsed_ms": 9368.29
+    },
+    {
+      "case": "S01",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#1"
+      ],
+      "gold": "synthetic-library.pdf#1",
+      "top5": [
+        "synthetic-library.pdf#1",
+        "synthetic-library.pdf#4",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 179.856,
+      "elapsed_ms": 5556.137
+    },
+    {
+      "case": "S02",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#3"
+      ],
+      "gold": "synthetic-library.pdf#3",
+      "top5": [
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 356.355,
+      "elapsed_ms": 8573.531
+    },
+    {
+      "case": "S02",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#3"
+      ],
+      "gold": "synthetic-library.pdf#3",
+      "top5": [
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#2",
+        "synthetic-travel.pdf#4",
+        "synthetic-library.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 182.931,
+      "elapsed_ms": 6006.237
+    },
+    {
+      "case": "S02",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#5"
+      ],
+      "gold": "synthetic-library.pdf#3",
+      "top5": [
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#2",
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#1",
+        "synthetic-travel.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 213.668,
+      "elapsed_ms": 6027.623
+    },
+    {
+      "case": "S03",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#5"
+      ],
+      "gold": "synthetic-library.pdf#5",
+      "top5": [
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1",
+        "synthetic-library.pdf#4",
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 451.294,
+      "elapsed_ms": 7157.562
+    },
+    {
+      "case": "S03",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1"
+      ],
+      "gold": "synthetic-library.pdf#5",
+      "top5": [
+        "synthetic-library.pdf#5",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#2",
+        "synthetic-library.pdf#1",
+        "synthetic-library.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 414.826,
+      "elapsed_ms": 7536.823
+    },
+    {
+      "case": "S03",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#5"
+      ],
+      "gold": "synthetic-library.pdf#5",
+      "top5": [
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 279.952,
+      "elapsed_ms": 8891.81
+    },
+    {
+      "case": "S04",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#1"
+      ],
+      "gold": "synthetic-travel.pdf#2",
+      "top5": [
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#1",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 698.082,
+      "elapsed_ms": 7355.149
+    },
+    {
+      "case": "S04",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#5"
+      ],
+      "gold": "synthetic-travel.pdf#2",
+      "top5": [
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#5",
+        "synthetic-travel.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 242.111,
+      "elapsed_ms": 5588.98
+    },
+    {
+      "case": "S04",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#1"
+      ],
+      "gold": "synthetic-travel.pdf#2",
+      "top5": [
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#1",
+        "synthetic-travel.pdf#4",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 265.748,
+      "elapsed_ms": 10597.903
+    },
+    {
+      "case": "S05",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#3"
+      ],
+      "gold": "synthetic-travel.pdf#3",
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 281.347,
+      "elapsed_ms": 11215.093
+    },
+    {
+      "case": "S05",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#3"
+      ],
+      "gold": "synthetic-travel.pdf#3",
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#1",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 1064.49,
+      "elapsed_ms": 8831.813
+    },
+    {
+      "case": "S05",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#3"
+      ],
+      "gold": "synthetic-travel.pdf#3",
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#2",
+        "synthetic-library.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 2351.875,
+      "elapsed_ms": 9546.18
+    },
+    {
+      "case": "S06",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#5"
+      ],
+      "gold": "synthetic-travel.pdf#5",
+      "top5": [
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#4",
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 938.358,
+      "elapsed_ms": 6967.861
+    },
+    {
+      "case": "S06",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#3"
+      ],
+      "gold": "synthetic-travel.pdf#5",
+      "top5": [
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#1",
+        "synthetic-travel.pdf#4",
+        "synthetic-travel.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 960.831,
+      "elapsed_ms": 7770.853
+    },
+    {
+      "case": "S06",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#3"
+      ],
+      "gold": "synthetic-travel.pdf#5",
+      "top5": [
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#1",
+        "synthetic-travel.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 579.608,
+      "elapsed_ms": 10473.321
+    },
+    {
+      "case": "S07",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-library.pdf#4"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-library.pdf#4",
+        "synthetic-library.pdf#2",
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 555.354,
+      "elapsed_ms": 10906.609
+    },
+    {
+      "case": "S07",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "unsupported_number",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-library.pdf#4"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-library.pdf#4",
+        "synthetic-library.pdf#1",
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#5",
+        "synthetic-travel.pdf#5"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 952.231,
+      "elapsed_ms": 15339.674
+    },
+    {
+      "case": "S07",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-library.pdf#4"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-library.pdf#4",
+        "synthetic-library.pdf#2",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1",
+        "synthetic-library.pdf#3"
+      ],
+      "rank": null,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#4"
+      ],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 438.284,
+      "elapsed_ms": 9607.791
+    },
+    {
+      "case": "S08",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#5"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#3"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 1030.926,
+      "elapsed_ms": 12773.083
+    },
+    {
+      "case": "S08",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-travel.pdf#3"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#2",
+        "synthetic-travel.pdf#2"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 405.357,
+      "elapsed_ms": 6750.498
+    },
+    {
+      "case": "S08",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#5"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#2",
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 407.692,
+      "elapsed_ms": 13206.837
+    },
+    {
+      "case": "S09",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 482.488,
+      "elapsed_ms": 523.843
+    },
+    {
+      "case": "S09",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#2",
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#4"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 446.563,
+      "elapsed_ms": 485.385
+    },
+    {
+      "case": "S09",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#4",
+        "synthetic-travel.pdf#5"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 373.338,
+      "elapsed_ms": 397.528
+    }
+  ]
+}

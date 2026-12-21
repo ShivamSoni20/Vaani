@@ -1,0 +1,1101 @@
+{
+  "synthetic": true,
+  "dataset": "held-out",
+  "limitation": "AI-generated samples do not replace evaluation with real users.",
+  "started": "2026-12-22T01:08:28+05:30",
+  "finished": "2026-12-22T01:13:35+05:30",
+  "pages_sha256": "27daa17161e59b9b32fda90bbe22dbf6ee6d7e2144090de6f4d18946863656c2",
+  "questions_sha256": "74050f60ff57a01e3f3f29d11e76bde6d1390009acf67ccb90cfe428100b7966",
+  "model": "qwen3:4b",
+  "bge_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "limits": {
+    "min_cosine": 0.5,
+    "max_rewrites": 0,
+    "max_regenerations": 1,
+    "retrieve_seconds": 180,
+    "model_seconds": 240,
+    "run_seconds": 360
+  },
+  "network": {
+    "events": {
+      "socket.connect": 2,
+      "socket.getaddrinfo": 1
+    },
+    "loopback_hosts": {
+      "127.0.0.1": 3
+    },
+    "httpx": {
+      "/api/tags": 1,
+      "/api/chat": 70
+    },
+    "blocked": 0
+  },
+  "metrics": {
+    "English": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        3,
+        2
+      ],
+      "mrr": 0.7592592592592593,
+      "correct_citations": 9,
+      "answered": 9,
+      "correct_refusals": 3,
+      "mean_ms": 7817.342,
+      "median_ms": 7794.041,
+      "median_retrieval_ms": 396.953,
+      "language_passes": 12,
+      "non_refusals": 9,
+      "non_refusal_language_passes": 9
+    },
+    "Hindi": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mrr": 0.7777777777777778,
+      "correct_citations": 8,
+      "answered": 8,
+      "correct_refusals": 3,
+      "mean_ms": 9514.248,
+      "median_ms": 10573.937,
+      "median_retrieval_ms": 404.555,
+      "language_passes": 12,
+      "non_refusals": 8,
+      "non_refusal_language_passes": 8
+    },
+    "Hinglish": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mrr": 0.9444444444444444,
+      "correct_citations": 8,
+      "answered": 8,
+      "correct_refusals": 3,
+      "mean_ms": 7073.924,
+      "median_ms": 7367.848,
+      "median_retrieval_ms": 388.8,
+      "language_passes": 12,
+      "non_refusals": 8,
+      "non_refusal_language_passes": 8
+    }
+  },
+  "rows": [
+    {
+      "case": "H01",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#5"
+      ],
+      "gold": "synthetic-garden.pdf#1",
+      "top5": [
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 446.079,
+      "elapsed_ms": 7957.312
+    },
+    {
+      "case": "H01",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#1"
+      ],
+      "gold": "synthetic-garden.pdf#1",
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-garden.pdf#1",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#3"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 412.937,
+      "elapsed_ms": 8220.973
+    },
+    {
+      "case": "H01",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#1"
+      ],
+      "gold": "synthetic-garden.pdf#1",
+      "top5": [
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 807.173,
+      "elapsed_ms": 7603.827
+    },
+    {
+      "case": "H02",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": "synthetic-garden.pdf#2",
+      "top5": [
+        "synthetic-college.pdf#1",
+        "synthetic-garden.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#3"
+      ],
+      "rank": 2,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 440.647,
+      "elapsed_ms": 478.906
+    },
+    {
+      "case": "H02",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#2"
+      ],
+      "gold": "synthetic-garden.pdf#2",
+      "top5": [
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 362.049,
+      "elapsed_ms": 5537.505
+    },
+    {
+      "case": "H02",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#2"
+      ],
+      "gold": "synthetic-garden.pdf#2",
+      "top5": [
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#3",
+        "synthetic-college.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 427.937,
+      "elapsed_ms": 5251.633
+    },
+    {
+      "case": "H03",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#3"
+      ],
+      "gold": "synthetic-garden.pdf#3",
+      "top5": [
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 427.087,
+      "elapsed_ms": 7131.869
+    },
+    {
+      "case": "H03",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#3"
+      ],
+      "gold": "synthetic-garden.pdf#3",
+      "top5": [
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 624.828,
+      "elapsed_ms": 7327.243
+    },
+    {
+      "case": "H03",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#3"
+      ],
+      "gold": "synthetic-garden.pdf#3",
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-garden.pdf#3",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 445.019,
+      "elapsed_ms": 10290.185
+    },
+    {
+      "case": "H04",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#1"
+      ],
+      "gold": "synthetic-garden.pdf#5",
+      "top5": [
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 509.163,
+      "elapsed_ms": 8053.154
+    },
+    {
+      "case": "H04",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#1"
+      ],
+      "gold": "synthetic-garden.pdf#5",
+      "top5": [
+        "synthetic-college.pdf#3",
+        "synthetic-garden.pdf#5",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 449.207,
+      "elapsed_ms": 11078.442
+    },
+    {
+      "case": "H04",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-garden.pdf#5"
+      ],
+      "gold": "synthetic-garden.pdf#5",
+      "top5": [
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#3"
+      ],
+      "rank": 1,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 483.45,
+      "elapsed_ms": 8582.024
+    },
+    {
+      "case": "H05",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#1"
+      ],
+      "gold": "synthetic-college.pdf#1",
+      "top5": [
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#3",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 614.767,
+      "elapsed_ms": 11902.632
+    },
+    {
+      "case": "H05",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#1"
+      ],
+      "gold": "synthetic-college.pdf#1",
+      "top5": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#3",
+        "synthetic-college.pdf#4"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 389.573,
+      "elapsed_ms": 8297.986
+    },
+    {
+      "case": "H05",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#1"
+      ],
+      "gold": "synthetic-college.pdf#1",
+      "top5": [
+        "synthetic-garden.pdf#5",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#3"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 368.025,
+      "elapsed_ms": 7630.77
+    },
+    {
+      "case": "H06",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#2"
+      ],
+      "gold": "synthetic-college.pdf#2",
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 367.614,
+      "elapsed_ms": 8542.303
+    },
+    {
+      "case": "H06",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#2"
+      ],
+      "gold": "synthetic-college.pdf#2",
+      "top5": [
+        "synthetic-garden.pdf#4",
+        "synthetic-college.pdf#2",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#2",
+        "synthetic-college.pdf#5"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 392.104,
+      "elapsed_ms": 9369.514
+    },
+    {
+      "case": "H06",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#2"
+      ],
+      "gold": "synthetic-college.pdf#2",
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 497.071,
+      "elapsed_ms": 12498.756
+    },
+    {
+      "case": "H07",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#3"
+      ],
+      "gold": "synthetic-college.pdf#3",
+      "top5": [
+        "synthetic-college.pdf#3",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#1",
+        "synthetic-college.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 316.462,
+      "elapsed_ms": 5561.003
+    },
+    {
+      "case": "H07",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#3"
+      ],
+      "gold": "synthetic-college.pdf#3",
+      "top5": [
+        "synthetic-college.pdf#3",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 230.605,
+      "elapsed_ms": 7175.293
+    },
+    {
+      "case": "H07",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#3"
+      ],
+      "gold": "synthetic-college.pdf#3",
+      "top5": [
+        "synthetic-college.pdf#3",
+        "synthetic-garden.pdf#2",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 233.465,
+      "elapsed_ms": 5538.245
+    },
+    {
+      "case": "H08",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#4"
+      ],
+      "gold": "synthetic-college.pdf#4",
+      "top5": [
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#3",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 291.742,
+      "elapsed_ms": 12681.969
+    },
+    {
+      "case": "H08",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#4"
+      ],
+      "gold": "synthetic-college.pdf#4",
+      "top5": [
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#1",
+        "synthetic-college.pdf#3",
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 395.466,
+      "elapsed_ms": 9244.313
+    },
+    {
+      "case": "H08",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#4"
+      ],
+      "gold": "synthetic-college.pdf#4",
+      "top5": [
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#1",
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#3"
+      ],
+      "rank": 3,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 339.226,
+      "elapsed_ms": 9191.826
+    },
+    {
+      "case": "H09",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#5"
+      ],
+      "gold": "synthetic-college.pdf#5",
+      "top5": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#3",
+        "synthetic-college.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 388.669,
+      "elapsed_ms": 5769.165
+    },
+    {
+      "case": "H09",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2"
+      ],
+      "gold": "synthetic-college.pdf#5",
+      "top5": [
+        "synthetic-garden.pdf#1",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#2",
+        "synthetic-college.pdf#2"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 401.802,
+      "elapsed_ms": 5426.073
+    },
+    {
+      "case": "H09",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2"
+      ],
+      "gold": "synthetic-college.pdf#5",
+      "top5": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#1",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 361.317,
+      "elapsed_ms": 7207.992
+    },
+    {
+      "case": "H10",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#2"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 379.378,
+      "elapsed_ms": 422.56
+    },
+    {
+      "case": "H10",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-college.pdf#3",
+        "synthetic-garden.pdf#3",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#1",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 375.425,
+      "elapsed_ms": 416.145
+    },
+    {
+      "case": "H10",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 354.288,
+      "elapsed_ms": 391.579
+    },
+    {
+      "case": "H11",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-college.pdf#2"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#3"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 354.561,
+      "elapsed_ms": 21361.998
+    },
+    {
+      "case": "H11",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-college.pdf#2"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 351.265,
+      "elapsed_ms": 17830.251
+    },
+    {
+      "case": "H11",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-college.pdf#2"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-garden.pdf#5",
+        "synthetic-college.pdf#2",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 415.046,
+      "elapsed_ms": 17106.542
+    },
+    {
+      "case": "H12",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#3",
+        "synthetic-college.pdf#3"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 388.932,
+      "elapsed_ms": 418.024
+    },
+    {
+      "case": "H12",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#3",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#4",
+        "synthetic-college.pdf#2"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 352.05,
+      "elapsed_ms": 10510.477
+    },
+    {
+      "case": "H12",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#5"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#1",
+        "synthetic-garden.pdf#3"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 396.172,
+      "elapsed_ms": 10857.689
+    }
+  ]
+}
