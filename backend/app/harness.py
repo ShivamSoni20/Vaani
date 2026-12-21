@@ -13,7 +13,7 @@ from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 from pydantic import BaseModel, ConfigDict, Field
 
-from app import document_tools, local_llm, memory
+from app import document_tools, library, local_llm, memory
 from app.answer_units import render_units
 
 library_lock = RLock()
@@ -53,6 +53,7 @@ class State(TypedDict, total=False):
     rows: list[dict]
     has_hits: bool
     evidence: dict[str, str]
+    focus: str | None
     claims: list[local_llm.Claim]
     reply: dict
     session: memory.Session | None
@@ -137,15 +138,79 @@ def eligible(row, state):
     return row["dense"] is not None and row["dense"] >= state["limits"].min_cosine
 
 
+def sentence_candidates(passage, start):
+    """Keep wrapped sentences intact. Short page titles can dilute the first match."""
+    parts = local_llm.excerpts(passage)
+    if not parts:
+        return []
+    if start:
+        # A chunk can begin in the middle of a sentence.
+        parts = parts[1:]
+    else:
+        *headers, body = parts[0].splitlines()
+        if (
+            1 <= len(headers) <= 2
+            and body[:1].isupper()
+            and all(
+                re.fullmatch(r"[A-Z][\w -]*", h)
+                and len(h.split()) <= 4
+                and not local_llm.NEGATION.search(h)
+                and not re.search(r"\b(if|unless|except|only|when)\b", h, re.I)
+                for h in headers
+            )
+        ):
+            parts[0] = body
+    return [s for s in parts if s.endswith((".", "!", "।")) and len(s.split()) >= 4][:7]
+
+
+def score_sentences(query, sentences):
+    # The library encoder returns unit vectors. Keep one bounded CPU batch.
+    with library_lock:
+        query_vector, *vectors = library.embed([query, *sentences])
+    return [sum(x * y for x, y in zip(query_vector, v, strict=True)) for v in vectors]
+
+
+async def focused_match(state):
+    """Only reconsider a clear dense leader that narrowly missed the chunk gate."""
+    margin = 0.05
+    cutoff = state["limits"].min_cosine
+    ranked = sorted(
+        (row for row in state["rows"] if row["dense"] is not None),
+        key=lambda row: row["dense"],
+        reverse=True,
+    )
+    if not ranked or ranked[0]["dense"] < cutoff - margin:
+        return None
+    best = ranked[0]
+    if len(ranked) > 1 and best["dense"] - ranked[1]["dense"] < margin:
+        return None
+    passage = local_llm.evidence_for([best]).get("1", "")
+    sentences = sentence_candidates(passage, best["start"])
+    if not sentences:
+        return None
+    scores = await asyncio.to_thread(score_sentences, state["queries"][-1], sentences)
+    index = max(range(len(sentences)), key=scores.__getitem__)
+    state["trace"]["spans"][-1]["sentence_dense"] = scores[index]
+    if scores[index] >= cutoff:
+        return best, sentences[index]
+    return None
+
+
 async def grade(state):
     rows = [row for row in state["rows"] if eligible(row, state)]
+    focus = None
+    if not rows and state["tool"] == "search_documents":
+        match = await focused_match(state)
+        if match:
+            row, focus = match
+            rows = [row]
     evidence = local_llm.evidence_for(rows, balanced=state["tool"] != "search_documents")
     if state["comparison"] and {rows[int(i) - 1]["document_id"] for i in evidence} != set(
         state["comparison"]
     ):
         evidence = {}
     state["trace"]["spans"][-1]["evidence_ids"] = [rows[int(i) - 1]["id"] for i in evidence]
-    return {"rows": rows, "evidence": evidence}
+    return {"rows": rows, "evidence": evidence, "focus": focus}
 
 
 def after_grade(state):
@@ -194,7 +259,8 @@ async def generate(state):
                 return {"claims": []}
             claims.extend(part)
     else:
-        claims = await draft(state["evidence"])
+        # The verifier still sees the original passage, including headings and context.
+        claims = await draft({"1": state["focus"]} if state["focus"] else state["evidence"])
     return {"claims": claims}
 
 

@@ -49,6 +49,60 @@ def run(**limits):
     return asyncio.run(harness.run("sensitive question", limits=harness.Limits(**limits)))
 
 
+def test_sentence_focus_preserves_full_evidence_and_original_citation(monkeypatch):
+    title = "Visitor Guide\nOpening times\n"
+    sentence = "The museum opens at 9 AM."
+    other = "The shop opens at\n10 AM."
+    passage = title + sentence + " " + other
+    best = dict(ROW, dense=0.49, text=passage, end=len(passage))
+    weaker = dict(ROW, dense=0.40, id=f"{DOC}:2:0", page=2)
+    question = "संग्रहालय कब खुलता है?"
+    answer = "संग्रहालय 9 AM पर खुलता है।"
+    calls = simulate(
+        monkeypatch,
+        [{"claims": [dict(CLAIM, text=answer)]}, dict(OK, quote=title + sentence)],
+        [weaker, best],
+    )
+
+    def embed(texts):
+        assert texts == [question, sentence, other]
+        return [[1, 0], [0.6, 0.8], [0, 1]]
+
+    monkeypatch.setattr(library, "embed", embed)
+    reply = asyncio.run(harness.run(question))
+    assert reply["answer"] == answer and reply["sources"] == [best]
+    assert calls[0]["evidence"] == {"1": "The museum opens at [9 AM]."}
+    assert calls[1]["sentences"] == [title + sentence]
+    trace = reply["trace"]
+    assert [hit["chunk_id"] for hit in trace["spans"][1]["hits"]] == [weaker["id"], best["id"]]
+    assert trace["spans"][2]["sentence_dense"] == 0.6
+    assert trace["spans"][2]["evidence_ids"] == [best["id"]]
+    assert "museum" not in json.dumps(trace)
+
+
+@pytest.mark.parametrize("scores", [[0.49, 0.47], [0.44], [None]])
+def test_weak_or_ambiguous_chunks_do_not_get_a_second_chance(monkeypatch, scores):
+    rows = [dict(ROW, dense=score, text="A full sentence here.", end=21) for score in scores]
+    monkeypatch.setattr(library, "embed", lambda _: pytest.fail("unexpected embedding"))
+    calls = simulate(monkeypatch, [], rows)
+    assert run()["refused"] and not calls
+
+
+def test_sentence_must_meet_configured_threshold(monkeypatch):
+    text = "A full sentence here."
+    calls = simulate(monkeypatch, [], [dict(ROW, dense=0.57, text=text, end=len(text))])
+    monkeypatch.setattr(library, "embed", lambda _: [[1, 0], [0.6, 0.8]])
+    reply = run(min_cosine=0.61)
+    assert reply["refused"] and not calls and not reply["sources"]
+    assert reply["trace"]["spans"][2]["sentence_dense"] == 0.6
+
+
+def test_sentence_focus_does_not_strip_conditions_or_cut_incomplete_sentences():
+    text = "Do not\nSend mail after closing. More information is available"
+    assert harness.sentence_candidates(text, 0) == ["Do not\nSend mail after closing."]
+    assert harness.sentence_candidates(text, 700) == []
+
+
 @pytest.mark.parametrize(
     "query,expected",
     [
