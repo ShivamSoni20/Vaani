@@ -12,6 +12,13 @@ from app import local_llm
 ROOT = Path(__file__).resolve().parents[2] / "evals/synthetic"
 PAGES = ROOT / "pages.json"
 QUESTIONS = ROOT / "questions.json"
+HELD_PAGES = ROOT / "held-out" / "pages.json"
+HELD_QUESTIONS = ROOT / "held-out" / "questions.json"
+# LF-normalized SHA-256 from the pre-evaluation freeze b020648.
+HELD_DIGESTS = (
+    "27daa17161e59b9b32fda90bbe22dbf6ee6d7e2144090de6f4d18946863656c2",
+    "74050f60ff57a01e3f3f29d11e76bde6d1390009acf67ccb90cfe428100b7966",
+)
 LANGUAGES = ("English", "Hindi", "Hinglish")
 
 
@@ -19,15 +26,15 @@ def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def source():
-    data = json.loads(PAGES.read_text(encoding="utf8"))
+def source(pages_path=PAGES):
+    data = json.loads(pages_path.read_text(encoding="utf8"))
     if data["synthetic"] is not True:
         raise ValueError("Only synthetic sample documents are allowed")
     return data
 
 
-def topics():
-    data = source()
+def topics(pages_path=PAGES):
+    data = source(pages_path)
     for name, pages in data["documents"].items():
         for number, page in enumerate(pages, 1):
             if len(page) == 3:
@@ -50,13 +57,17 @@ def validate_questions(questions):
         raise ValueError("Question variants must be distinct")
 
 
-def load_cases(path=QUESTIONS):
+def load_cases(path=QUESTIONS, *, pages_path=PAGES):
+    held_out = pages_path == HELD_PAGES
+    if held_out and (digest(pages_path), digest(path)) != HELD_DIGESTS:
+        raise ValueError("Held-out synthetic files differ from freeze b020648")
+    prefix = "H" if held_out else "S"
     data = json.loads(path.read_text(encoding="utf8"))
-    if data["synthetic"] is not True or data["pages_sha256"] != digest(PAGES):
+    if data["synthetic"] is not True or data["pages_sha256"] != digest(pages_path):
         raise ValueError("Synthetic label or source fingerprint mismatch")
     seen = set()
-    for n, ((gold, _), row) in enumerate(zip(topics(), data["cases"], strict=True), 1):
-        if row["id"] != f"S{n:02}" or row["gold"] != gold:
+    for n, ((gold, _), row) in enumerate(zip(topics(pages_path), data["cases"], strict=True), 1):
+        if row["id"] != f"{prefix}{n:02}" or row["gold"] != gold:
             raise ValueError(f"Unexpected synthetic case or gold at position {n}")
         validate_questions(row["questions"])
         for text in row["questions"].values():

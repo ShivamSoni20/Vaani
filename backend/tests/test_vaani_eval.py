@@ -79,6 +79,26 @@ def test_sample_questions_match_the_pdf_pages():
             assert "SYNTHETIC SAMPLE" in text
 
 
+def test_frozen_synthetic_held_out_pages_and_questions(tmp_path):
+    pages_path, questions = synthetic.HELD_PAGES, synthetic.HELD_QUESTIONS
+    cases = synthetic.load_cases(questions, pages_path=pages_path)
+    assert len(cases) == 12 and sum(bool(c["gold"]) for c in cases) == 9
+    assert not {q for c in cases for q in c["questions"].values()}.intersection(
+        q for c in synthetic.load_cases() for q in c["questions"].values()
+    )
+    docs = synthetic.source(pages_path)["documents"]
+    assert docs.keys().isdisjoint(synthetic.source()["documents"])
+    for name, pages in docs.items():
+        text = library.extract(name, vaani_eval.make_pdf(pages))
+        assert len(text) == len(pages) == 5
+        for page, (heading, body, *_) in zip(text, pages, strict=True):
+            assert " ".join(page.split()) == f"SYNTHETIC SAMPLE {heading} {body}"
+    changed = tmp_path / "different.json"
+    changed.write_bytes(questions.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="freeze"):
+        synthetic.load_cases(changed, pages_path=pages_path)
+
+
 @pytest.mark.parametrize("problem", ["duplicate", "gold", "script", "label", "fingerprint", "drop"])
 def test_invalid_synthetic_data(tmp_path, problem):
     path = tmp_path / "synthetic.json"

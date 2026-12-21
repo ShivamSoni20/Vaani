@@ -6,12 +6,14 @@ import re
 import sys
 import tempfile
 from datetime import datetime
+from html import escape
 from pathlib import Path
 from statistics import mean, median
 from time import perf_counter
 from unittest.mock import patch
 from uuid import UUID
 
+from app import synthetic
 from app.synthetic import LANGUAGES, PAGES, QUESTIONS, digest, load_cases, source
 
 # A fixed, observable style check, independent of the router and answer renderer.
@@ -43,6 +45,27 @@ def language_ok(language, answer):
     return language == "Hinglish" and not devanagari and roman_hindi
 
 
+def _hindi_block(page, box, text, size):
+    """Render shaped glyphs and a selectable Unicode layer from the same source."""
+    import pymupdf
+
+    box = pymupdf.Rect(box)
+    with pymupdf.open() as temp:
+        shaped = temp.new_page(width=box.width, height=box.height)
+        spare, _ = shaped.insert_htmlbox(
+            shaped.rect, escape(text), css=f"* {{font-size: {size}pt}}", scale_low=1
+        )
+        if spare < 0:
+            raise ValueError("Clipped synthetic Hindi PDF")
+        page.insert_image(box, pixmap=shaped.get_pixmap(dpi=144))
+    # Shaping alone can merge Unicode characters during PDF text extraction.
+    font = pymupdf.Font(script=pymupdf.mupdf.UCDN_SCRIPT_DEVANAGARI)
+    writer = pymupdf.TextWriter(page.rect)
+    if writer.fill_textbox(box, text, font=font, fontsize=size):
+        raise ValueError("Clipped synthetic Hindi text layer")
+    writer.write_text(page, render_mode=3)
+
+
 def make_pdf(pages):
     """One sample section per page. Reject clipping before indexing."""
     import pymupdf
@@ -51,11 +74,16 @@ def make_pdf(pages):
         for heading, text, *_ in pages:
             page = pdf.new_page()
             page.insert_text((56, 72), "SYNTHETIC SAMPLE", fontsize=10)
-            page.insert_text((56, 120), heading, fontsize=20)
-            remaining = page.insert_textbox((56, 150, 540, 700), text, fontsize=13)
-            if remaining < 0 or text not in " ".join(page.get_text().split()):
-                raise ValueError("Invalid sample layout")
-        return pdf.tobytes(no_new_id=True)
+            if re.search(r"[\u0900-\u097f]", heading + text):
+                _hindi_block(page, (56, 95, 540, 150), heading, 19)
+                _hindi_block(page, (56, 155, 540, 460), text, 13)
+            else:
+                page.insert_text((56, 120), heading, fontsize=20)
+                if page.insert_textbox((56, 150, 540, 700), text, fontsize=13) < 0:
+                    raise ValueError("Invalid sample layout")
+            if " ".join(page.get_text().split()) != f"SYNTHETIC SAMPLE {heading} {text}":
+                raise ValueError("Synthetic PDF text did not round-trip")
+        return pdf.tobytes(no_new_id=True, deflate=True)
 
 
 def measure(case, language, reply, elapsed_ms, catalog, deeper):
@@ -156,13 +184,14 @@ def metrics(rows):
     return result
 
 
-def run(client, cases):
+def run(client, cases, *, pages_path=PAGES):
     from app import library
 
     if client.get("/api/documents").raise_for_status().json()["setup"]:
         raise RuntimeError("Start local Ollama with qwen3:4b before evaluation")
     catalog = {}
-    for name, pages in source()["documents"].items():
+    documents = source(pages_path)["documents"]
+    for name, pages in documents.items():
         raw = make_pdf(pages)
         # Synthetic fixtures only. Random upload IDs otherwise break equal-score ties
         # differently each run. Follow document order without consulting any questions.
@@ -176,7 +205,7 @@ def run(client, cases):
         if meta["warnings"] or len(extracted) != len(pages):
             raise ValueError("Unexpected synthetic document extraction or screening")
         catalog[meta["id"]] = (name, extracted)
-    print("Indexed synthetic sample PDFs", list(source()["documents"]), flush=True)
+    print("Indexed synthetic sample PDFs", list(documents), flush=True)
     rows = []
     for i, case in enumerate(cases):
         # Rotate the first language. Each question starts a new all-document session.
@@ -214,11 +243,15 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--questions", type=Path, default=QUESTIONS)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--questions", type=Path, default=QUESTIONS)
+    group.add_argument("--held-out", action="store_true", help="Frozen synthetic set b020648")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new results path. Existing files are never overwritten.")
-    cases = load_cases(args.questions)
+    pages_path = synthetic.HELD_PAGES if args.held_out else PAGES
+    questions = synthetic.HELD_QUESTIONS if args.held_out else args.questions
+    cases = load_cases(questions, pages_path=pages_path)
     audit = NetworkAudit()
     sys.addaudithook(audit)
     from fastapi.testclient import TestClient
@@ -235,7 +268,7 @@ def main():
         patch.object(library, "ROOT", Path(tmp)),
         TestClient(vaani.app) as client,
     ):
-        rows = run(client, cases)
+        rows = run(client, cases, pages_path=pages_path)
     network = audit.summary()
     print("Network audit", network, flush=True)
     if network["blocked"]:
@@ -243,11 +276,12 @@ def main():
     summaries = {lang: metrics([r for r in rows if r["language"] == lang]) for lang in LANGUAGES}
     output = dict(
         synthetic=True,
+        dataset="held-out" if args.held_out else "regression",
         limitation="AI-generated samples do not replace evaluation with real users.",
         started=started,
         finished=datetime.now().astimezone().isoformat(timespec="seconds"),
-        pages_sha256=digest(PAGES),
-        questions_sha256=digest(args.questions),
+        pages_sha256=digest(pages_path),
+        questions_sha256=digest(questions),
         model=local_llm.MODEL,
         bge_revision=MODEL_REVISION,
         limits=harness.LIMITS.model_dump(),
