@@ -37,19 +37,34 @@ def test_language_adherence_keeps_refusals_separate():
     assert result["non_refusal_language_passes"] == 0 and result["non_refusals"] == 1
 
 
-@pytest.mark.parametrize("filename", ["measured.json", "first-pass.json", "verified.json"])
+@pytest.mark.parametrize(
+    "filename",
+    [
+        "measured.json",
+        "first-pass.json",
+        "verified.json",
+        "language-regression.json",
+        "held-out-results.json",
+    ],
+)
 def test_published_synthetic_run_matches_inputs_and_counts(filename):
     data = json.loads((synthetic.ROOT / filename).read_text(encoding="utf8"))
     assert data["synthetic"] is True and data["network"]["blocked"] == 0
-    assert data["pages_sha256"] == synthetic.digest(synthetic.PAGES)
-    assert data["questions_sha256"] == synthetic.digest(synthetic.QUESTIONS)
-    cases = {c["id"]: c["gold"] for c in synthetic.load_cases()}
+    held = filename == "held-out-results.json"
+    pages = synthetic.HELD_PAGES if held else synthetic.PAGES
+    questions = synthetic.HELD_QUESTIONS if held else synthetic.QUESTIONS
+    assert data["pages_sha256"] == synthetic.digest(pages)
+    assert data["questions_sha256"] == synthetic.digest(questions)
+    cases = {c["id"]: c["gold"] for c in synthetic.load_cases(questions, pages_path=pages)}
     assert len(data["rows"]) == len(cases) * len(synthetic.LANGUAGES)
     for lang in synthetic.LANGUAGES:
         rows = [r for r in data["rows"] if r["language"] == lang]
         assert {r["case"] for r in rows} == set(cases)
         assert data["metrics"][lang] == vaani_eval.metrics(rows)
         for row in rows:
+            if held or filename == "language-regression.json":
+                assert type(row["language_ok"]) is bool
+                assert set(row["evidence"]) <= set(row["top5"])
             gold = cases[row["case"]]
             target = f"{gold['document']}#{gold['page']}" if gold else None
             assert row["gold"] == target
@@ -61,6 +76,17 @@ def test_published_synthetic_run_matches_inputs_and_counts(filename):
                 assert target and set(row["cited"]) == {target} and not row["refused"]
             if row["refusal_ok"]:
                 assert not target and row["refused"] and not row["cited"]
+
+
+def test_synthetic_language_regression_preserved_rankings_and_decisions():
+    def outcomes(filename):
+        data = json.loads((synthetic.ROOT / filename).read_text(encoding="utf8"))
+        return {
+            (r["case"], r["language"]): (r["top5"], r["rank"], r["citation_ok"], r["refusal_ok"])
+            for r in data["rows"]
+        }
+
+    assert outcomes("language-regression.json") == outcomes("verified.json")
 
 
 def test_sample_questions_match_the_pdf_pages():
