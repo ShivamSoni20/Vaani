@@ -149,7 +149,22 @@ def copied_english(text, passage):
     return len(words.split()) >= 4 and words in " ".join(passage.casefold().split())
 
 
-async def generate(question, language, evidence, retry, *, retry_style=False):
+def echoes_question(question, text):
+    return (question.endswith("?") or text.endswith("?")) and (
+        text.casefold().rstrip(" ?।.") == question.casefold().rstrip(" ?।.")
+    )
+
+
+def quantity_statement(question):
+    """A cloze prompt for a single unknown quantity, never an answer template."""
+    pattern = r"(?<!\w)(?:how (?:many|much)|kitn[aei]|कितन[ाेी])(?=\s|[?।.]|$)"
+    statement, count = re.subn(pattern, "___", question, flags=re.I)
+    if count == 1 and "___" not in question:
+        return statement.rstrip(" ?।.") + "."
+    return None
+
+
+async def generate(question, language, evidence, retry, *, retry_style=False, retry_echo=False):
     romanize = language == "Hinglish" and any(DEVANAGARI.search(s) for s in evidence.values())
     text_schema = {"type": "string"}
     if romanize:
@@ -183,7 +198,18 @@ async def generate(question, language, evidence, retry, *, retry_style=False):
             " In your answer copy the text between brackets exactly, including the full time. "
             "Write the reply in the requested language, even if the original is English."
         )
-    if retry_style:
+    statement = quantity_statement(question) if retry and retry_echo else None
+    data = dict(question=question, evidence=marked)
+    if statement:
+        # Keep the question for scope. The model must supply the value, and
+        # the usual verifier must match it to a literal source sentence.
+        system = (
+            "Fill the blank in the statement with the exact quantity from one source. "
+            "Return the complete statement in the same language. If the requested fact "
+            "or unit is missing return empty claims. " + STYLE[language]
+        )
+        data = dict(question=question, statement=statement, evidence=marked)
+    elif retry_style:
         system += (
             " Your previous answer copied an English sentence. Write the supported fact in "
             "Roman Hindi using natural Hindi grammar. Example: 'Shop subah khulti hai.'"
@@ -192,11 +218,15 @@ async def generate(question, language, evidence, retry, *, retry_style=False):
         system += " The previous draft failed verification. Give only the best supported fact."
     result = await complete(
         system,
-        dict(question=question, evidence=marked),
-        object_schema(claims=dict(type="array", items=claim, maxItems=3)),
+        data,
+        object_schema(claims=dict(type="array", items=claim, maxItems=1 if statement else 3)),
     )
     try:
         claims = Draft.model_validate(result).claims
+        if statement and (
+            len(claims) != 1 or "___" in claims[0].text or not quantities(claims[0].text)
+        ):
+            return []
         if language == "Hinglish" and any(DEVANAGARI.search(item.text) for item in claims):
             return []  # Let the graph retry within its existing limit.
         if marked != evidence:
@@ -238,9 +268,7 @@ async def verify(question, claims, evidence):
     if not claims:
         return "no_claims"
     for claim in claims:
-        if (question.endswith("?") or claim.text.endswith("?")) and (
-            claim.text.casefold().rstrip(" ?।.") == question.casefold().rstrip(" ?।.")
-        ):
+        if echoes_question(question, claim.text):
             return "off_topic"
         passage = evidence.get(claim.source)
         if not passage:

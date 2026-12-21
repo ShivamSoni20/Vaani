@@ -401,6 +401,58 @@ def test_echoed_question_is_not_an_answer(monkeypatch):
     assert reply["trace"]["verification"] == "off_topic"
 
 
+@pytest.mark.parametrize(
+    "question,statement",
+    [
+        ("How many tickets?", "___ tickets."),
+        ("कितनी सीटें हैं?", "___ सीटें हैं."),
+        ("Kitna hai?", "___ hai."),
+        ("Kya hai?", None),
+        ("Kitne din aur kitne ghante?", None),
+    ],
+)
+def test_quantity_retry_requires_one_unknown(question, statement):
+    assert local_llm.quantity_statement(question) == statement
+
+
+@pytest.mark.parametrize(
+    "second,verdict",
+    [
+        ("Pass 7 din tak valid hai.", "passed"),
+        ("Pass ___ din tak valid hai.", "no_claims"),
+        ("Pass valid hai.", "no_claims"),
+        ("Pass 8 din tak valid hai.", "unsupported_number"),
+        ("Ticket 7 din tak valid hai.", "off_topic"),
+    ],
+)
+def test_echo_retry_is_bounded_and_still_requires_support(monkeypatch, second, verdict):
+    question = "Pass kitne din tak valid hai?"
+    quote = "The pass is valid for 7 days."
+    row = dict(ROW, text=quote, end=len(quote))
+    calls = simulate(
+        monkeypatch,
+        [
+            {"claims": [dict(CLAIM, text=question)]},
+            {"claims": [dict(CLAIM, text=second)]},
+            dict(OK, quote=quote, answers_question=verdict == "passed"),
+        ],
+        [row],
+    )
+    reply = asyncio.run(harness.run(question))
+    assert "statement" not in calls[0]
+    assert calls[1] == {**calls[0], "statement": "Pass ___ din tak valid hai."}
+    assert reply["trace"]["regenerations"] == 1
+    assert reply["trace"]["verification"] == verdict
+    if verdict in {"passed", "off_topic"}:
+        assert calls[2] == dict(sentences=[quote], question=question, claim=second)
+    else:
+        assert len(calls) == 2
+    if verdict == "passed":
+        assert reply["answer"] == second and reply["sources"] == [row]
+    else:
+        assert reply["refused"] and not reply["sources"]
+
+
 @pytest.mark.parametrize("changed", ["7 AM", "7:30 PM", "7", "7 days"])
 def test_clock_mismatch_rejected_before_verification(monkeypatch, changed):
     text = "The deadline is 7 PM."

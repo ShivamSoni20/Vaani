@@ -243,6 +243,10 @@ async def generate(state):
             evidence,
             retry,
             retry_style=trace["verification"] == "wrong_style",
+            retry_echo=any(
+                local_llm.echoes_question(state["resolved"], claim.text)
+                for claim in state.get("claims", [])
+            ),
         )
 
     if state["comparison"]:
