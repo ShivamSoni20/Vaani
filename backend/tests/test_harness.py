@@ -11,6 +11,7 @@ from langsmith.utils import tracing_is_enabled
 from pydantic import ValidationError
 
 from app import harness, library, local_llm, vaani
+from app.answer_units import render_units
 
 DOC = "a" * 32
 ROW = dict(
@@ -45,6 +46,41 @@ def simulate(monkeypatch, outputs, rows=None):
 
 def run(**limits):
     return asyncio.run(harness.run("sensitive question", limits=harness.Limits(**limits)))
+
+
+@pytest.mark.parametrize(
+    "question,original,expected",
+    [
+        pytest.param("कितने दिन?", "14 days", "14 दिन", id="S04-Hindi"),
+        pytest.param("Kitni der pehle?", "48 hours", "48 ghante", id="S06-Hinglish"),
+    ],
+)
+def test_localize_units_only_after_verification(monkeypatch, question, original, expected):
+    claim = dict(CLAIM, text=original)
+    source = dict(ROW, text=original, end=len(original))
+    calls = simulate(monkeypatch, [{"claims": [claim]}, dict(OK, quote=original)], [source])
+    result = asyncio.run(harness.run(question))
+    assert calls[1]["claim"] == original
+    assert result["answer"] == expected
+    assert result["sources"][0]["text"] == original
+    assert result["trace"]["verification"] == "passed"
+
+
+@pytest.mark.parametrize(
+    "language,original,expected",
+    [
+        ("Hindi", "१४ days या १ hour", "१४ दिन या १ घंटा"),
+        ("Hinglish", "1 hour aur 30 minutes", "1 ghanta aur 30 minat"),
+        ("Hindi", "1.5 hours में 2,000 rupees", "1.5 घंटे में 2,000 रुपये"),
+        ("Hinglish", "3 weeks aur 5 din", "3 hafte aur 5 din"),
+        ("English", "14 days, 48 hours", "14 days, 48 hours"),
+        ("Hindi", "5 PM, 50 MiB, 90%, 4 दिन", "5 PM, 50 MiB, 90%, 4 दिन"),
+        ("Hinglish", "A14 days, 12 daydreams", "A14 days, 12 daydreams"),
+    ],
+)
+def test_render_units(language, original, expected):
+    assert render_units(original, language) == expected
+    assert render_units(expected, language) == expected
 
 
 def test_success_trace_private(monkeypatch):

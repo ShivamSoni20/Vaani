@@ -14,6 +14,7 @@ from langsmith import tracing_context
 from pydantic import BaseModel, ConfigDict, Field
 
 from app import document_tools, local_llm, memory
+from app.answer_units import render_units
 
 library_lock = RLock()
 REFUSAL = {
@@ -208,21 +209,27 @@ def after_verify(state):
 async def answer(state):
     rows = state["rows"]
     claims = state["claims"]
+    language = state["trace"]["style"]
     sources = [rows[int(key) - 1] for key in dict.fromkeys(c.source for c in claims)]
-    text = " ".join(c.text for c in claims)
+
+    def render(group):
+        return " ".join(render_units(c.text, language) for c in group)
+
     if state["comparison"]:
         lines = []
         for doc in state["comparison"]:
             group = [c for c in claims if rows[int(c.source) - 1]["document_id"] == doc]
             name = rows[int(group[0].source) - 1]["name"]
-            lines.append(name + "\n" + " ".join(c.text for c in group))
+            lines.append(name + "\n" + render(group))
         text = "\n\n".join(lines)
+    else:
+        text = render(claims)
     return {
         "reply": dict(
             answer=text,
             sources=sources,
             refused=False,
-            style=state["trace"]["style"],
+            style=language,
         )
     }
 
