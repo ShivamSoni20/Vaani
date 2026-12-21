@@ -1,7 +1,8 @@
-"""Local synthetic regression run. Only the fixed sample PDFs enter the temporary library."""
+"""Local synthetic evaluation. Only the fixed sample PDFs enter the temporary library."""
 
 import argparse
 import json
+import re
 import sys
 import tempfile
 from datetime import datetime
@@ -9,8 +10,37 @@ from pathlib import Path
 from statistics import mean, median
 from time import perf_counter
 from unittest.mock import patch
+from uuid import UUID
 
 from app.synthetic import LANGUAGES, PAGES, QUESTIONS, digest, load_cases, source
+
+# A fixed, observable style check, independent of the router and answer renderer.
+_ROMAN_HINDI = re.compile(
+    r"\b(?:hai|hain|tha|thi|theek|hoga|hogi|honge|ho|hota|hoti|chahiye|sakta|sakti|sakte|"
+    r"ka|ki|ke|ko|se|mein|tak|liye|par|aur|ya|ek|nahi|nahin|kar|karna|karne|karein|"
+    r"karta|karti|karni|karo|wala|wali|pehle|baad|andar|sirf|din|ghante|ghanta|minat|"
+    r"hafta|hafte|mahina|mahine|saal|rupaya|rupaye|pratishat)\b",
+    re.I,
+)
+_ENGLISH_UNIT = re.compile(
+    r"\d\s*(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?|rupees?|percent|"
+    r"secs?|mins?|hrs?)\b",
+    re.I,
+)
+
+
+def language_ok(language, answer):
+    """Check visible script, Roman Hindi markers and numeric units, including on refusals."""
+    devanagari = bool(re.search(r"[ऄ-हक़-ॡ]", answer))
+    latin = bool(re.search(r"[A-Za-z]", answer))
+    roman_hindi = bool(_ROMAN_HINDI.search(answer))
+    if language == "English":
+        return latin and not devanagari and not roman_hindi
+    if _ENGLISH_UNIT.search(answer):
+        return False
+    if language == "Hindi":
+        return devanagari
+    return language == "Hinglish" and not devanagari and roman_hindi
 
 
 def make_pdf(pages):
@@ -70,10 +100,15 @@ def measure(case, language, reply, elapsed_ms, catalog, deeper):
 
     citations = reply["sources"]
     refused = reply["refused"]
+    grade = next((s for s in trace["spans"] if s["node"] == "grade"), {})
     return dict(
         case=case["id"],
         language=language,
         routed_style=reply["style"],
+        language_ok=language_ok(language, reply["answer"]),
+        verification=trace.get("verification"),
+        regenerations=trace.get("regenerations"),
+        evidence=[key(item) for item in grade.get("evidence_ids", [])],
         gold=target,
         top5=top,
         rank=rank,
@@ -97,7 +132,7 @@ def metrics(rows):
     negatives = [r for r in rows if not r["gold"]]
     ranks = [r["rank"] for r in positives]
     times = [r["elapsed_ms"] for r in rows]
-    return dict(
+    result = dict(
         n=len(rows),
         answerable=len(positives),
         unanswerable=len(negatives),
@@ -111,6 +146,14 @@ def metrics(rows):
         median_ms=round(median(times), 3),
         median_retrieval_ms=round(median(r["retrieval_ms"] for r in rows), 3),
     )
+    if all("language_ok" in r for r in rows):
+        replies = [r for r in rows if not r["refused"]]
+        result.update(
+            language_passes=sum(r["language_ok"] for r in rows),
+            non_refusals=len(replies),
+            non_refusal_language_passes=sum(r["language_ok"] for r in replies),
+        )
+    return result
 
 
 def run(client, cases):
@@ -121,11 +164,14 @@ def run(client, cases):
     catalog = {}
     for name, pages in source()["documents"].items():
         raw = make_pdf(pages)
-        meta = (
-            client.post("/api/documents", files={"file": (name, raw, "application/pdf")})
-            .raise_for_status()
-            .json()
-        )
+        # Synthetic fixtures only. Random upload IDs otherwise break equal-score ties
+        # differently each run. Follow document order without consulting any questions.
+        with patch.object(library, "uuid4", return_value=UUID(int=len(catalog) + 1)):
+            meta = (
+                client.post("/api/documents", files={"file": (name, raw, "application/pdf")})
+                .raise_for_status()
+                .json()
+            )
         extracted = library.extract(name, raw)
         if meta["warnings"] or len(extracted) != len(pages):
             raise ValueError("Unexpected synthetic document extraction or screening")

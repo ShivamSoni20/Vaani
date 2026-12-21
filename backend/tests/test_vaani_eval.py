@@ -9,6 +9,34 @@ import pytest
 from app import harness, library, synthetic, vaani_eval
 
 
+@pytest.mark.parametrize(
+    "language,answer,expected",
+    [
+        ("Hindi", "14 days", False),
+        ("Hindi", "१४ दिन", True),
+        ("Hindi", "कम से कम 14 days पहले", False),
+        ("Hinglish", "48 hours", False),
+        ("Hinglish", "48 ghante", True),
+        ("Hinglish", "48 hours pehle", False),
+        ("Hinglish", "48 घंटे", False),
+        ("Hinglish", "At least 48 hours before check-in.", False),
+        ("English", "At least 48 hours before check-in.", True),
+        ("English", "48 ghante", False),
+        ("Hindi", "50 MiB की सीमा है।", True),
+    ],
+)
+def test_language_adherence_uses_reply_text(language, answer, expected):
+    assert vaani_eval.language_ok(language, answer) is expected
+
+
+def test_language_adherence_keeps_refusals_separate():
+    rows = [score(10), score(20, answerable=False, refused=True)]
+    rows[0]["language_ok"] = False
+    result = vaani_eval.metrics(rows)
+    assert result["language_passes"] == 1 and result["n"] == 2
+    assert result["non_refusal_language_passes"] == 0 and result["non_refusals"] == 1
+
+
 @pytest.mark.parametrize("filename", ["measured.json", "first-pass.json", "verified.json"])
 def test_published_synthetic_run_matches_inputs_and_counts(filename):
     data = json.loads((synthetic.ROOT / filename).read_text(encoding="utf8"))
