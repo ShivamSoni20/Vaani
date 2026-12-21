@@ -20,7 +20,9 @@ def encoder():
     # Keep the web UI and saved chats available before the first model load.
     from app.embeddings import MODEL_PATH, load_model
 
-    if not (MODEL_PATH / "pytorch_model.bin").is_file():
+    if MODEL_PATH.as_posix().startswith("//") or not all(
+        (MODEL_PATH / name).is_file() for name in ("config.json", "pytorch_model.bin")
+    ):
         raise HTTPException(503, "Set up local BGE-M3 in models/bge-m3.")
     return load_model("cpu", local_files_only=True)
 
@@ -135,7 +137,7 @@ def ingest(name, raw):
     return meta
 
 
-def retrieve(query, doc=None):
+def retrieve(query, doc=None, *, depth=5):
     selected = [d for d in documents() if not doc or d["id"] == doc]
     if doc and not selected:
         raise HTTPException(404, "Document unavailable.")
@@ -178,7 +180,7 @@ def retrieve(query, doc=None):
             client.close()
     dense.sort(key=lambda h: (-h.score, h.chunk_id))
     keyword = BM25Index(SearchChunk(k, k, r["name"], r["text"]) for k, r in rows.items())
-    hits = reciprocal_rank_fusion(keyword.search(query, 50), dense)
+    hits = reciprocal_rank_fusion(keyword.search(query, 50), dense, k=depth)
     return [
         dict(rows[h.chunk_id], score=h.score, dense=h.dense_score, bm25=h.bm25_score) for h in hits
     ]
