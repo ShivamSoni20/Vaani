@@ -368,3 +368,66 @@ the effect of the code changes.
 The CLI flag `--held-out` and saved dataset field identify the original
 input set. Only [the first run](../evals/synthetic/held-out-results.json)
 was held out. The fixes used the failures from both sets.
+
+## Synthetic regression after the two false refusals
+
+The comparison uses the previous [27-question](../evals/synthetic/multilingual-27-final.json)
+and [36-question](../evals/synthetic/multilingual-36.json) runs as the starting
+point. The new [27-question](../evals/synthetic/evidence-27.json) and
+[36-question](../evals/synthetic/evidence-36.json) runs used the same document
+and question hashes, BGE-M3 revision, local Qwen3 4B, limits and evaluator.
+Both sets informed development. The original held-out result remains 17/27
+correct citations.
+
+### Why the two answers changed
+
+- **H02 Hindi** retrieved the garden's compost instructions at rank 2.
+  The full chunk scored 0.4927 in a local diagnostic. The sentence about
+  vegetable scraps scored 0.5309. Vaani now [checks sentences](vaani-phase-2.md#retrieval-and-verification)
+  in a clear leader near the cutoff when no whole chunk qualifies.
+  The cutoff remains 0.50. The diagnostic answer identified the green bin.
+  The rerun passed verification without a retry and cited garden page 2.
+  Ask time rose from 0.74 to 9.45 seconds because the earlier run refused
+  before generation.
+- **H04 Hinglish** retrieved the plot rules at rank 1. Replaying the
+  original question reproduced two drafts that repeated the question
+  verbatim. The single retry now asks for the missing quantity in context.
+  A local probe produced “lagataar 21 din”. The rerun passed verification
+  on the retry and cited garden page 5. Ask time rose from 6.75 to 10.78
+  seconds.
+
+In a separate S08 Hinglish probe the retry proposed a taxi allowance as
+a nightly hotel limit. The verifier rejected the claim. Filling a blank
+does not establish that the value applies to the requested subject.
+The saved results retain citation coordinates at page level and verification
+outcomes. The example wording above comes from the diagnostic calls.
+
+### Results on the two known synthetic sets
+
+All 63 top-five lists and all gold ranks matched. Only the two citation
+outcomes above changed. Both network audits recorded loopback traffic
+only. The language check includes refusals. Among substantive answers it
+passed 18/18 in both library runs and 25/25 → 27/27 in the garden runs.
+
+| Synthetic set and language | Recall@5 | MRR | Citations before → after | Refusals | Language |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Library and travel, each language | 6/6 | 1.000 | 6/6 → 6/6 | 3/3 | 9/9 |
+| All 27 | 18/18 | 1.000 | 18/18 → 18/18 | 9/9 | 27/27 |
+| Garden and college, English | 9/9 | 0.759 | 9/9 → 9/9 | 3/3 | 12/12 |
+| Garden and college, Hindi | 9/9 | 0.778 | 8/9 → 9/9 | 3/3 | 12/12 |
+| Garden and college, Hinglish | 9/9 | 0.944 | 8/9 → 9/9 | 3/3 | 12/12 |
+| All 36 | 27/27 | 0.827 | 25/27 (92.6%) → 27/27 (100%) | 9/9 | 36/36 |
+
+Mean and median Ask times in seconds include refusals. These single
+runs include variation in model startup and machine load.
+
+| Synthetic questions | Mean before → after | Median before → after |
+| --- | ---: | ---: |
+| Library and travel, English | 6.66 → 6.41 | 6.61 → 5.87 |
+| Library and travel, Hindi | 7.52 → 7.21 | 8.07 → 7.38 |
+| Library and travel, Hinglish | 6.71 → 6.58 | 6.15 → 5.83 |
+| All 27 | 6.96 → 6.73 | 6.61 → 5.90 |
+| Garden and college, English | 7.35 → 7.02 | 6.99 → 7.14 |
+| Garden and college, Hindi | 8.90 → 9.25 | 9.83 → 9.34 |
+| Garden and college, Hinglish | 6.64 → 6.63 | 6.99 → 6.50 |
+| All 36 | 7.630 → 7.634 | 7.36 → 7.67 |

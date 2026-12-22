@@ -64,16 +64,22 @@ history to recover the topic. It still needs fresh document evidence.
 | Step | Behavior |
 | --- | --- |
 | Retrieve | The [tool registry](backend/app/document_tools.py) validates inputs and outputs for search, page lookup, summaries and comparisons. |
-| Grade | A search hit needs a dense cosine score of at least 0.50 by default. A summary samples up to five chunks across the document. A comparison needs evidence from both files. |
+| Grade | Search requires a chunk or a qualifying sentence from a close match to reach the cosine cutoff (default 0.50). A summary samples up to five chunks across the document. A comparison needs evidence from both files. |
 | Generate | [Qwen3 4B](backend/app/local_llm.py) receives keyed excerpts and returns up to three claims per draft, each with a source key. For Hinglish requests with Devanagari evidence, the schema restricts the draft to Roman text, digits and punctuation. Comparisons draft each side separately. |
 | Verify | Vaani filters sentences by the claim's quantities, including AM and PM. When multiple candidates include Devanagari, Qwen selects a sentence ID that maps to an original excerpt. Otherwise it selects the literal quote. Both paths require factual support, relevance and matching negation. The graph allows one extra draft by default. |
 | Respond | A Hinglish draft that copies English prose from its evidence can use the same bounded retry. Vaani localizes unit words in accepted claims and keeps the original citations. Insufficient evidence or exhausted retries produce a refusal without sources. Model outages and timeouts surface as service errors. |
 | Save | [SQLite](backend/app/memory.py) records the submitted question, answer or refusal, style, citation coordinates and document dependencies. A revision check protects concurrent turns. |
 
-The grade step can retry weak results with a rewritten query. This is off by
+If no search hit passes, the grade step can [score individual sentences](docs/vaani-phase-2.md#retrieval-and-verification)
+from a single clear leader. The draft uses the best qualifying sentence.
+Verification still uses the original budgeted passage. If a draft echoes
+a quantity question, the existing retry can ask Qwen to fill in the
+unknown amount. The verifier checks the answer against the original question.
+
+The grade step can also retry weak results with a rewritten query. This is off by
 default and capped at two retries. The [configuration table](docs/vaani-phase-2.md#diagnostics-and-configuration)
-lists the thresholds and timeouts. **Developer mode** shows candidate
-scores and eligibility. To see which chunks fit the evidence budget, read
+lists the thresholds and timeouts. **Developer mode** shows whole-chunk
+eligibility and any separate sentence check. To see which chunks fit the evidence budget, read
 `evidence_ids` on the grade span in the API response trace. The trace
 excludes questions, passages and answers. Saved chats restore citations
 from stored pages and omit traces.

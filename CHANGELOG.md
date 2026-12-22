@@ -5,6 +5,10 @@ current setup and measured synthetic results.
 
 ## Phase 5 · Evaluation and runtime audit · Unreleased
 
+- Recovered two synthetic false refusals. Vaani checks individual sentences
+  when a clear leader narrowly misses the evidence cutoff. A draft that
+  echoes a quantity question can use the existing retry to supply the value.
+  Developer mode shows the sentence score separately from chunk eligibility.
 - Adjusted Vaani's rank fusion for cross-language search. Improved Hinglish
   routing, script handling and selection of Devanagari evidence. Both
   synthetic sets now serve as regressions, with the original held-out

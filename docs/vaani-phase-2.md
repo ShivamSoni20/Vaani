@@ -37,6 +37,16 @@ hits by dense cosine. A missing dense score fails this check. Eligible passages
 are packed in order into a conservative 2,600-byte evidence budget inside the
 4,096-token model context. The final passage can be shortened or omitted.
 
+For document questions only, if no chunk passes, the best dense hit must
+be within 0.05 of the cutoff to get a sentence check. If there is a second
+dense hit among the five, the leader must also beat it by at least 0.05.
+Vaani scores up to seven complete sentence candidates from that passage
+with the same local encoder. Short page headings can be left out for
+scoring. A sentence must meet the configured cutoff on its own. Only
+the best passing sentence goes to drafting. Verification retains the
+budgeted passage and the citation keeps its original offsets. This check
+does not reorder hits or run a second search.
+
 With experimental rewriting enabled, weak hits can lead to a new local search
 in the same document scope. An empty index or repeated query stops retries.
 Generation and verification always use the original question. The PRD requires
@@ -47,8 +57,11 @@ Qwen proposes up to three claims with one evidence key each. For every claim
 a second model call selects a verbatim excerpt from that source and assesses
 support. The server checks the source key, excerpt, numeric values,
 common storage units, percentages and explicit negation. If any check fails,
-Vaani regenerates once and then refuses if still unsupported. A model outage
-or timeout produces an error instead of an evidence refusal.
+Vaani regenerates once and then refuses if still unsupported. For a draft
+that repeats a question with one quantity prompt, the retry includes the
+question and a statement with a blank. It must produce a single claim
+with a numeric value. The same source and relevance checks still apply.
+A model outage or timeout produces an error instead of an evidence refusal.
 
 This uses the same small model for generation and assessment. It can miss
 contradictions and refuse valid paraphrases. The numeric and negation checks
@@ -62,8 +75,9 @@ It does not redact stored documents. The 50 MiB file limit still applies.
 Each ask response contains a JSON trace. It records a run ID, style and
 intent, outcome, rewrite and regeneration counts, elapsed milliseconds,
 per-node spans, retrieved chunk IDs, score components and verification outcome.
-A null rerank score means no reranker ran. Eligibility refers to the cosine
-check. The grade span records which IDs entered the evidence budget. Traces
+A null rerank score means no reranker ran. Eligibility refers to the whole
+chunk. The grade span records the best sentence score in `sentence_dense`
+when checked and lists accepted chunk IDs in `evidence_ids`. Traces
 omit prompts, document names, passages and answers. Source text is separately
 returned for citation viewing. The graph disables hosted LangSmith tracing.
 
@@ -71,7 +85,7 @@ Set these environment variables before starting the backend.
 
 | Setting | Default | Meaning |
 | --- | ---: | --- |
-| VAANI_MIN_COSINE | 0.50 | Provisional minimum for each hit |
+| VAANI_MIN_COSINE | 0.50 | Provisional minimum for a chunk or focused sentence |
 | VAANI_MAX_REWRITES | 0 | Experimental retries, 0 to 2 |
 | VAANI_MAX_REGENERATIONS | 1 | Extra drafts after verification failure, 0 or 1 |
 | VAANI_RETRIEVE_SECONDS | 180 | Per retrieval, including cold BGE loading |

@@ -33,11 +33,13 @@ Neither check establishes fluency or the truth of every claim.
 After using those failures to improve retrieval and Hinglish responses,
 the [36-question regression](evals/synthetic/multilingual-36.json) reached
 27/27 retrieval hits, 25/27 correct citations and 9/9 correct refusals.
-All 8/8 substantive Hinglish replies passed the language check. These
-figures measure progress on known cases. Only the first run measured
-performance on those documents before development.
+After the two remaining false refusals were addressed, the
+[latest 36-question rerun](evals/synthetic/evidence-36.json) reached
+27/27 correct citations and kept 9/9 correct refusals. All 9/9 substantive
+Hinglish answers passed the language check. Only the first run measured
+performance on these documents before development.
 
-The separate [27-question synthetic regression set](evals/synthetic/multilingual-27-final.json)
+The separate [27-question synthetic regression set](evals/synthetic/evidence-27.json)
 was used to develop the fixes. It passed 18/18 citations and 9/9 refusals.
 See the [held-out rows](evals/synthetic/held-out-results.json) and
 [scoring rules, failure review and run history](docs/vaani-evaluation.md).
