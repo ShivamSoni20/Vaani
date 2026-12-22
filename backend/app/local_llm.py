@@ -167,9 +167,65 @@ def hinglish_ok(text):
 def copied_english(text, passage):
     """Detect copied English prose, leaving names and short quantities alone."""
     words = " ".join(text.casefold().split()).strip(" .!?")
-    if not re.search(r"\b(?:is|are|was|were|must|should|can|may|will|has|have)\b", words):
-        return False
-    return len(words.split()) >= 4 and words in " ".join(passage.casefold().split())
+    sentence = re.search(
+        r"\b(?:is|are|was|were|must|should|can|may|will|has|have|the|a|an|through|with)\b",
+        words,
+    )
+    return bool(
+        sentence and len(words.split()) >= 4 and words in " ".join(passage.casefold().split())
+    )
+
+
+_CARDINALS = (
+    r"east(?:ern)?|पूर्व(?:ी)?|पूरब|purab|poorv",
+    r"west(?:ern)?|पश्चिम(?:ी)?|पच्छिम|paschim|pashchim",
+    r"north(?:ern)?|उत्तर(?:ी)?|uttar",
+    r"south(?:ern)?|दक्षिण(?:ी)?|dakshin",
+)
+
+
+def directions(text):
+    return {
+        i
+        for i, pattern in enumerate(_CARDINALS)
+        if re.search(rf"(?<!\w)(?:{pattern})(?![\w\u093e-\u094d])", text, re.I)
+    }
+
+
+def schedule_for_person(question, text):
+    """A recurring date or passive timetable alone cannot identify an agent."""
+    who = re.search(r"\bwho\b|\bkaun\b(?!\s+s[aei]\b)|कौन(?!\s*स[ाीे])|किसने", question, re.I)
+    schedule = re.search(r"\b(?:every|each|har)\s+\w+day\b|हर\s+\S*वार|प्रत्येक\s+\S*वार", text, re.I)
+    passive = re.search(
+        r"होत[ाीे]\s+(?:है|हैं)|हो[गं]|आयोजित किया जाता|"
+        r"\b(?:is held|takes place|happens|is scheduled|hot[ai] hai)\b",
+        text,
+        re.I,
+    )
+    agent = re.search(r"द्वारा|\b(?:by|dwara)\b", text, re.I)
+    impersonal = re.search(r"(?:या|ए|ई|यी)\s+जा(?:ता|ती|ते)\s+हैं?(?:[।.\s]|$)", text)
+    return bool(who and (schedule and passive or impersonal) and not agent)
+
+
+async def supporting_sentence(question, passage):
+    """Require explicit answer-bearing evidence for a short cross-script fallback."""
+    choices = {
+        str(i): s
+        for i, s in enumerate(excerpts(passage), 1)
+        if not schedule_for_person(question, s)
+    }
+    if not choices:
+        return None
+    result = await complete(
+        "Read the Roman Hindi question and Hindi sentences. Select the sentence ID "
+        "that directly gives the requested fact. Choose 0 if the answer is absent. "
+        "Check the requested subject, property and unit. Do not infer anything "
+        "from topic similarity.",
+        dict(question=question, sentences=choices),
+        object_schema(sentence={"type": "string", "enum": ["0", *choices]}),
+    )
+    key = result.get("sentence")
+    return choices.get(key) if isinstance(key, str) else None
 
 
 def echoes_question(question, text):
@@ -183,6 +239,8 @@ def quantity_statement(question):
     pattern = r"(?<!\w)(?:how (?:many|much)|kitn[aei]|कितन[ाेी])(?=\s|[?।.]|$)"
     statement, count = re.subn(pattern, "___", question, flags=re.I)
     if count == 1 and "___" not in question:
+        if re.search(r"\bkitn[aei]\b", question, re.I):
+            statement = re.sub(r"\bpe\b", "par", statement)
         return statement.rstrip(" ?।.") + "."
     return None
 
@@ -357,6 +415,10 @@ async def translated_span(question, language, source, passage):
     key = selected.get("clause")
     if not isinstance(key, str) or key not in clauses:
         return []
+    return await render_clause(question, language, source, clauses[key])
+
+
+async def render_clause(question, language, source, clause):
     english = language == "English"
     target = "english_translation" if english else "roman_hindi"
     result = await complete(
@@ -365,9 +427,7 @@ async def translated_span(question, language, source, passage):
         if english
         else "Convert the Hindi input to Hinglish in Latin letters. Preserve all details. "
         "For example, 'यह धीरे चलता है' becomes 'Yeh dheere chalta hai'.",
-        dict(question=question, selected_clause=clauses[key])
-        if english
-        else dict(hindi=clauses[key]),
+        dict(question=question, selected_clause=clause) if english else dict(hindi=clause),
         object_schema(**{target: {"type": "string", "pattern": r"^[ -~]+$"}}),
     )
     answer = result.get(target)
@@ -405,6 +465,11 @@ async def generate(question, language, evidence, retry, *, retry_style=False, re
             "sentence, for example 'Shop subah khulti hai.' Use no Devanagari."
         )
     marked = mark_times(evidence)
+    if language == "Hindi" and any(directions(s) for s in evidence.values()):
+        system += (
+            " Preserve compass directions exactly: east = पूर्व, west = पश्चिम, "
+            "north = उत्तर, south = दक्षिण. Match the requested purpose."
+        )
     if marked != evidence:
         system += (
             " In your answer copy the text between brackets exactly, including the full time. "
@@ -421,6 +486,15 @@ async def generate(question, language, evidence, retry, *, retry_style=False, re
             "or unit is missing return empty claims. " + STYLE[language]
         )
         data = dict(question=question, statement=statement, evidence=marked)
+        # Constrain a single count retry to numbers actually present. An empty
+        # claims list remains available and the original quote is still verified.
+        if len(marked) == 1 and not quantities(statement):
+            numbers = count_values(next(iter(marked.values())))
+            if numbers and all(n.isdecimal() for n in numbers):
+                claim["properties"]["text"] = {
+                    "type": "string",
+                    "enum": [statement.replace("___", n) for n in sorted(numbers)],
+                }
     elif retry_style:
         system += (
             " Your previous answer copied an English sentence. Write the supported fact in "
@@ -475,6 +549,52 @@ def quantities(text):
     return times | {re.sub(r"\s+", "", match) for match in QUANTITY.findall(rest)}
 
 
+_COUNTS = {
+    word: str(i)
+    for i, word in enumerate(
+        (
+            "zero",
+            "one",
+            "two",
+            "three",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine",
+            "ten",
+            "eleven",
+            "twelve",
+            "thirteen",
+            "fourteen",
+            "fifteen",
+            "sixteen",
+            "seventeen",
+            "eighteen",
+            "nineteen",
+            "twenty",
+        )
+    )
+}
+
+
+def count_values(text):
+    """Include standalone English number words. Do not split composite numbers."""
+    values = quantities(text)
+    tokens = re.findall(r"[a-z]+|\d+|[^\w\s-]", text.casefold())
+    scales = {"hundred", "thousand", "million", "billion", "point", "percent", "dozen"}
+    scales.update(["thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"])
+    for i, word in enumerate(tokens):
+        if word not in _COUNTS:
+            continue
+        adjacent = tokens[max(0, i - 1) : i] + tokens[i + 1 : i + 2]
+        if any(t in _COUNTS or t in scales or t.isdecimal() for t in adjacent):
+            continue
+        values.add(_COUNTS[word])
+    return values
+
+
 async def verify(question, claims, evidence):
     """Each displayed claim needs its own retrieved source and literal support passage."""
     if not claims:
@@ -485,6 +605,8 @@ async def verify(question, claims, evidence):
         passage = evidence.get(claim.source)
         if not passage:
             return "invalid_citation"
+        if schedule_for_person(question, claim.text):
+            return "off_topic"
         layout = hindi.multiline(passage)
         if layout and hindi.missing_requested_category(question, passage):
             return "off_topic"
@@ -517,9 +639,15 @@ async def verify(question, claims, evidence):
         # A sentence missing the claimed value cannot support that claim, even
         # if it repeats more of the question's wording than the right one.
         values = quantities(claim.text)
-        candidates = [s for s in candidates if values <= quantities(s)]
+        extract = count_values if values and quantity_statement(question) else quantities
+        candidates = [s for s in candidates if values <= extract(s)]
         if not candidates:
             return "unsupported_number"
+        claimed = directions(claim.text)
+        if directions(passage) and claimed:
+            candidates = [s for s in candidates if claimed <= directions(s)]
+            if not candidates:
+                return "unsupported_direction"
         # Competing Devanagari strings can be hard to copy in constrained
         # decoding. Keep literal selection elsewhere, where it has been more
         # reliable at rejecting an unsupported claim.
@@ -531,6 +659,11 @@ async def verify(question, claims, evidence):
             else "Select one exact quote. "
         )
         field = "quote_id" if numbered else "quote"
+        if claimed and directions(passage):
+            selection += (
+                "Check compass direction and purpose together. East means पूर्व or पूरब, "
+                "west means पश्चिम, north means उत्तर, and south means दक्षिण. "
+            )
         if structured:
             selection += (
                 "Read the Hindi text in context. Accept faithful paraphrases, Romanized names, "
@@ -577,6 +710,8 @@ async def verify(question, claims, evidence):
         quote = numbered.get(selected) if numbered else selected
         if quote not in candidates:
             return "invalid_quote"
+        if schedule_for_person(question, quote):
+            return "off_topic"
         if bool(NEGATION.search(quote)) != bool(NEGATION.search(claim.text)):
             return "polarity_mismatch"
     return "passed"

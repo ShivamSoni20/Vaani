@@ -216,7 +216,29 @@ async def grade(state):
                 rows = [candidate]
                 cross_script = True
                 state["trace"]["spans"][-1]["roman_match"] = candidate["id"]
+            elif state["trace"]["style"] == "Hinglish":
+                # Short Hindi prose can have no common terms with a Roman question.
+                # Inspect only the dense leader. Never bypass the final verifier.
+                leader = max(state["rows"], key=lambda r: r["dense"] or 0, default=None)
+                if leader and leader["dense"] and leader["dense"] > 0:
+                    passage = local_llm.evidence_for([leader]).get("1", "")
+                    if local_llm.DEVANAGARI.search(passage) and not hindi_passages.multiline(
+                        passage
+                    ):
+                        focus = await local_llm.supporting_sentence(state["resolved"], passage)
+                        if focus:
+                            rows = [leader]
+                            cross_script = True
+                            state["trace"]["spans"][-1]["cross_script_sentence"] = leader["id"]
     evidence = local_llm.evidence_for(rows, balanced=state["tool"] != "search_documents")
+    if (
+        focus
+        and local_llm.quantity_statement(state["resolved"])
+        and not local_llm.count_values(focus)
+        and local_llm.count_values(evidence.get("1", ""))
+    ):
+        # A matching topic sentence may omit the count in a nearby sentence.
+        focus = None
     if state["comparison"] and {rows[int(i) - 1]["document_id"] for i in evidence} != set(
         state["comparison"]
     ):
@@ -249,6 +271,22 @@ async def generate(state):
         trace["regenerations"] += 1
 
     async def draft(evidence):
+        if retry and state["cross_script"] and state["focus"] and trace["style"] == "Hinglish":
+            # Re-express the selected Hindi sentence without a question to echo.
+            lines = state["focus"].strip().splitlines()
+            # Keep the full source for verification, omitting short display
+            # headings only when rendering a complete standalone sentence.
+            if (
+                len(lines) <= 3
+                and all(len(h.split()) <= 3 for h in lines[:-1])
+                and (len(lines[-1].split()) >= 5 and lines[-1].endswith("।"))
+            ):
+                lines = lines[-1:]
+            clause = " ".join(lines)
+            roman = hindi_passages.roman_sentence(clause)
+            if roman and len(roman) <= 500 and "?" not in roman:
+                return [local_llm.Claim(text=roman, source="1")]
+            return await local_llm.render_clause(state["resolved"], trace["style"], "1", clause)
         if (
             state["tool"] == "search_documents"
             and (state["cross_script"] or retry or hindi_passages.asks_why(state["resolved"]))

@@ -97,6 +97,38 @@ def roman_field(value):
     return " ".join(words) or None
 
 
+def roman_sentence(sentence):
+    """Keep a selected short Hindi sentence intact, including names and digits."""
+    vowels = dict(
+        zip("अआइईउऊएऐओऔ", ["a", "aa", "i", "ee", "u", "oo", "e", "ai", "o", "au"], strict=True)
+    )
+    marks = {"ं": "n", "ँ": "n", "।": "."}
+    result = []
+    parts = re.findall(r"[क-हािीुूेैोौ्]+|.", sentence)
+    for i, part in enumerate(parts):
+        following = parts[i + 1] if i + 1 < len(parts) else ""
+        if part[0] in _LETTERS:
+            rendered = roman_field(part)
+            if not rendered:
+                return None
+            text = rendered.lower()
+            if part[-1] in _LETTERS and (following in vowels or following in ("ं", "ँ")):
+                text += "a"
+            if part.endswith("े") and following == "ं":
+                text += "i"
+            result.append(text)
+        elif part in vowels or part in marks:
+            result.append(vowels.get(part) or marks[part])
+        elif part.isdecimal():
+            result.append(str(int(part)))
+        elif part.isascii():
+            result.append(part)
+        else:
+            return None
+    text = "".join(result).strip()
+    return text[:1].upper() + text[1:] if text else None
+
+
 def keys(text):
     result = set()
     for token in re.findall(r"[a-z]+|[\u0900-\u0963]+", text.casefold()):
