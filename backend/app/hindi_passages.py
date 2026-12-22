@@ -25,6 +25,77 @@ _GROUPS = {
 }
 _ROMAN = {c: key for key, letters in _GROUPS.items() for c in letters}
 
+_LETTERS = dict(
+    zip(
+        "कखगघचछजझटठडढणतथदधनपफबभमयरलवशषसह",
+        [
+            "k",
+            "kh",
+            "g",
+            "gh",
+            "ch",
+            "chh",
+            "j",
+            "jh",
+            "t",
+            "th",
+            "d",
+            "dh",
+            "n",
+            "t",
+            "th",
+            "d",
+            "dh",
+            "n",
+            "p",
+            "ph",
+            "b",
+            "bh",
+            "m",
+            "y",
+            "r",
+            "l",
+            "v",
+            "sh",
+            "sh",
+            "s",
+            "h",
+        ],
+        strict=True,
+    )
+)
+_VOWELS = dict(zip("ािीुूेैोौ्", ["a", "i", "i", "u", "u", "e", "ai", "o", "au", "_"], strict=True))
+
+
+def roman_field(value):
+    """Romanize simple Hindi fields. Decline unfamiliar marks or ambiguous clusters."""
+    words = []
+    for word in value.split():
+        syllables = []
+        for char in word:
+            if char in _LETTERS:
+                syllables.append((_LETTERS[char], None))
+            elif char in _VOWELS and syllables and syllables[-1][1] is None:
+                syllables[-1] = (syllables[-1][0], _VOWELS[char])
+            else:
+                return None
+        parts = []
+        for i, (letter, vowel) in enumerate(syllables):
+            if vowel is None:
+                # Drop the final schwa, and medial schwa before a stressed
+                # syllable when the preceding consonant carries a vowel.
+                final = i == len(syllables) - 1
+                medial = (
+                    not final
+                    and i > 0
+                    and syllables[i - 1][1] != "_"
+                    and syllables[i + 1][1] not in (None, "_")
+                )
+                vowel = "" if final or medial else "a"
+            parts.append(letter + ("" if vowel == "_" else vowel))
+        words.append("".join(parts).capitalize())
+    return " ".join(words) or None
+
 
 def keys(text):
     result = set()

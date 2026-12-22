@@ -227,7 +227,7 @@ def grounded_field(question, passage, claim):
         prefix, suffix = template.split("{}")
         if claim.startswith(prefix) and claim.endswith(suffix):
             rendered = claim[len(prefix) : -len(suffix)].strip()
-            if same_transcription(rendered, value):
+            if rendered == hindi.roman_field(value) and same_transcription(rendered, value):
                 return True
     return False
 
@@ -245,7 +245,10 @@ async def field_draft(language, source, kind, value):
         roman = result.get("roman")
         if not isinstance(roman, str) or not same_transcription(roman.strip(), value):
             return []
-        value = roman.strip()
+        # Consonant keys alone cannot detect a displaced vowel. Prefer a
+        # source-derived spelling when both readings agree on every consonant.
+        spelling = hindi.roman_field(value)
+        value = spelling if spelling and same_transcription(spelling, value) else roman.strip()
     return [Claim(text=FIELD_TEMPLATES[kind][language].format(value), source=source)]
 
 
@@ -534,9 +537,10 @@ async def verify(question, claims, evidence):
                 "an author signed after a dash, and definitions in matching tables. "
                 "A question in a worksheet is not proof of its answer. "
             )
-        display = (
-            {k: hindi.compact(v) for k, v in numbered.items()} if layout and hint else numbered
-        )
+        # Preserve the verbatim quote behind its ID. Indentation between lines
+        # of verse otherwise obscures the relationship between subject and verb.
+        compact = layout and (hint or ("\t" in passage and not hindi.is_table(passage)))
+        display = {k: hindi.compact(v) for k, v in numbered.items()} if compact else numbered
         data = dict(sentences=display or candidates, question=question, claim=claim.text)
         if hint:
             data["layout"] = hint

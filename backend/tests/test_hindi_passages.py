@@ -130,8 +130,30 @@ def test_structured_field_excludes_wrong_titles_and_extra_claims():
     valid = "The author is Naresh Kumar."
     assert local_llm.grounded_field(QUESTION, VERSE, valid)
     assert not local_llm.grounded_field("Who is the poet of Mumbai?", VERSE, valid)
-    for name in ("Kumar Naresh", "Naresh Kumar 22", "Naresh Kumar is ill", "Kumar"):
+    for name in ("Kumar Naresh", "Naresh Kumar 22", "Naresh Kumar is ill", "Kumar", "Narish Kumar"):
         assert not local_llm.grounded_field(QUESTION, VERSE, f"The author is {name}.")
+
+
+def test_simple_names_preserve_source_vowels(monkeypatch):
+    assert hp.roman_field("कमल कुमार") == "Kamal Kumar"
+    assert hp.roman_field("कविता") == "Kavita"
+    assert hp.roman_field("ऋषि") is None
+    complete = AsyncMock(return_value={"roman": "Narish Kumar"})
+    monkeypatch.setattr(local_llm, "complete", complete)
+    claims = asyncio.run(local_llm.field_draft("English", "1", "author", "नरेश कुमार"))
+    assert claims[0].text == "The author is Naresh Kumar."
+
+
+def test_indented_verse_keeps_raw_quote_id(monkeypatch):
+    passage = "सुबह\nफूल\n\tखिलते\nहैं।\nफिर रात होती है।"
+    complete = AsyncMock(
+        return_value={"quote_id": "1", "supported": True, "answers_question": True}
+    )
+    monkeypatch.setattr(local_llm, "complete", complete)
+    claim = local_llm.Claim(source="1", text="In the morning.")
+    verdict = asyncio.run(local_llm.verify("When do flowers bloom?", [claim], {"1": passage}))
+    assert complete.await_args.args[1]["sentences"]["1"] == "सुबह फूल खिलते हैं।"
+    assert verdict == "passed"
 
 
 @pytest.mark.parametrize("selection", ["0", "99", None, []])
