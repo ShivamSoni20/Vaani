@@ -1,0 +1,921 @@
+{
+  "synthetic": true,
+  "dataset": "regression",
+  "limitation": "AI-generated samples do not replace evaluation with real users.",
+  "started": "2026-12-23T01:22:22+05:30",
+  "finished": "2026-12-23T01:26:05+05:30",
+  "pages_sha256": "4f539faecbcf8ba7d16f60dfad22d5856454419c8e9910281c980898c1097a7a",
+  "questions_sha256": "8e152c4b3f1018a95d112e69ce9f35d9f6f7f826024952c3bb7de7dcf7281c2d",
+  "model": "qwen3:4b",
+  "bge_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "limits": {
+    "min_cosine": 0.5,
+    "max_rewrites": 0,
+    "max_regenerations": 1,
+    "retrieve_seconds": 180,
+    "model_seconds": 240,
+    "run_seconds": 360
+  },
+  "network": {
+    "events": {
+      "socket.connect": 2,
+      "socket.getaddrinfo": 1
+    },
+    "loopback_hosts": {
+      "127.0.0.1": 3
+    },
+    "httpx": {
+      "/api/tags": 1,
+      "/api/chat": 60
+    },
+    "blocked": 0
+  },
+  "metrics": {
+    "English": {
+      "n": 9,
+      "answerable": 6,
+      "unanswerable": 3,
+      "hits_at_5": 6,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mrr": 1.0,
+      "correct_citations": 6,
+      "answered": 6,
+      "correct_refusals": 3,
+      "mean_ms": 7087.812,
+      "median_ms": 6645.0,
+      "median_retrieval_ms": 437.29,
+      "language_passes": 9,
+      "non_refusals": 6,
+      "non_refusal_language_passes": 6,
+      "completeness_passes": 6,
+      "completeness_total": 6,
+      "completeness_method": "deterministic required-fact presence only"
+    },
+    "Hindi": {
+      "n": 9,
+      "answerable": 6,
+      "unanswerable": 3,
+      "hits_at_5": 6,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mrr": 1.0,
+      "correct_citations": 6,
+      "answered": 6,
+      "correct_refusals": 3,
+      "mean_ms": 8386.263,
+      "median_ms": 9136.243,
+      "median_retrieval_ms": 413.178,
+      "language_passes": 9,
+      "non_refusals": 6,
+      "non_refusal_language_passes": 6,
+      "completeness_passes": 6,
+      "completeness_total": 6,
+      "completeness_method": "deterministic required-fact presence only"
+    },
+    "Hinglish": {
+      "n": 9,
+      "answerable": 6,
+      "unanswerable": 3,
+      "hits_at_5": 6,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mrr": 1.0,
+      "correct_citations": 6,
+      "answered": 6,
+      "correct_refusals": 3,
+      "mean_ms": 7774.248,
+      "median_ms": 6457.221,
+      "median_retrieval_ms": 411.645,
+      "language_passes": 9,
+      "non_refusals": 6,
+      "non_refusal_language_passes": 6,
+      "completeness_passes": 6,
+      "completeness_total": 6,
+      "completeness_method": "deterministic required-fact presence only"
+    }
+  },
+  "rows": [
+    {
+      "case": "S01",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#1"
+      ],
+      "gold": "synthetic-library.pdf#1",
+      "top5": [
+        "synthetic-library.pdf#1",
+        "synthetic-library.pdf#2",
+        "synthetic-library.pdf#4",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 472.75,
+      "elapsed_ms": 6822.798,
+      "answer": "Students may borrow up to 6 printed books at a time."
+    },
+    {
+      "case": "S01",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#1"
+      ],
+      "gold": "synthetic-library.pdf#1",
+      "top5": [
+        "synthetic-library.pdf#1",
+        "synthetic-library.pdf#4",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 441.724,
+      "elapsed_ms": 9136.243,
+      "answer": "एक छात्र एक बार में ज़्यादा से ज़्यादा 6 छपी हुई किताबें उधार ले सकता है।"
+    },
+    {
+      "case": "S01",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#1"
+      ],
+      "gold": "synthetic-library.pdf#1",
+      "top5": [
+        "synthetic-library.pdf#1",
+        "synthetic-library.pdf#4",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 414.53,
+      "elapsed_ms": 6059.017,
+      "answer": "Student ek baar mein max 6 printed books borrow kar sakta hai"
+    },
+    {
+      "case": "S02",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#3"
+      ],
+      "gold": "synthetic-library.pdf#3",
+      "top5": [
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 398.332,
+      "elapsed_ms": 7727.19,
+      "answer": "एक स्टडी रूम रिज़र्वेशन की अवधि 90 मिनट होती है।"
+    },
+    {
+      "case": "S02",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#3"
+      ],
+      "gold": "synthetic-library.pdf#3",
+      "top5": [
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#2",
+        "synthetic-travel.pdf#4",
+        "synthetic-library.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 392.347,
+      "elapsed_ms": 6006.896,
+      "answer": "Study room ki ek booking 90 minat ke liye hoti hai"
+    },
+    {
+      "case": "S02",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#5"
+      ],
+      "gold": "synthetic-library.pdf#3",
+      "top5": [
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#2",
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#1",
+        "synthetic-travel.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 354.87,
+      "elapsed_ms": 5687.991,
+      "answer": "A study room reservation lasts 90 minutes."
+    },
+    {
+      "case": "S03",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-library.pdf#5"
+      ],
+      "gold": "synthetic-library.pdf#5",
+      "top5": [
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1",
+        "synthetic-library.pdf#4",
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 360.792,
+      "elapsed_ms": 12461.162,
+      "answer": "Laptop ko 5 PM tak wapas karna hai"
+    },
+    {
+      "case": "S03",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1"
+      ],
+      "gold": "synthetic-library.pdf#5",
+      "top5": [
+        "synthetic-library.pdf#5",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#2",
+        "synthetic-library.pdf#1",
+        "synthetic-library.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 329.464,
+      "elapsed_ms": 6283.589,
+      "answer": "Borrowed laptops must be returned to the media desk by 5 PM."
+    },
+    {
+      "case": "S03",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#5"
+      ],
+      "gold": "synthetic-library.pdf#5",
+      "top5": [
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-library.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 399.718,
+      "elapsed_ms": 8127.479,
+      "answer": "उधार लिया हुआ लैपटॉप को 5 PM तक लौटाना है"
+    },
+    {
+      "case": "S04",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#1"
+      ],
+      "gold": "synthetic-travel.pdf#2",
+      "top5": [
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#1",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 425.527,
+      "elapsed_ms": 6645.0,
+      "answer": "Employees must submit travel expense claims within 14 days after returning from a trip."
+    },
+    {
+      "case": "S04",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#5"
+      ],
+      "gold": "synthetic-travel.pdf#2",
+      "top5": [
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#5",
+        "synthetic-travel.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 404.143,
+      "elapsed_ms": 5942.32,
+      "answer": "14 दिन"
+    },
+    {
+      "case": "S04",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#1"
+      ],
+      "gold": "synthetic-travel.pdf#2",
+      "top5": [
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#1",
+        "synthetic-travel.pdf#4",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 429.996,
+      "elapsed_ms": 10137.533,
+      "answer": "Trip se lautne ke baad travel expense claim submit karne ki deadline 14 din ke andar hai"
+    },
+    {
+      "case": "S05",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#3"
+      ],
+      "gold": "synthetic-travel.pdf#3",
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 413.178,
+      "elapsed_ms": 9667.462,
+      "answer": "कंपनी एयरपोर्ट की टैक्सी यात्रा के लिए अधिकतम 800 रुपये का किराया वापस देती है।"
+    },
+    {
+      "case": "S05",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#3"
+      ],
+      "gold": "synthetic-travel.pdf#3",
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#1",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 418.198,
+      "elapsed_ms": 6457.221,
+      "answer": "Company max 800 rupaye per airport taxi ride reimburse karti hai."
+    },
+    {
+      "case": "S05",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#3"
+      ],
+      "gold": "synthetic-travel.pdf#3",
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#2",
+        "synthetic-library.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 426.635,
+      "elapsed_ms": 6452.931,
+      "answer": "The company reimburses up to 800 rupees per airport taxi ride."
+    },
+    {
+      "case": "S06",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#5"
+      ],
+      "gold": "synthetic-travel.pdf#5",
+      "top5": [
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#4",
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 411.645,
+      "elapsed_ms": 6008.393,
+      "answer": "48 ghante"
+    },
+    {
+      "case": "S06",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#3"
+      ],
+      "gold": "synthetic-travel.pdf#5",
+      "top5": [
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#1",
+        "synthetic-travel.pdf#4",
+        "synthetic-travel.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 437.29,
+      "elapsed_ms": 6829.083,
+      "answer": "Staff must cancel a hotel booking at least 48 hours before check-in to avoid a fee."
+    },
+    {
+      "case": "S06",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#3"
+      ],
+      "gold": "synthetic-travel.pdf#5",
+      "top5": [
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#1",
+        "synthetic-travel.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-travel.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 451.676,
+      "elapsed_ms": 9978.208,
+      "answer": "होटल बुकिंग को रद्द करने पर शुल्क न लगे तो कम से कम 48 घंटे पहले बताना होगा"
+    },
+    {
+      "case": "S07",
+      "language": "English",
+      "completeness_ok": null,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-library.pdf#4"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-library.pdf#4",
+        "synthetic-library.pdf#2",
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 591.738,
+      "elapsed_ms": 12098.243,
+      "answer": "I couldn't find that in your documents."
+    },
+    {
+      "case": "S07",
+      "language": "Hindi",
+      "completeness_ok": null,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "unsupported_number",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-library.pdf#4"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-library.pdf#4",
+        "synthetic-library.pdf#1",
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#5",
+        "synthetic-travel.pdf#5"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 461.909,
+      "elapsed_ms": 11488.227,
+      "answer": "आपके दस्तावेज़ों में यह जानकारी नहीं मिली।"
+    },
+    {
+      "case": "S07",
+      "language": "Hinglish",
+      "completeness_ok": null,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-library.pdf#4"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-library.pdf#4",
+        "synthetic-library.pdf#2",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1",
+        "synthetic-library.pdf#3"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 378.518,
+      "elapsed_ms": 12150.012,
+      "answer": "Aapke documents mein ye jaankari nahi mili."
+    },
+    {
+      "case": "S08",
+      "language": "Hindi",
+      "completeness_ok": null,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#5"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#5",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#3"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 450.284,
+      "elapsed_ms": 13048.545,
+      "answer": "आपके दस्तावेज़ों में यह जानकारी नहीं मिली।"
+    },
+    {
+      "case": "S08",
+      "language": "Hinglish",
+      "completeness_ok": null,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-travel.pdf#3"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#2",
+        "synthetic-travel.pdf#2"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 432.925,
+      "elapsed_ms": 10269.899,
+      "answer": "Aapke documents mein ye jaankari nahi mili."
+    },
+    {
+      "case": "S08",
+      "language": "English",
+      "completeness_ok": null,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#5"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#5",
+        "synthetic-library.pdf#2",
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 440.763,
+      "elapsed_ms": 12504.934,
+      "answer": "I couldn't find that in your documents."
+    },
+    {
+      "case": "S09",
+      "language": "Hinglish",
+      "completeness_ok": null,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#2",
+        "synthetic-library.pdf#5",
+        "synthetic-library.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 391.521,
+      "elapsed_ms": 418.101,
+      "answer": "Aapke documents mein ye jaankari nahi mili."
+    },
+    {
+      "case": "S09",
+      "language": "English",
+      "completeness_ok": null,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-library.pdf#3",
+        "synthetic-library.pdf#2",
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#3",
+        "synthetic-travel.pdf#4"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 443.407,
+      "elapsed_ms": 465.741,
+      "answer": "I couldn't find that in your documents."
+    },
+    {
+      "case": "S09",
+      "language": "Hindi",
+      "completeness_ok": null,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-travel.pdf#3",
+        "synthetic-library.pdf#3",
+        "synthetic-travel.pdf#2",
+        "synthetic-travel.pdf#4",
+        "synthetic-travel.pdf#5"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 337.458,
+      "elapsed_ms": 360.692,
+      "answer": "आपके दस्तावेज़ों में यह जानकारी नहीं मिली।"
+    }
+  ]
+}

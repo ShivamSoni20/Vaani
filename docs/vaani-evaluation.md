@@ -456,7 +456,7 @@ The frozen development run [final.json](../evals/fhml101/final.json) records pag
 - F08 English reached relevance verification on the correct page. The cause needs a fresh instrumented run.
 - F09 in all styles reached support verification. The signed byline is present on page 12. The recorded routing is correct. The exact rejected drafts were not retained.
 
-The four Hinglish language-check failures include refusals where the answer-language check can pass. The saved rows do not contain the four answer texts. Their individual failure categories require an instrumented replay. All findings are development-regression observations.
+All four Hinglish language-check failures were answered questions. The saved rows do not contain the four answer texts. Their individual failure categories require a replay. All findings are development-regression observations.
 
 ### Instrumented replay
 
@@ -480,3 +480,75 @@ The trace records the final verdict and evidence IDs. It does not retain
 model reasoning or distinguish an incorrect draft from an incorrect
 judgment. The replay uses a fresh temporary library and may have different
 chunk IDs. F09 page 12 contains the poem's signed byline.
+
+### Follow-up diagnosis on the synthetic regression questions
+
+The two diagnosis commits were `b94326c` and `c633337`. Later local probes
+inspected draft and verifier outputs without changing the user-facing trace.
+These observations explain the reproduced failures. The original run did
+not save its drafts.
+
+| Failure group | What the probe or source showed | Change |
+| --- | --- | --- |
+| F02 English | The draft added a claim about how the lesson was taught. The verifier selected the right stanza but rejected support. | On a cross-script retry, select a literal clause and render the requested fact. Verify the result against the original passage. |
+| F06 Hinglish | Both drafts repeated the question. The local echo check returned `off_topic` before the support call. | Render the selected Hindi clause without giving the Roman renderer the question to copy. |
+| F08 English | The verifier selected the line about singing the song. The next sentence credits the writer. | Sort multiline evidence by overlap with both question and claim before verification. Preserve the literal source text. |
+| F07 all styles | The answer is a filled word beside shuffled letter groups. Ordinary sentence verification rejected the structured value. | Check the requested field and exact answer frame against the solved example. |
+| F09 all styles | The second poem has its own title and a signed byline on page 12. All three questions were routed correctly. | Use a title match and a unique signature. Check the Hindi value directly or check the ordered Roman spelling by consonants. Keep the original gold. |
+
+Roman consonant matching alone missed a vowel error in the first
+[fact-scored attempt](../evals/fhml101/verified-facts.json). The revised
+check also requires the spelling produced from the source letters and
+vowel marks for a direct match. That spelling is approximate. Unrecognized
+forms go through ordinary verification. No question IDs or gold facts
+enter the runtime decision path. For indented verse, the verifier sees
+normalized whitespace while the selected ID still points to the literal
+passage.
+
+### Hinglish and required facts on synthetic regression questions
+
+The [pre-rendering rerun](../evals/fhml101/completeness-run.json) reproduced
+the same four language flags as the 8/12 run. These are the rerun's exact
+strings. None used English units, English sentence structure or Devanagari.
+
+| Question | Visible answer | Reason for the flag |
+| --- | --- | --- |
+| F01 | `aakash` | A single Roman noun |
+| F02 | `dya sikhaya` | A Roman Hindi verb phrase outside the marker list |
+| F04 | `3` | Only a digit |
+| F08 | `bankim chandra chattopadhyay` | Only a name |
+
+The renderer puts short, verified fragments from Hindi sources in a
+Roman Hindi sentence. Numeric units are still localized after verification.
+The existing evaluator checks script and a limited list of markers. It
+cannot establish conversational fluency. A correctly styled refusal also
+passes, so report the score on answered questions separately.
+
+[Fact checks](../backend/app/completeness.py) require all reference groups
+in the visible answer, independently of page citations. Refused answerable
+questions fail. Unsupported questions are excluded. The checks normalize
+digits and accept specified spelling variants. F05 needs rhythm and beauty.
+F06 needs both the action and the use of the mouth. H07 asks which building,
+so an early rule that also required a floor was corrected. Names require
+the surname. These are deterministic presence checks. They can miss valid
+paraphrases and cannot detect every contradiction, extra claim or wrong
+relationship. No model judged this metric.
+
+### Synthetic development attempts
+
+These files record intermediate experiments. The legacy `--held-out`
+switch selects the garden/college input files. Since that set was already
+used in development, its three new intermediate JSON files have the
+dataset label corrected to `garden-college-regression`. Rows and counts
+were preserved. The revised runner emits the regression label directly.
+
+| Attempt | Library/travel citations | Garden/college citations | Hindi PDF citations | What changed |
+| --- | ---: | ---: | ---: | --- |
+| `quality-27`, `quality-36`, `fhml101/quality` | 16/18 | 25/27 | 21/27 | A strict style gate rejected otherwise useful answers. Removed it. |
+| `final-27`, `final-36`, `fhml101/completeness-run` | 18/18 | 27/27 | 24/27 | Kept the script and copied-prose checks. Captured the four fragments above. |
+| `review-27`, `review-36` | 18/18 | 27/27 | Interrupted | Added the short-fragment renderer. |
+| `fhml101/verified-facts` | — | — | 26/27 | F02 English was refused. F09 passed citation checks but the two Roman spellings failed the name check. |
+
+All completed attempts in this table correctly refused 9/9 unsupported
+questions per set. Early fact counts used a draft rubric. Only the
+subsequent runs below use the final rubric and source spelling checks.
