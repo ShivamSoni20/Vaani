@@ -1,0 +1,1501 @@
+[
+  {
+    "case": "F02",
+    "language": "English",
+    "gold": {
+      "document": "fhml101.pdf",
+      "page": 2,
+      "section": "मातृभूमि · गौतम"
+    },
+    "hits": [
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:700",
+        "bm25": 2.6512552654138766,
+        "dense": 0.41785516857766297,
+        "rerank": null,
+        "rrf": 0.625,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:3:0",
+        "bm25": null,
+        "dense": 0.4783470936977542,
+        "rerank": null,
+        "rrf": 0.5,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:0",
+        "bm25": null,
+        "dense": 0.4681741290514669,
+        "rerank": null,
+        "rrf": 0.3333333333333333,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:2:0",
+        "bm25": null,
+        "dense": 0.4664354634164758,
+        "rerank": null,
+        "rrf": 0.25,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:11:0",
+        "bm25": null,
+        "dense": 0.44295843460838447,
+        "rerank": null,
+        "rrf": 0.2,
+        "eligible": false
+      }
+    ],
+    "trace": {
+      "run_id": "2b5ea884969d4a42a77738c13408d027",
+      "rewrites": 0,
+      "regenerations": 1,
+      "spans": [
+        {
+          "node": "router",
+          "span_id": "1df08aa245444563",
+          "status": "ok",
+          "elapsed_ms": 0.743
+        },
+        {
+          "node": "retrieve",
+          "span_id": "08b29ad4fd834741",
+          "status": "ok",
+          "tool": "search_documents",
+          "hits": [
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:700",
+              "bm25": 2.6512552654138766,
+              "dense": 0.41785516857766297,
+              "rerank": null,
+              "rrf": 0.625,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:3:0",
+              "bm25": null,
+              "dense": 0.4783470936977542,
+              "rerank": null,
+              "rrf": 0.5,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:0",
+              "bm25": null,
+              "dense": 0.4681741290514669,
+              "rerank": null,
+              "rrf": 0.3333333333333333,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:2:0",
+              "bm25": null,
+              "dense": 0.4664354634164758,
+              "rerank": null,
+              "rrf": 0.25,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:11:0",
+              "bm25": null,
+              "dense": 0.44295843460838447,
+              "rerank": null,
+              "rrf": 0.2,
+              "eligible": false
+            }
+          ],
+          "elapsed_ms": 814.381
+        },
+        {
+          "node": "grade",
+          "span_id": "d7cc78fe1ae14e7e",
+          "status": "ok",
+          "roman_match": "91a88e4bfe0b462188561cdb718580c7:2:0",
+          "evidence_ids": [
+            "91a88e4bfe0b462188561cdb718580c7:2:0"
+          ],
+          "elapsed_ms": 6.017
+        },
+        {
+          "node": "generate",
+          "span_id": "02da6c030bdf4978",
+          "status": "ok",
+          "elapsed_ms": 26485.925
+        },
+        {
+          "node": "verify",
+          "span_id": "9235e8d51c95442a",
+          "status": "ok",
+          "verification": "unsupported",
+          "elapsed_ms": 3272.027
+        },
+        {
+          "node": "generate",
+          "span_id": "eea41053d4d341af",
+          "status": "ok",
+          "elapsed_ms": 4803.6
+        },
+        {
+          "node": "verify",
+          "span_id": "080f794908a741a1",
+          "status": "ok",
+          "verification": "unsupported",
+          "elapsed_ms": 2659.983
+        },
+        {
+          "node": "refuse",
+          "span_id": "e07662e111a648da",
+          "status": "ok",
+          "elapsed_ms": 0.102
+        },
+        {
+          "node": "memory_update",
+          "span_id": "cabe955d3f6b40fa",
+          "status": "ok",
+          "elapsed_ms": 0.085
+        }
+      ],
+      "verification": "unsupported",
+      "outcome": "refused",
+      "style": "English",
+      "intent": "question",
+      "elapsed_ms": 38107.968
+    },
+    "answer": "I couldn't find that in your documents."
+  },
+  {
+    "case": "F06",
+    "language": "Hinglish",
+    "gold": {
+      "document": "fhml101.pdf",
+      "page": 8,
+      "section": "वंशी-से"
+    },
+    "hits": [
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:1:0",
+        "bm25": null,
+        "dense": 0.381578525096876,
+        "rerank": null,
+        "rrf": 0.5,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:0",
+        "bm25": null,
+        "dense": 0.3799400343337057,
+        "rerank": null,
+        "rrf": 0.3333333333333333,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:700",
+        "bm25": null,
+        "dense": 0.37467964991999025,
+        "rerank": null,
+        "rrf": 0.25,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:4:0",
+        "bm25": null,
+        "dense": 0.3536066753737101,
+        "rerank": null,
+        "rrf": 0.2,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:700",
+        "bm25": null,
+        "dense": 0.35044715638691554,
+        "rerank": null,
+        "rrf": 0.16666666666666666,
+        "eligible": false
+      }
+    ],
+    "trace": {
+      "run_id": "c87ae666c53941b9ab3089e69b648bf9",
+      "rewrites": 0,
+      "regenerations": 1,
+      "spans": [
+        {
+          "node": "router",
+          "span_id": "af06851d7a2b40ea",
+          "status": "ok",
+          "elapsed_ms": 0.147
+        },
+        {
+          "node": "retrieve",
+          "span_id": "6e37da7ed8204548",
+          "status": "ok",
+          "tool": "search_documents",
+          "hits": [
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:1:0",
+              "bm25": null,
+              "dense": 0.381578525096876,
+              "rerank": null,
+              "rrf": 0.5,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:0",
+              "bm25": null,
+              "dense": 0.3799400343337057,
+              "rerank": null,
+              "rrf": 0.3333333333333333,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:700",
+              "bm25": null,
+              "dense": 0.37467964991999025,
+              "rerank": null,
+              "rrf": 0.25,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:4:0",
+              "bm25": null,
+              "dense": 0.3536066753737101,
+              "rerank": null,
+              "rrf": 0.2,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:700",
+              "bm25": null,
+              "dense": 0.35044715638691554,
+              "rerank": null,
+              "rrf": 0.16666666666666666,
+              "eligible": false
+            }
+          ],
+          "elapsed_ms": 802.004
+        },
+        {
+          "node": "grade",
+          "span_id": "90ca0a5488ba47e4",
+          "status": "ok",
+          "roman_match": "91a88e4bfe0b462188561cdb718580c7:8:0",
+          "evidence_ids": [
+            "91a88e4bfe0b462188561cdb718580c7:8:0"
+          ],
+          "elapsed_ms": 3.51
+        },
+        {
+          "node": "generate",
+          "span_id": "444793a4e5e94629",
+          "status": "ok",
+          "elapsed_ms": 5343.424
+        },
+        {
+          "node": "verify",
+          "span_id": "09044983580a4c53",
+          "status": "ok",
+          "verification": "off_topic",
+          "elapsed_ms": 0.098
+        },
+        {
+          "node": "generate",
+          "span_id": "43b890b7e1ec44a9",
+          "status": "ok",
+          "elapsed_ms": 4582.617
+        },
+        {
+          "node": "verify",
+          "span_id": "ed6d28c3d5b14402",
+          "status": "ok",
+          "verification": "off_topic",
+          "elapsed_ms": 0.136
+        },
+        {
+          "node": "refuse",
+          "span_id": "884663c0326b41e3",
+          "status": "ok",
+          "elapsed_ms": 0.095
+        },
+        {
+          "node": "memory_update",
+          "span_id": "b3b15fd305d0473b",
+          "status": "ok",
+          "elapsed_ms": 0.075
+        }
+      ],
+      "verification": "off_topic",
+      "outcome": "refused",
+      "style": "Hinglish",
+      "intent": "question",
+      "elapsed_ms": 10759.709
+    },
+    "answer": "Aapke documents mein ye jaankari nahi mili."
+  },
+  {
+    "case": "F07",
+    "language": "English",
+    "gold": {
+      "document": "fhml101.pdf",
+      "page": 9,
+      "section": "आज की पहेली"
+    },
+    "hits": [
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:700",
+        "bm25": 2.6512552654138766,
+        "dense": 0.32496975653101684,
+        "rerank": null,
+        "rrf": 0.5526315789473684,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:9:0",
+        "bm25": null,
+        "dense": 0.578879625078444,
+        "rerank": null,
+        "rrf": 0.5,
+        "eligible": true
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:4:0",
+        "bm25": null,
+        "dense": 0.4421081975089912,
+        "rerank": null,
+        "rrf": 0.3333333333333333,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:700",
+        "bm25": null,
+        "dense": 0.41724551148673644,
+        "rerank": null,
+        "rrf": 0.25,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:6:700",
+        "bm25": null,
+        "dense": 0.4138672738920404,
+        "rerank": null,
+        "rrf": 0.2,
+        "eligible": false
+      }
+    ],
+    "trace": {
+      "run_id": "c4f9285429614e6cb0c3a84be12024d3",
+      "rewrites": 0,
+      "regenerations": 1,
+      "spans": [
+        {
+          "node": "router",
+          "span_id": "5c5edc50c9624f72",
+          "status": "ok",
+          "elapsed_ms": 0.158
+        },
+        {
+          "node": "retrieve",
+          "span_id": "d786b075b5574ba1",
+          "status": "ok",
+          "tool": "search_documents",
+          "hits": [
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:700",
+              "bm25": 2.6512552654138766,
+              "dense": 0.32496975653101684,
+              "rerank": null,
+              "rrf": 0.5526315789473684,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:9:0",
+              "bm25": null,
+              "dense": 0.578879625078444,
+              "rerank": null,
+              "rrf": 0.5,
+              "eligible": true
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:4:0",
+              "bm25": null,
+              "dense": 0.4421081975089912,
+              "rerank": null,
+              "rrf": 0.3333333333333333,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:700",
+              "bm25": null,
+              "dense": 0.41724551148673644,
+              "rerank": null,
+              "rrf": 0.25,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:6:700",
+              "bm25": null,
+              "dense": 0.4138672738920404,
+              "rerank": null,
+              "rrf": 0.2,
+              "eligible": false
+            }
+          ],
+          "elapsed_ms": 847.006
+        },
+        {
+          "node": "grade",
+          "span_id": "fd6589d1a5454cd3",
+          "status": "ok",
+          "evidence_ids": [
+            "91a88e4bfe0b462188561cdb718580c7:9:0"
+          ],
+          "elapsed_ms": 0.19
+        },
+        {
+          "node": "generate",
+          "span_id": "79d2043c54f44fca",
+          "status": "ok",
+          "elapsed_ms": 4251.256
+        },
+        {
+          "node": "verify",
+          "span_id": "c3b26eaf87f24e44",
+          "status": "ok",
+          "verification": "unsupported",
+          "elapsed_ms": 3296.872
+        },
+        {
+          "node": "generate",
+          "span_id": "aba12177594e4414",
+          "status": "ok",
+          "elapsed_ms": 2615.801
+        },
+        {
+          "node": "verify",
+          "span_id": "92eff8c38d2449af",
+          "status": "ok",
+          "verification": "unsupported",
+          "elapsed_ms": 3103.766
+        },
+        {
+          "node": "refuse",
+          "span_id": "2d405387b986462d",
+          "status": "ok",
+          "elapsed_ms": 0.089
+        },
+        {
+          "node": "memory_update",
+          "span_id": "b8a02f1bc2c44fc9",
+          "status": "ok",
+          "elapsed_ms": 0.078
+        }
+      ],
+      "verification": "unsupported",
+      "outcome": "refused",
+      "style": "English",
+      "intent": "question",
+      "elapsed_ms": 14137.11
+    },
+    "answer": "I couldn't find that in your documents."
+  },
+  {
+    "case": "F07",
+    "language": "Hindi",
+    "gold": {
+      "document": "fhml101.pdf",
+      "page": 9,
+      "section": "आज की पहेली"
+    },
+    "hits": [
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:9:0",
+        "bm25": 12.50446735092587,
+        "dense": 0.6642912614962878,
+        "rerank": null,
+        "rrf": 1.0,
+        "eligible": true
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:3:0",
+        "bm25": 8.147912954962438,
+        "dense": 0.42844422383340736,
+        "rerank": null,
+        "rrf": 0.5333333333333333,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:0",
+        "bm25": 7.791484560313899,
+        "dense": 0.44530258407354123,
+        "rerank": null,
+        "rrf": 0.5,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:4:0",
+        "bm25": 2.28249758323017,
+        "dense": 0.46551765964488423,
+        "rerank": null,
+        "rrf": 0.41666666666666663,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:0",
+        "bm25": 4.3800323484932555,
+        "dense": 0.3872274014296493,
+        "rerank": null,
+        "rrf": 0.2833333333333333,
+        "eligible": false
+      }
+    ],
+    "trace": {
+      "run_id": "656c370887874097bfa31f45bcfb55c7",
+      "rewrites": 0,
+      "regenerations": 1,
+      "spans": [
+        {
+          "node": "router",
+          "span_id": "7238c59bf31b4f59",
+          "status": "ok",
+          "elapsed_ms": 0.158
+        },
+        {
+          "node": "retrieve",
+          "span_id": "d59ae477f8e34f23",
+          "status": "ok",
+          "tool": "search_documents",
+          "hits": [
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:9:0",
+              "bm25": 12.50446735092587,
+              "dense": 0.6642912614962878,
+              "rerank": null,
+              "rrf": 1.0,
+              "eligible": true
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:3:0",
+              "bm25": 8.147912954962438,
+              "dense": 0.42844422383340736,
+              "rerank": null,
+              "rrf": 0.5333333333333333,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:0",
+              "bm25": 7.791484560313899,
+              "dense": 0.44530258407354123,
+              "rerank": null,
+              "rrf": 0.5,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:4:0",
+              "bm25": 2.28249758323017,
+              "dense": 0.46551765964488423,
+              "rerank": null,
+              "rrf": 0.41666666666666663,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:0",
+              "bm25": 4.3800323484932555,
+              "dense": 0.3872274014296493,
+              "rerank": null,
+              "rrf": 0.2833333333333333,
+              "eligible": false
+            }
+          ],
+          "elapsed_ms": 1305.986
+        },
+        {
+          "node": "grade",
+          "span_id": "4dce1582c2b54a8d",
+          "status": "ok",
+          "evidence_ids": [
+            "91a88e4bfe0b462188561cdb718580c7:9:0"
+          ],
+          "elapsed_ms": 0.13
+        },
+        {
+          "node": "generate",
+          "span_id": "0189ffc9d2b543b7",
+          "status": "ok",
+          "elapsed_ms": 6431.6
+        },
+        {
+          "node": "verify",
+          "span_id": "6613fb752a4a48c6",
+          "status": "ok",
+          "verification": "off_topic",
+          "elapsed_ms": 0.683
+        },
+        {
+          "node": "generate",
+          "span_id": "7958c00806be4a32",
+          "status": "ok",
+          "elapsed_ms": 0.543
+        },
+        {
+          "node": "verify",
+          "span_id": "5e14822dde804523",
+          "status": "ok",
+          "verification": "unsupported",
+          "elapsed_ms": 3104.393
+        },
+        {
+          "node": "refuse",
+          "span_id": "da709ea74e9c4b0e",
+          "status": "ok",
+          "elapsed_ms": 0.092
+        },
+        {
+          "node": "memory_update",
+          "span_id": "3efb23a8d0bd45a3",
+          "status": "ok",
+          "elapsed_ms": 0.079
+        }
+      ],
+      "verification": "unsupported",
+      "outcome": "refused",
+      "style": "Hindi",
+      "intent": "question",
+      "elapsed_ms": 10875.569
+    },
+    "answer": "आपके दस्तावेज़ों में यह जानकारी नहीं मिली।"
+  },
+  {
+    "case": "F07",
+    "language": "Hinglish",
+    "gold": {
+      "document": "fhml101.pdf",
+      "page": 9,
+      "section": "आज की पहेली"
+    },
+    "hits": [
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:9:0",
+        "bm25": null,
+        "dense": 0.5017407158621501,
+        "rerank": null,
+        "rrf": 0.5,
+        "eligible": true
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:700",
+        "bm25": null,
+        "dense": 0.46563440896493613,
+        "rerank": null,
+        "rrf": 0.3333333333333333,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:5:0",
+        "bm25": null,
+        "dense": 0.44836365752711554,
+        "rerank": null,
+        "rrf": 0.25,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:6:700",
+        "bm25": null,
+        "dense": 0.44672965485108607,
+        "rerank": null,
+        "rrf": 0.2,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:6:0",
+        "bm25": null,
+        "dense": 0.44049396870789753,
+        "rerank": null,
+        "rrf": 0.16666666666666666,
+        "eligible": false
+      }
+    ],
+    "trace": {
+      "run_id": "d378709bb0114708a8ba15fef47174f1",
+      "rewrites": 0,
+      "regenerations": 1,
+      "spans": [
+        {
+          "node": "router",
+          "span_id": "3f29cf48fb664f72",
+          "status": "ok",
+          "elapsed_ms": 0.694
+        },
+        {
+          "node": "retrieve",
+          "span_id": "6073fb50e9ba43ce",
+          "status": "ok",
+          "tool": "search_documents",
+          "hits": [
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:9:0",
+              "bm25": null,
+              "dense": 0.5017407158621501,
+              "rerank": null,
+              "rrf": 0.5,
+              "eligible": true
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:700",
+              "bm25": null,
+              "dense": 0.46563440896493613,
+              "rerank": null,
+              "rrf": 0.3333333333333333,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:5:0",
+              "bm25": null,
+              "dense": 0.44836365752711554,
+              "rerank": null,
+              "rrf": 0.25,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:6:700",
+              "bm25": null,
+              "dense": 0.44672965485108607,
+              "rerank": null,
+              "rrf": 0.2,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:6:0",
+              "bm25": null,
+              "dense": 0.44049396870789753,
+              "rerank": null,
+              "rrf": 0.16666666666666666,
+              "eligible": false
+            }
+          ],
+          "elapsed_ms": 1257.717
+        },
+        {
+          "node": "grade",
+          "span_id": "3983bc8da9334ba9",
+          "status": "ok",
+          "evidence_ids": [
+            "91a88e4bfe0b462188561cdb718580c7:9:0"
+          ],
+          "elapsed_ms": 0.202
+        },
+        {
+          "node": "generate",
+          "span_id": "d41542d352634b9d",
+          "status": "ok",
+          "elapsed_ms": 4236.509
+        },
+        {
+          "node": "verify",
+          "span_id": "1551b9cd91b04aee",
+          "status": "ok",
+          "verification": "off_topic",
+          "elapsed_ms": 0.612
+        },
+        {
+          "node": "generate",
+          "span_id": "940264f5cd3342d6",
+          "status": "ok",
+          "elapsed_ms": 2573.52
+        },
+        {
+          "node": "verify",
+          "span_id": "b48b706d16c6424f",
+          "status": "ok",
+          "verification": "unsupported",
+          "elapsed_ms": 3305.719
+        },
+        {
+          "node": "refuse",
+          "span_id": "a9ff3aaf100743b2",
+          "status": "ok",
+          "elapsed_ms": 0.087
+        },
+        {
+          "node": "memory_update",
+          "span_id": "ba36a9ce4731461f",
+          "status": "ok",
+          "elapsed_ms": 0.042
+        }
+      ],
+      "verification": "unsupported",
+      "outcome": "refused",
+      "style": "Hinglish",
+      "intent": "question",
+      "elapsed_ms": 11398.134
+    },
+    "answer": "Aapke documents mein ye jaankari nahi mili."
+  },
+  {
+    "case": "F08",
+    "language": "English",
+    "gold": {
+      "document": "fhml101.pdf",
+      "page": 10,
+      "section": "झरोखे से"
+    },
+    "hits": [
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:0",
+        "bm25": null,
+        "dense": 0.4702345264081572,
+        "rerank": null,
+        "rrf": 0.5,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:11:0",
+        "bm25": null,
+        "dense": 0.34429239851231597,
+        "rerank": null,
+        "rrf": 0.3333333333333333,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:3:0",
+        "bm25": null,
+        "dense": 0.33612694392969467,
+        "rerank": null,
+        "rrf": 0.25,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:700",
+        "bm25": null,
+        "dense": 0.32821849158118177,
+        "rerank": null,
+        "rrf": 0.2,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:12:0",
+        "bm25": null,
+        "dense": 0.2877004941889587,
+        "rerank": null,
+        "rrf": 0.16666666666666666,
+        "eligible": false
+      }
+    ],
+    "trace": {
+      "run_id": "59bc9d736e314f14b7b298a81d0345d0",
+      "rewrites": 0,
+      "regenerations": 1,
+      "spans": [
+        {
+          "node": "router",
+          "span_id": "1ff52e935a7e4aad",
+          "status": "ok",
+          "elapsed_ms": 0.148
+        },
+        {
+          "node": "retrieve",
+          "span_id": "ce40bf445075498a",
+          "status": "ok",
+          "tool": "search_documents",
+          "hits": [
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:0",
+              "bm25": null,
+              "dense": 0.4702345264081572,
+              "rerank": null,
+              "rrf": 0.5,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:11:0",
+              "bm25": null,
+              "dense": 0.34429239851231597,
+              "rerank": null,
+              "rrf": 0.3333333333333333,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:3:0",
+              "bm25": null,
+              "dense": 0.33612694392969467,
+              "rerank": null,
+              "rrf": 0.25,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:700",
+              "bm25": null,
+              "dense": 0.32821849158118177,
+              "rerank": null,
+              "rrf": 0.2,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:12:0",
+              "bm25": null,
+              "dense": 0.2877004941889587,
+              "rerank": null,
+              "rrf": 0.16666666666666666,
+              "eligible": false
+            }
+          ],
+          "elapsed_ms": 1107.167
+        },
+        {
+          "node": "grade",
+          "span_id": "db4f538b214b4c56",
+          "status": "ok",
+          "sentence_dense": 0.5050561788628647,
+          "evidence_ids": [
+            "91a88e4bfe0b462188561cdb718580c7:10:0"
+          ],
+          "elapsed_ms": 12507.787
+        },
+        {
+          "node": "generate",
+          "span_id": "c7b9df182bb849e1",
+          "status": "ok",
+          "elapsed_ms": 5623.398
+        },
+        {
+          "node": "verify",
+          "span_id": "a306e2d22e4e480e",
+          "status": "ok",
+          "verification": "off_topic",
+          "elapsed_ms": 3814.979
+        },
+        {
+          "node": "generate",
+          "span_id": "c4a9af2a74fe44d0",
+          "status": "ok",
+          "elapsed_ms": 3929.247
+        },
+        {
+          "node": "verify",
+          "span_id": "b6157640bc8b46e1",
+          "status": "ok",
+          "verification": "off_topic",
+          "elapsed_ms": 3106.477
+        },
+        {
+          "node": "refuse",
+          "span_id": "a325b87deaae4adc",
+          "status": "ok",
+          "elapsed_ms": 0.096
+        },
+        {
+          "node": "memory_update",
+          "span_id": "5698367a4baf44f4",
+          "status": "ok",
+          "elapsed_ms": 0.104
+        }
+      ],
+      "verification": "off_topic",
+      "outcome": "refused",
+      "style": "English",
+      "intent": "question",
+      "elapsed_ms": 30119.359
+    },
+    "answer": "I couldn't find that in your documents."
+  },
+  {
+    "case": "F09",
+    "language": "English",
+    "gold": {
+      "document": "fhml101.pdf",
+      "page": 12,
+      "section": "पुष्प की अभिलाषा"
+    },
+    "hits": [
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:12:0",
+        "bm25": null,
+        "dense": 0.4368552944464511,
+        "rerank": null,
+        "rrf": 0.5,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:3:0",
+        "bm25": null,
+        "dense": 0.386448498006436,
+        "rerank": null,
+        "rrf": 0.3333333333333333,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:5:0",
+        "bm25": null,
+        "dense": 0.35510417646180364,
+        "rerank": null,
+        "rrf": 0.25,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:4:700",
+        "bm25": null,
+        "dense": 0.34244063701247107,
+        "rerank": null,
+        "rrf": 0.2,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:0",
+        "bm25": null,
+        "dense": 0.33150859353141704,
+        "rerank": null,
+        "rrf": 0.16666666666666666,
+        "eligible": false
+      }
+    ],
+    "trace": {
+      "run_id": "eb8ad634df7c40e98dd92a6d6c6dfbd4",
+      "rewrites": 0,
+      "regenerations": 1,
+      "spans": [
+        {
+          "node": "router",
+          "span_id": "5f2b63089cfd4c46",
+          "status": "ok",
+          "elapsed_ms": 0.189
+        },
+        {
+          "node": "retrieve",
+          "span_id": "ec400ee21faa440a",
+          "status": "ok",
+          "tool": "search_documents",
+          "hits": [
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:12:0",
+              "bm25": null,
+              "dense": 0.4368552944464511,
+              "rerank": null,
+              "rrf": 0.5,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:3:0",
+              "bm25": null,
+              "dense": 0.386448498006436,
+              "rerank": null,
+              "rrf": 0.3333333333333333,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:5:0",
+              "bm25": null,
+              "dense": 0.35510417646180364,
+              "rerank": null,
+              "rrf": 0.25,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:4:700",
+              "bm25": null,
+              "dense": 0.34244063701247107,
+              "rerank": null,
+              "rrf": 0.2,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:0",
+              "bm25": null,
+              "dense": 0.33150859353141704,
+              "rerank": null,
+              "rrf": 0.16666666666666666,
+              "eligible": false
+            }
+          ],
+          "elapsed_ms": 1030.48
+        },
+        {
+          "node": "grade",
+          "span_id": "aa368011b9b6488c",
+          "status": "ok",
+          "roman_match": "91a88e4bfe0b462188561cdb718580c7:12:0",
+          "evidence_ids": [
+            "91a88e4bfe0b462188561cdb718580c7:12:0"
+          ],
+          "elapsed_ms": 6.305
+        },
+        {
+          "node": "generate",
+          "span_id": "07b1d476f02f4983",
+          "status": "ok",
+          "elapsed_ms": 5931.353
+        },
+        {
+          "node": "verify",
+          "span_id": "d043c4be213340e3",
+          "status": "ok",
+          "verification": "unsupported",
+          "elapsed_ms": 3916.523
+        },
+        {
+          "node": "generate",
+          "span_id": "52e981db5a3d4e7a",
+          "status": "ok",
+          "elapsed_ms": 3165.995
+        },
+        {
+          "node": "verify",
+          "span_id": "bb0da9c454d14105",
+          "status": "ok",
+          "verification": "unsupported",
+          "elapsed_ms": 3110.36
+        },
+        {
+          "node": "refuse",
+          "span_id": "af7eba0e86784f38",
+          "status": "ok",
+          "elapsed_ms": 0.106
+        },
+        {
+          "node": "memory_update",
+          "span_id": "9b40a06ce431425a",
+          "status": "ok",
+          "elapsed_ms": 0.087
+        }
+      ],
+      "verification": "unsupported",
+      "outcome": "refused",
+      "style": "English",
+      "intent": "question",
+      "elapsed_ms": 17189.149
+    },
+    "answer": "I couldn't find that in your documents."
+  },
+  {
+    "case": "F09",
+    "language": "Hindi",
+    "gold": {
+      "document": "fhml101.pdf",
+      "page": 12,
+      "section": "पुष्प की अभिलाषा"
+    },
+    "hits": [
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:12:0",
+        "bm25": 3.3562182242101155,
+        "dense": 0.5415139130959468,
+        "rerank": null,
+        "rrf": 0.7,
+        "eligible": true
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:3:0",
+        "bm25": 4.725409761146274,
+        "dense": 0.42307845009296396,
+        "rerank": null,
+        "rrf": 0.6666666666666666,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:11:0",
+        "bm25": 6.089805820968233,
+        "dense": 0.31815516470050015,
+        "rerank": null,
+        "rrf": 0.5833333333333334,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:5:0",
+        "bm25": 4.073852868341241,
+        "dense": 0.3937459424417814,
+        "rerank": null,
+        "rrf": 0.45,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:700",
+        "bm25": 0.6086557536078678,
+        "dense": 0.39795059410309064,
+        "rerank": null,
+        "rrf": 0.31666666666666665,
+        "eligible": false
+      }
+    ],
+    "trace": {
+      "run_id": "0562e4142e324d35bc7b25f0b09a06d4",
+      "rewrites": 0,
+      "regenerations": 1,
+      "spans": [
+        {
+          "node": "router",
+          "span_id": "912c98156b454a81",
+          "status": "ok",
+          "elapsed_ms": 0.127
+        },
+        {
+          "node": "retrieve",
+          "span_id": "ed6dd01bd44b41da",
+          "status": "ok",
+          "tool": "search_documents",
+          "hits": [
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:12:0",
+              "bm25": 3.3562182242101155,
+              "dense": 0.5415139130959468,
+              "rerank": null,
+              "rrf": 0.7,
+              "eligible": true
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:3:0",
+              "bm25": 4.725409761146274,
+              "dense": 0.42307845009296396,
+              "rerank": null,
+              "rrf": 0.6666666666666666,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:11:0",
+              "bm25": 6.089805820968233,
+              "dense": 0.31815516470050015,
+              "rerank": null,
+              "rrf": 0.5833333333333334,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:5:0",
+              "bm25": 4.073852868341241,
+              "dense": 0.3937459424417814,
+              "rerank": null,
+              "rrf": 0.45,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:10:700",
+              "bm25": 0.6086557536078678,
+              "dense": 0.39795059410309064,
+              "rerank": null,
+              "rrf": 0.31666666666666665,
+              "eligible": false
+            }
+          ],
+          "elapsed_ms": 1266.045
+        },
+        {
+          "node": "grade",
+          "span_id": "145690bb546647db",
+          "status": "ok",
+          "evidence_ids": [
+            "91a88e4bfe0b462188561cdb718580c7:12:0"
+          ],
+          "elapsed_ms": 0.329
+        },
+        {
+          "node": "generate",
+          "span_id": "83fe88e4d8224fe1",
+          "status": "ok",
+          "elapsed_ms": 4564.95
+        },
+        {
+          "node": "verify",
+          "span_id": "98da6b763b6845e1",
+          "status": "ok",
+          "verification": "unsupported",
+          "elapsed_ms": 3115.701
+        },
+        {
+          "node": "generate",
+          "span_id": "068d2f23f28f43cf",
+          "status": "ok",
+          "elapsed_ms": 0.411
+        },
+        {
+          "node": "verify",
+          "span_id": "8578c5efbecb43e2",
+          "status": "ok",
+          "verification": "unsupported",
+          "elapsed_ms": 2970.805
+        },
+        {
+          "node": "refuse",
+          "span_id": "d7742169fa674225",
+          "status": "ok",
+          "elapsed_ms": 0.088
+        },
+        {
+          "node": "memory_update",
+          "span_id": "13e626e3acea4d97",
+          "status": "ok",
+          "elapsed_ms": 0.088
+        }
+      ],
+      "verification": "unsupported",
+      "outcome": "refused",
+      "style": "Hindi",
+      "intent": "question",
+      "elapsed_ms": 11944.772
+    },
+    "answer": "आपके दस्तावेज़ों में यह जानकारी नहीं मिली।"
+  },
+  {
+    "case": "F09",
+    "language": "Hinglish",
+    "gold": {
+      "document": "fhml101.pdf",
+      "page": 12,
+      "section": "पुष्प की अभिलाषा"
+    },
+    "hits": [
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:12:0",
+        "bm25": null,
+        "dense": 0.4248351701718739,
+        "rerank": null,
+        "rrf": 0.5,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:3:0",
+        "bm25": null,
+        "dense": 0.35482162116194466,
+        "rerank": null,
+        "rrf": 0.3333333333333333,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:4:700",
+        "bm25": null,
+        "dense": 0.3416448389249347,
+        "rerank": null,
+        "rrf": 0.25,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:5:0",
+        "bm25": null,
+        "dense": 0.33907635866281594,
+        "rerank": null,
+        "rrf": 0.2,
+        "eligible": false
+      },
+      {
+        "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:0",
+        "bm25": null,
+        "dense": 0.3327998316751308,
+        "rerank": null,
+        "rrf": 0.16666666666666666,
+        "eligible": false
+      }
+    ],
+    "trace": {
+      "run_id": "b1cb8b5b1c5943368a2e389272aa30a6",
+      "rewrites": 0,
+      "regenerations": 1,
+      "spans": [
+        {
+          "node": "router",
+          "span_id": "ccadf97226b94837",
+          "status": "ok",
+          "elapsed_ms": 0.135
+        },
+        {
+          "node": "retrieve",
+          "span_id": "fc7516f35dae46bd",
+          "status": "ok",
+          "tool": "search_documents",
+          "hits": [
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:12:0",
+              "bm25": null,
+              "dense": 0.4248351701718739,
+              "rerank": null,
+              "rrf": 0.5,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:3:0",
+              "bm25": null,
+              "dense": 0.35482162116194466,
+              "rerank": null,
+              "rrf": 0.3333333333333333,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:4:700",
+              "bm25": null,
+              "dense": 0.3416448389249347,
+              "rerank": null,
+              "rrf": 0.25,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:5:0",
+              "bm25": null,
+              "dense": 0.33907635866281594,
+              "rerank": null,
+              "rrf": 0.2,
+              "eligible": false
+            },
+            {
+              "chunk_id": "91a88e4bfe0b462188561cdb718580c7:8:0",
+              "bm25": null,
+              "dense": 0.3327998316751308,
+              "rerank": null,
+              "rrf": 0.16666666666666666,
+              "eligible": false
+            }
+          ],
+          "elapsed_ms": 1265.493
+        },
+        {
+          "node": "grade",
+          "span_id": "84ee554af6c04769",
+          "status": "ok",
+          "roman_match": "91a88e4bfe0b462188561cdb718580c7:12:0",
+          "evidence_ids": [
+            "91a88e4bfe0b462188561cdb718580c7:12:0"
+          ],
+          "elapsed_ms": 8.411
+        },
+        {
+          "node": "generate",
+          "span_id": "65de3694e86f4c1f",
+          "status": "ok",
+          "elapsed_ms": 7086.048
+        },
+        {
+          "node": "verify",
+          "span_id": "fed9beecb02b4f25",
+          "status": "ok",
+          "verification": "off_topic",
+          "elapsed_ms": 0.377
+        },
+        {
+          "node": "generate",
+          "span_id": "de30acc1c6354523",
+          "status": "ok",
+          "elapsed_ms": 3197.809
+        },
+        {
+          "node": "verify",
+          "span_id": "5225107f7baa41c9",
+          "status": "ok",
+          "verification": "unsupported",
+          "elapsed_ms": 3190.763
+        },
+        {
+          "node": "refuse",
+          "span_id": "cf7798651b1a4409",
+          "status": "ok",
+          "elapsed_ms": 0.098
+        },
+        {
+          "node": "memory_update",
+          "span_id": "25a16a2bd1594fd8",
+          "status": "ok",
+          "elapsed_ms": 0.071
+        }
+      ],
+      "verification": "unsupported",
+      "outcome": "refused",
+      "style": "Hinglish",
+      "intent": "question",
+      "elapsed_ms": 14783.179
+    },
+    "answer": "Aapke documents mein ye jaankari nahi mili."
+  }
+]

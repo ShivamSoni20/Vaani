@@ -457,3 +457,26 @@ The frozen development run [final.json](../evals/fhml101/final.json) records pag
 - F09 in all styles reached support verification. The signed byline is present on page 12. The recorded routing is correct. The exact rejected drafts were not retained.
 
 The four Hinglish language-check failures include refusals where the answer-language check can pass. The saved rows do not contain the four answer texts. Their individual failure categories require an instrumented replay. All findings are development-regression observations.
+
+### Instrumented replay
+
+[Replay](../evals/fhml101/diagnosis-replay.json) reproduces all nine
+refusals. Dense scores below are rounded to three decimals and follow
+the fused top-five order. They are new measurements.
+
+| Case | Style | Pages and dense scores | Final verdict |
+| --- | --- | --- | --- |
+| F02 | English | 10 .418, 3 .478, 10 .468, 2 .466, 11 .443 | unsupported |
+| F06 | Hinglish | 1 .382, 8 .380, 10 .375, 4 .354, 8 .350 | off_topic |
+| F07 | English | 10 .325, 9 .579, 4 .442, 8 .417, 6 .414 | unsupported |
+| F07 | Hindi | 9 .664, 3 .428, 8 .445, 4 .466, 10 .387 | unsupported |
+| F07 | Hinglish | 9 .502, 8 .466, 5 .448, 6 .447, 6 .440 | unsupported |
+| F08 | English | 10 .470, 11 .344, 3 .336, 10 .328, 12 .288 | off_topic |
+| F09 | English | 12 .437, 3 .386, 5 .355, 4 .342, 8 .332 | unsupported |
+| F09 | Hindi | 12 .542, 3 .423, 11 .318, 5 .394, 10 .398 | unsupported |
+| F09 | Hinglish | 12 .425, 3 .355, 4 .342, 5 .339, 8 .333 | unsupported |
+
+The trace records the final verdict and evidence IDs. It does not retain
+model reasoning or distinguish an incorrect draft from an incorrect
+judgment. The replay uses a fresh temporary library and may have different
+chunk IDs. F09 page 12 contains the poem's signed byline.
