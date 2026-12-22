@@ -1,0 +1,151 @@
+{
+  "synthetic": true,
+  "dataset": "observatory-held-out",
+  "pages_sha256": "8bc74ea35d0381a21d7eece21c5b68fdc7c428d762f04b8fac06b7e3117f2f5a",
+  "cases": [
+    {
+      "id": "N01",
+      "gold": {
+        "document": "synthetic-observatory.pdf",
+        "page": 1,
+        "section": "Evening entry"
+      },
+      "questions": {
+        "English": "Which gate do I use for a night visit to the observatory?",
+        "Hindi": "रात में वेधशाला जाने के लिए किस फाटक से अंदर आऊँ?",
+        "Hinglish": "Observatory ki night visit ke liye kaunsa gate use karu?"
+      }
+    },
+    {
+      "id": "N02",
+      "gold": {
+        "document": "synthetic-observatory.pdf",
+        "page": 2,
+        "section": "तारामंडल का शो"
+      },
+      "questions": {
+        "English": "How long is one planetarium show?",
+        "Hindi": "तारामंडल का एक शो कितनी देर चलता है?",
+        "Hinglish": "Planetarium ka ek show kitni der ka hai?"
+      }
+    },
+    {
+      "id": "N03",
+      "gold": {
+        "document": "synthetic-observatory.pdf",
+        "page": 3,
+        "section": "Telescope turns"
+      },
+      "questions": {
+        "English": "How many turns do I get on the rooftop telescope?",
+        "Hindi": "छत की दूरबीन से देखने की बारी मुझे कितनी बार मिलेगी?",
+        "Hinglish": "Roof wale telescope pe meri baari kitni baar aayegi?"
+      }
+    },
+    {
+      "id": "N04",
+      "gold": {
+        "document": "synthetic-observatory.pdf",
+        "page": 4,
+        "section": "रात का नक्शा"
+      },
+      "questions": {
+        "English": "Where can I pick up a sky map?",
+        "Hindi": "आकाश का नक्शा कहाँ से लूँ?",
+        "Hinglish": "Sky map lene ke liye kidhar jaana hai?"
+      }
+    },
+    {
+      "id": "N05",
+      "gold": {
+        "document": "synthetic-observatory.pdf",
+        "page": 5,
+        "section": "Weather closures"
+      },
+      "questions": {
+        "English": "How long can I reuse my ticket if clouds cancel the session?",
+        "Hindi": "बादलों की वजह से सत्र रद्द हो गया तो वही टिकट कितने दिन तक चलेगा?",
+        "Hinglish": "Clouds ki wajah se session cancel ho gaya, ticket kitne din valid rahega?"
+      }
+    },
+    {
+      "id": "N06",
+      "gold": {
+        "document": "synthetic-observatory.pdf",
+        "page": 6,
+        "section": "प्रशिक्षण"
+      },
+      "questions": {
+        "English": "What day of the week do new volunteers train at the observatory?",
+        "Hindi": "वेधशाला के नए स्वयंसेवकों को हफ्ते में किस दिन प्रशिक्षण मिलता है?",
+        "Hinglish": "Observatory mein new volunteers ki training kis din hoti hai?"
+      }
+    },
+    {
+      "id": "N07",
+      "gold": {
+        "document": "synthetic-observatory.pdf",
+        "page": 7,
+        "section": "Photography"
+      },
+      "questions": {
+        "English": "What color should my camera screen be during the night sky session?",
+        "Hindi": "रात में आकाश देखते समय कैमरे की स्क्रीन किस रंग की रखनी है?",
+        "Hinglish": "Night sky session mein camera display ka colour kya rakhu?"
+      }
+    },
+    {
+      "id": "N08",
+      "gold": {
+        "document": "synthetic-observatory.pdf",
+        "page": 8,
+        "section": "उल्का गणना"
+      },
+      "questions": {
+        "English": "How many people at most can join one meteor counting team?",
+        "Hindi": "उल्का गिनने के लिए एक दल में ज़्यादा से ज़्यादा कितने लोग हो सकते हैं?",
+        "Hinglish": "Meteor counting ki ek team mein max kitne log aa sakte hain?"
+      }
+    },
+    {
+      "id": "N09",
+      "gold": {
+        "document": "synthetic-observatory.pdf",
+        "page": 9,
+        "section": "Moon sketch display"
+      },
+      "questions": {
+        "English": "When is the deadline to submit a sketch of the moon for the exhibition?",
+        "Hindi": "प्रदर्शनी के लिए चाँद का चित्र जमा करने की आखिरी तारीख क्या है?",
+        "Hinglish": "Exhibition ke liye moon sketch jama karne ki last date kya hai?"
+      }
+    },
+    {
+      "id": "N10",
+      "gold": null,
+      "questions": {
+        "English": "How much does a planetarium show ticket cost?",
+        "Hindi": "तारामंडल के शो का टिकट कितने रुपये का है?",
+        "Hinglish": "Planetarium show ka ticket kitne ka hai?"
+      }
+    },
+    {
+      "id": "N11",
+      "gold": null,
+      "questions": {
+        "English": "What is the diameter of the rooftop telescope mirror?",
+        "Hindi": "छत की दूरबीन के दर्पण का व्यास कितना है?",
+        "Hinglish": "Roof wale telescope ke mirror ka diameter kitna hai?"
+      }
+    },
+    {
+      "id": "N12",
+      "gold": null,
+      "questions": {
+        "English": "Who teaches the new volunteers at the observatory?",
+        "Hindi": "वेधशाला में नए स्वयंसेवकों को प्रशिक्षण कौन देता है?",
+        "Hinglish": "Observatory mein naye volunteers ko training kaun deta hai?"
+      }
+    }
+  ]
+}

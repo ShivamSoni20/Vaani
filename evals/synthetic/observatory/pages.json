@@ -1,0 +1,61 @@
+{
+  "synthetic": true,
+  "documents": {
+    "synthetic-observatory.pdf": [
+      [
+        "Evening entry",
+        "Night visitors enter the observatory through the east gate. The west gate is reserved for deliveries.",
+        "entrance for night visitors"
+      ],
+      [
+        "तारामंडल का शो",
+        "तारामंडल में एक शो 22 मिनट चलता है। शो शुरू होने के बाद हॉल के दरवाजे बंद हो जाते हैं।",
+        "duration of a planetarium show"
+      ],
+      [
+        "Telescope turns",
+        "The roof telescope is shared. Each visitor gets two turns at the eyepiece. Wait behind the yellow line until called.",
+        "number of roof telescope turns per visitor"
+      ],
+      [
+        "रात का नक्शा",
+        "आकाश का नक्शा लेने के लिए सूचना कक्ष जाएँ। दूरबीन के पास नक्शे नहीं मिलेंगे।",
+        "place to collect a sky map"
+      ],
+      [
+        "Weather closures",
+        "If clouds prevent observation, keep the original ticket. It is valid for a return visit for 12 days after the cancelled session.",
+        "validity of a ticket after a cloud cancellation"
+      ],
+      [
+        "प्रशिक्षण",
+        "वेधशाला में नए स्वयंसेवकों का प्रशिक्षण हर बुधवार होता है। परिचय सत्र के बाद उपकरण दिखाए जाते हैं।",
+        "weekday of volunteer training"
+      ],
+      [
+        "Photography",
+        "During the night sky session, set your camera display to red. Flash photography is forbidden on the roof.",
+        "required camera display color"
+      ],
+      [
+        "उल्का गणना",
+        "उल्का गणना के लिए एक दल में अधिकतम 7 लोग हो सकते हैं। हर दल एक ही रजिस्टर में अपना रिकॉर्ड लिखेगा।",
+        "maximum meteor counting team size"
+      ],
+      [
+        "Moon sketch display",
+        "The final date to submit a lunar sketch for the observatory exhibition is 18 October. Write your name on the back of the drawing.",
+        "lunar sketch deadline"
+      ],
+      [
+        "गुंबद की सफाई",
+        "गुंबद की सफाई के समय छत पर प्रवेश बंद रहता है। नीचे की प्रदर्शनी खुली रहती है।"
+      ]
+    ]
+  },
+  "absent_topics": [
+    "price of the planetarium show",
+    "diameter of the roof telescope mirror",
+    "name of the volunteer training instructor"
+  ]
+}

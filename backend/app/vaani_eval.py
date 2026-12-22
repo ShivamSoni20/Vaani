@@ -261,11 +261,16 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--questions", type=Path, default=QUESTIONS)
     group.add_argument("--held-out", action="store_true", help="Frozen synthetic set b020648")
+    group.add_argument("--observatory", action="store_true", help="Synthetic observatory holdout")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new results path. Existing files are never overwritten.")
     pages_path = synthetic.HELD_PAGES if args.held_out else PAGES
     questions = synthetic.HELD_QUESTIONS if args.held_out else args.questions
+    dataset = "garden-college-regression" if args.held_out else "library-travel-regression"
+    if args.observatory:
+        pages_path, questions = synthetic.OBS_PAGES, synthetic.OBS_QUESTIONS
+        dataset = "observatory-held-out"
     cases = load_cases(questions, pages_path=pages_path)
     audit = NetworkAudit()
     sys.addaudithook(audit)
@@ -291,7 +296,7 @@ def main():
     summaries = {lang: metrics([r for r in rows if r["language"] == lang]) for lang in LANGUAGES}
     output = dict(
         synthetic=True,
-        dataset="garden-college-regression" if args.held_out else "library-travel-regression",
+        dataset=dataset,
         limitation="AI-generated samples do not replace evaluation with real users.",
         started=started,
         finished=datetime.now().astimezone().isoformat(timespec="seconds"),

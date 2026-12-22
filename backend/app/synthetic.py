@@ -14,6 +14,12 @@ PAGES = ROOT / "pages.json"
 QUESTIONS = ROOT / "questions.json"
 HELD_PAGES = ROOT / "held-out" / "pages.json"
 HELD_QUESTIONS = ROOT / "held-out" / "questions.json"
+OBS_PAGES = ROOT / "observatory" / "pages.json"
+OBS_QUESTIONS = ROOT / "observatory" / "questions.json"
+OBS_DIGESTS = (
+    "8bc74ea35d0381a21d7eece21c5b68fdc7c428d762f04b8fac06b7e3117f2f5a",
+    "b9e06cf10b5cf8143c3fc8d0dc837a387ad01d4a17468e1648e751489f044048",
+)
 # LF-normalized SHA-256 from the pre-evaluation freeze b020648.
 HELD_DIGESTS = (
     "27daa17161e59b9b32fda90bbe22dbf6ee6d7e2144090de6f4d18946863656c2",
@@ -62,6 +68,10 @@ def load_cases(path=QUESTIONS, *, pages_path=PAGES):
     if held_out and (digest(pages_path), digest(path)) != HELD_DIGESTS:
         raise ValueError("Held-out synthetic files differ from freeze b020648")
     prefix = "H" if held_out else "S"
+    if pages_path == OBS_PAGES:
+        if (digest(pages_path), digest(path)) != OBS_DIGESTS:
+            raise ValueError("Frozen observatory input changed")
+        prefix = "N"
     data = json.loads(path.read_text(encoding="utf8"))
     if data["synthetic"] is not True or data["pages_sha256"] != digest(pages_path):
         raise ValueError("Synthetic label or source fingerprint mismatch")

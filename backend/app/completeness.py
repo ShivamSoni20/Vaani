@@ -33,6 +33,19 @@ FACTS = {
     "F07": [r"maha.?sagar|महासागर"],
     "F08": [r"bankim|बंकिम", r"chandra|चन्द्र|चंद्र", r"chatt?opadhyay|chatterjee|चट्?ट?ोपाध्याय"],
     "F09": [r"ma+khana?la+l|माखनलाल", r"chaturvedi|चतुर्वेदी"],
+    # Frozen synthetic observatory reference facts. One required group per concept.
+    "N01": [r"east(ern)?|poo?rav|purab|poorv|purv|पूर्व|पूरब"],
+    "N02": [r"\b22\b|twenty[ -]two|ba+i+s|बाईस", r"minutes?|mins?|minat|मिनट"],
+    "N03": [r"\b2\b|two|twice|do (ba+r|turns?|mauke)|दो"],
+    "N04": [
+        r"information|info|suchna|soochna|सूचना",
+        r"desk|office|room|counter|kaksh|कक्ष|कमर|डेस्क",
+    ],
+    "N05": [r"\b12\b|twelve|barah|बारह", r"days?|din|दिन"],
+    "N06": [r"wednesdays?|budh[wv]a+r|बुधवार"],
+    "N07": [r"red|la+l|लाल"],
+    "N08": [r"\b7\b|seven|sa+t|सात"],
+    "N09": [r"\b18(th)?\b|eighteen(th)?|atharah|अठारह", r"oct(ober)?|aktubar|अक्टूबर"],
 }
 
 

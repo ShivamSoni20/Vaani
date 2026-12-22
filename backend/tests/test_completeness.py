@@ -20,6 +20,9 @@ def test_required_facts_and_refusals():
     assert not score("S02", "90 days")
     assert score("S02", "90 minat")
     assert not score("F06", "It is played by blowing air.")
+    assert score("N09", "१८ अक्टूबर")
+    assert score("N09", "October 18th")
+    assert not score("N09", "18 November")
 
 
 def test_hinglish_patterns():
