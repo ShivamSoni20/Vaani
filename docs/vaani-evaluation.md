@@ -552,3 +552,40 @@ were preserved. The revised runner emits the regression label directly.
 All completed attempts in this table correctly refused 9/9 unsupported
 questions per set. Early fact counts used a draft rubric. Only the
 subsequent runs below use the final rubric and source spelling checks.
+
+### Hindi PDF synthetic regression after the fixes
+
+[36 measured replies](../evals/fhml101/source-fields.json) use the same
+questions, source and retrieval ranks as [the 18/27 run](../evals/fhml101/final.json).
+The answers were used during development. The supplied PDF is real and
+the questions are synthetic. Counts include every answerable question,
+including any that were refused.
+
+| Style | Recall@5 | MRR | Citations before → after | Required facts | Correct refusals | Language all | Language answered |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| English | 9/9 | 0.667 | 5/9 → 9/9 | 9/9 | 3/3 | 11/12 | 8/9 |
+| Hindi | 9/9 | 1.000 | 7/9 → 9/9 | 9/9 | 3/3 | 12/12 | 9/9 |
+| Hinglish | 9/9 | 0.944 | 6/9 → 9/9 | 9/9 | 3/3 | 12/12 | 9/9 |
+
+All nine previously refused questions now cite their expected pages.
+For F09, English and Hinglish both give “Makhanlal Chaturvedi”. The
+Hinglish fragment renderer changed F01 to “Iska jawab hai ‘aakash’.”
+and F04 to “Iska jawab hai ‘3’.” The answer to F04 in English was
+simply `3`, which fails the Latin-letter check. F05 and F06 contain
+the required terms but the Hinglish phrasing remains awkward.
+
+Synthetic regression jobs overlapped on the same machine. The JSON
+includes observed timings. They cannot isolate the latency cost of a
+change. All three sets were used for development.
+
+| Synthetic regression | Citations before → after | Required facts | Refusals before → after | Hinglish before → after |
+| --- | ---: | ---: | ---: | ---: |
+| [Library/travel](../evals/synthetic/verified-facts-27.json) | 18/18 → 18/18 | 18/18 | 9/9 → 9/9 | 9/9 → 9/9 |
+| [Garden/college](../evals/synthetic/verified-facts-36.json) | 27/27 → 27/27 | 27/27 | 9/9 → 9/9 | 12/12 → 12/12 |
+| [Hindi chapter](../evals/fhml101/source-fields.json) | 18/27 → 27/27 | 27/27 | 9/9 → 9/9 | 8/12 → 12/12 |
+
+All 99 top-five lists and ranks matched the previous runs
+(`hindi-pdf-27.json`, `hindi-pdf-36.json`, `fhml101/final.json`).
+Recomputing style, required facts and metric summaries from the new rows
+matched the saved results. The original outputs omit answer strings, so
+they cannot be scored retrospectively for completeness.

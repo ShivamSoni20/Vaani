@@ -1,0 +1,1188 @@
+{
+  "synthetic": true,
+  "dataset": "garden-college-regression",
+  "limitation": "AI-generated samples do not replace evaluation with real users.",
+  "started": "2026-12-23T02:14:25+05:30",
+  "finished": "2026-12-23T02:21:34+05:30",
+  "pages_sha256": "27daa17161e59b9b32fda90bbe22dbf6ee6d7e2144090de6f4d18946863656c2",
+  "questions_sha256": "74050f60ff57a01e3f3f29d11e76bde6d1390009acf67ccb90cfe428100b7966",
+  "model": "qwen3:4b",
+  "bge_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "limits": {
+    "min_cosine": 0.5,
+    "max_rewrites": 0,
+    "max_regenerations": 1,
+    "retrieve_seconds": 180,
+    "model_seconds": 240,
+    "run_seconds": 360
+  },
+  "network": {
+    "events": {
+      "socket.connect": 2,
+      "socket.getaddrinfo": 1
+    },
+    "loopback_hosts": {
+      "127.0.0.1": 3
+    },
+    "httpx": {
+      "/api/tags": 1,
+      "/api/chat": 73
+    },
+    "blocked": 0
+  },
+  "metrics": {
+    "English": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        3,
+        2
+      ],
+      "mrr": 0.7592592592592593,
+      "correct_citations": 9,
+      "answered": 9,
+      "correct_refusals": 3,
+      "mean_ms": 10824.998,
+      "median_ms": 10677.892,
+      "median_retrieval_ms": 456.266,
+      "language_passes": 12,
+      "non_refusals": 9,
+      "non_refusal_language_passes": 9,
+      "completeness_passes": 9,
+      "completeness_total": 9,
+      "completeness_method": "deterministic required-fact presence only"
+    },
+    "Hindi": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mrr": 0.7777777777777778,
+      "correct_citations": 9,
+      "answered": 9,
+      "correct_refusals": 3,
+      "mean_ms": 13089.77,
+      "median_ms": 12702.372,
+      "median_retrieval_ms": 449.062,
+      "language_passes": 12,
+      "non_refusals": 9,
+      "non_refusal_language_passes": 9,
+      "completeness_passes": 9,
+      "completeness_total": 9,
+      "completeness_method": "deterministic required-fact presence only"
+    },
+    "Hinglish": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mrr": 0.9444444444444444,
+      "correct_citations": 9,
+      "answered": 9,
+      "correct_refusals": 3,
+      "mean_ms": 10661.091,
+      "median_ms": 9100.141,
+      "median_retrieval_ms": 448.383,
+      "language_passes": 12,
+      "non_refusals": 9,
+      "non_refusal_language_passes": 9,
+      "completeness_passes": 9,
+      "completeness_total": 9,
+      "completeness_method": "deterministic required-fact presence only"
+    }
+  },
+  "rows": [
+    {
+      "case": "H01",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#5"
+      ],
+      "gold": "synthetic-garden.pdf#1",
+      "top5": [
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 579.038,
+      "elapsed_ms": 14986.598,
+      "answer": "Each gardener may use the shared hose for up to 15 minutes per turn."
+    },
+    {
+      "case": "H01",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#1"
+      ],
+      "gold": "synthetic-garden.pdf#1",
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-garden.pdf#1",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#3"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 573.161,
+      "elapsed_ms": 18581.972,
+      "answer": "मैं 15 मिनट तक पाइप से पानी दे सकता हूँ"
+    },
+    {
+      "case": "H01",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#1"
+      ],
+      "gold": "synthetic-garden.pdf#1",
+      "top5": [
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 669.369,
+      "elapsed_ms": 13328.537,
+      "answer": "Garden ka common hose ek turn mein max 15 minat use kar sakte hain"
+    },
+    {
+      "case": "H02",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#2"
+      ],
+      "gold": "synthetic-garden.pdf#2",
+      "top5": [
+        "synthetic-college.pdf#1",
+        "synthetic-garden.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#3"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 540.528,
+      "elapsed_ms": 14847.363,
+      "answer": "सब्ज़ियों के छिलके को हरे रंग के डिब्बे में डालना चाहिए"
+    },
+    {
+      "case": "H02",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#2"
+      ],
+      "gold": "synthetic-garden.pdf#2",
+      "top5": [
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 529.762,
+      "elapsed_ms": 19252.928,
+      "answer": "Garden mein sabzi ke chilke green bin mein daalu"
+    },
+    {
+      "case": "H02",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#2"
+      ],
+      "gold": "synthetic-garden.pdf#2",
+      "top5": [
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#3",
+        "synthetic-college.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 576.396,
+      "elapsed_ms": 12098.462,
+      "answer": "Put fruit and vegetable scraps in the green bin beside the greenhouse."
+    },
+    {
+      "case": "H03",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#3"
+      ],
+      "gold": "synthetic-garden.pdf#3",
+      "top5": [
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 610.168,
+      "elapsed_ms": 11307.331,
+      "answer": "Seed exchange se ek ghar ke liye mahine mein 4 packets le sakte hain"
+    },
+    {
+      "case": "H03",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#3"
+      ],
+      "gold": "synthetic-garden.pdf#3",
+      "top5": [
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 436.383,
+      "elapsed_ms": 10675.93,
+      "answer": "Each household may take up to 4 seed packets per month from the exchange."
+    },
+    {
+      "case": "H03",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#3"
+      ],
+      "gold": "synthetic-garden.pdf#3",
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-garden.pdf#3",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 515.831,
+      "elapsed_ms": 15146.333,
+      "answer": "एक परिवार को महीने भर में बीज केंद्र से ज़्यादा से ज़्यादा 4 पैकेट मिल सकते हैं"
+    },
+    {
+      "case": "H04",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#1"
+      ],
+      "gold": "synthetic-garden.pdf#5",
+      "top5": [
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 486.656,
+      "elapsed_ms": 10679.855,
+      "answer": "A plot left untended for 21 consecutive days is reassigned to the next household on the waiting list."
+    },
+    {
+      "case": "H04",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#1"
+      ],
+      "gold": "synthetic-garden.pdf#5",
+      "top5": [
+        "synthetic-college.pdf#3",
+        "synthetic-garden.pdf#5",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 447.401,
+      "elapsed_ms": 16376.163,
+      "answer": "लगातार 21 दिन देखभाल न होने पर बगीचे का प्लॉट किसी और को दे दिया जाता है"
+    },
+    {
+      "case": "H04",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-garden.pdf#5"
+      ],
+      "gold": "synthetic-garden.pdf#5",
+      "top5": [
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-garden.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 452.323,
+      "elapsed_ms": 16633.676,
+      "answer": "Garden plot lagataar 21 din unattended rahe to doosre ko allot ho jaata hai."
+    },
+    {
+      "case": "H05",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#1"
+      ],
+      "gold": "synthetic-college.pdf#1",
+      "top5": [
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#3",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 450.723,
+      "elapsed_ms": 10303.116,
+      "answer": "कॉलेज का सालाना उत्सव शुरू होने से 6 दिन पहले तक नाम लिखवा सकते हैं।"
+    },
+    {
+      "case": "H05",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#1"
+      ],
+      "gold": "synthetic-college.pdf#1",
+      "top5": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#3",
+        "synthetic-college.pdf#4"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 441.387,
+      "elapsed_ms": 8534.842,
+      "answer": "College fest shuru hone se 6 din pehle registration band ho jayega"
+    },
+    {
+      "case": "H05",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#1"
+      ],
+      "gold": "synthetic-college.pdf#1",
+      "top5": [
+        "synthetic-garden.pdf#5",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#3"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 517.278,
+      "elapsed_ms": 7651.324,
+      "answer": "Registration closes 6 days before the annual college festival."
+    },
+    {
+      "case": "H06",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#2"
+      ],
+      "gold": "synthetic-college.pdf#2",
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 444.443,
+      "elapsed_ms": 8836.599,
+      "answer": "Group singing mein team banane ke liye minimum 5 singers chahiye"
+    },
+    {
+      "case": "H06",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#2"
+      ],
+      "gold": "synthetic-college.pdf#2",
+      "top5": [
+        "synthetic-garden.pdf#4",
+        "synthetic-college.pdf#2",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#2",
+        "synthetic-college.pdf#5"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 571.356,
+      "elapsed_ms": 8783.364,
+      "answer": "The smallest number of singers we can enter in the group singing contest is 5."
+    },
+    {
+      "case": "H06",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#2"
+      ],
+      "gold": "synthetic-college.pdf#2",
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 557.512,
+      "elapsed_ms": 11457.123,
+      "answer": "समूह गान की प्रतियोगिता में एक टीम के लिए कम से कम 5 गायक ज़रूरी हैं।"
+    },
+    {
+      "case": "H07",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#3"
+      ],
+      "gold": "synthetic-college.pdf#3",
+      "top5": [
+        "synthetic-college.pdf#3",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#1",
+        "synthetic-college.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 461.09,
+      "elapsed_ms": 5723.049,
+      "answer": "The college poster exhibition will be held on the first floor of the Science Building."
+    },
+    {
+      "case": "H07",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#3"
+      ],
+      "gold": "synthetic-college.pdf#3",
+      "top5": [
+        "synthetic-college.pdf#3",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 555.057,
+      "elapsed_ms": 7785.179,
+      "answer": "कॉलेज की पोस्टर प्रदर्शनी विज्ञान भवन की पहली मंजिल पर लगेगी।"
+    },
+    {
+      "case": "H07",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#3"
+      ],
+      "gold": "synthetic-college.pdf#3",
+      "top5": [
+        "synthetic-college.pdf#3",
+        "synthetic-garden.pdf#2",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 576.638,
+      "elapsed_ms": 5870.548,
+      "answer": "Poster exhibition dekhne ke liye campus mein Science Building mein jaana hai."
+    },
+    {
+      "case": "H08",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#4"
+      ],
+      "gold": "synthetic-college.pdf#4",
+      "top5": [
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#3",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 429.957,
+      "elapsed_ms": 12486.638,
+      "answer": "अकेले नृत्य करने वाले प्रतिभागी को मंच पर अधिकतम 3 मिनट मिलेंगे।"
+    },
+    {
+      "case": "H08",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#4"
+      ],
+      "gold": "synthetic-college.pdf#4",
+      "top5": [
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#1",
+        "synthetic-college.pdf#3",
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 496.887,
+      "elapsed_ms": 9332.567,
+      "answer": "Solo dance ke liye stage pe max 3 minat time milega."
+    },
+    {
+      "case": "H08",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#4"
+      ],
+      "gold": "synthetic-college.pdf#4",
+      "top5": [
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#1",
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#3"
+      ],
+      "rank": 3,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 367.296,
+      "elapsed_ms": 12137.601,
+      "answer": "The time limit for a solo dancer is 3 minutes."
+    },
+    {
+      "case": "H09",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#5"
+      ],
+      "gold": "synthetic-college.pdf#5",
+      "top5": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#3",
+        "synthetic-college.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 437.191,
+      "elapsed_ms": 8867.715,
+      "answer": "Group singing jeetne waalon ko prize samapn samaramoh mein diya jayega"
+    },
+    {
+      "case": "H09",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2"
+      ],
+      "gold": "synthetic-college.pdf#5",
+      "top5": [
+        "synthetic-garden.pdf#1",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#2",
+        "synthetic-college.pdf#2"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 451.443,
+      "elapsed_ms": 6565.824,
+      "answer": "The winners of the group singing contest will receive their prizes at the closing ceremony."
+    },
+    {
+      "case": "H09",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2"
+      ],
+      "gold": "synthetic-college.pdf#5",
+      "top5": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#1",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-college.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 428.323,
+      "elapsed_ms": 9895.383,
+      "answer": "समूह गान के विजेताओं को समापन समारोह में पुरस्कार मिलेंगे।"
+    },
+    {
+      "case": "H10",
+      "language": "English",
+      "completeness_ok": null,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#1",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#2"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 409.556,
+      "elapsed_ms": 439.403,
+      "answer": "I couldn't find that in your documents."
+    },
+    {
+      "case": "H10",
+      "language": "Hindi",
+      "completeness_ok": null,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-college.pdf#3",
+        "synthetic-garden.pdf#3",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#1",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 427.533,
+      "elapsed_ms": 454.583,
+      "answer": "आपके दस्तावेज़ों में यह जानकारी नहीं मिली।"
+    },
+    {
+      "case": "H10",
+      "language": "Hinglish",
+      "completeness_ok": null,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-garden.pdf#4",
+        "synthetic-garden.pdf#5",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 413.365,
+      "elapsed_ms": 444.785,
+      "answer": "Aapke documents mein ye jaankari nahi mili."
+    },
+    {
+      "case": "H11",
+      "language": "Hindi",
+      "completeness_ok": null,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-college.pdf#2"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#1",
+        "synthetic-college.pdf#3"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 384.01,
+      "elapsed_ms": 26825.287,
+      "answer": "आपके दस्तावेज़ों में यह जानकारी नहीं मिली।"
+    },
+    {
+      "case": "H11",
+      "language": "Hinglish",
+      "completeness_ok": null,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-college.pdf#2"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 380.024,
+      "elapsed_ms": 25072.912,
+      "answer": "Aapke documents mein ye jaankari nahi mili."
+    },
+    {
+      "case": "H11",
+      "language": "English",
+      "completeness_ok": null,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-college.pdf#2"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-garden.pdf#5",
+        "synthetic-college.pdf#2",
+        "synthetic-garden.pdf#3",
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#1"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 421.991,
+      "elapsed_ms": 24339.174,
+      "answer": "I couldn't find that in your documents."
+    },
+    {
+      "case": "H12",
+      "language": "Hinglish",
+      "completeness_ok": null,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#4",
+        "synthetic-garden.pdf#3",
+        "synthetic-college.pdf#3"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 428.377,
+      "elapsed_ms": 450.649,
+      "answer": "Aapke documents mein ye jaankari nahi mili."
+    },
+    {
+      "case": "H12",
+      "language": "English",
+      "completeness_ok": null,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#2"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-garden.pdf#2",
+        "synthetic-garden.pdf#3",
+        "synthetic-college.pdf#5",
+        "synthetic-garden.pdf#4",
+        "synthetic-college.pdf#2"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 402.54,
+      "elapsed_ms": 15819.397,
+      "answer": "I couldn't find that in your documents."
+    },
+    {
+      "case": "H12",
+      "language": "Hindi",
+      "completeness_ok": null,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "unsupported_number",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#5"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-college.pdf#2",
+        "synthetic-college.pdf#5",
+        "synthetic-college.pdf#4",
+        "synthetic-college.pdf#1",
+        "synthetic-garden.pdf#3"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 441.188,
+      "elapsed_ms": 12918.105,
+      "answer": "आपके दस्तावेज़ों में यह जानकारी नहीं मिली।"
+    }
+  ]
+}
