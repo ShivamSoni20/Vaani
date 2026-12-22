@@ -206,6 +206,12 @@ def run(client, cases, *, pages_path=PAGES):
             raise ValueError("Unexpected synthetic document extraction or screening")
         catalog[meta["id"]] = (name, extracted)
     print("Indexed synthetic sample PDFs", list(documents), flush=True)
+    return run_questions(client, cases, catalog)
+
+
+def run_questions(client, cases, catalog):
+    from app import library
+
     rows = []
     for i, case in enumerate(cases):
         # Rotate the first language. Each question starts a new all-document session.

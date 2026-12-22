@@ -1,0 +1,163 @@
+{
+  "synthetic_questions": true,
+  "source": "fhml101.pdf",
+  "sha256": "7e913dbed6dc5de053f1c3ac3385411315133e4b812ace6f361e09edf172c606",
+  "cases": [
+    {
+      "id": "F01",
+      "gold": {
+        "document": "fhml101.pdf",
+        "page": 1,
+        "section": "मातृभूमि · आरंभ"
+      },
+      "expected": "The sky",
+      "questions": {
+        "English": "What does the Himalaya kiss in the opening of Matribhoomi?",
+        "Hindi": "मातृभूमि की शुरुआत में हिमालय किसे चूमता है?",
+        "Hinglish": "Matribhoomi ke start mein Himalaya kise choomta hai?"
+      }
+    },
+    {
+      "id": "F02",
+      "gold": {
+        "document": "fhml101.pdf",
+        "page": 2,
+        "section": "मातृभूमि · गौतम"
+      },
+      "expected": "Compassion",
+      "questions": {
+        "English": "What did Gautam teach the world in the poem?",
+        "Hindi": "कविता में गौतम ने दुनिया को क्या सिखाया?",
+        "Hinglish": "Poem mein Gautam ne duniya ko kya sikhaya?"
+      }
+    },
+    {
+      "id": "F03",
+      "gold": {
+        "document": "fhml101.pdf",
+        "page": 3,
+        "section": "कवि से परिचय"
+      },
+      "expected": "Patriotism",
+      "questions": {
+        "English": "What was Sohanlal Dwivedi’s favourite theme as a writer?",
+        "Hindi": "सोहनलाल द्विवेदी को किस विषय पर लिखना सबसे ज़्यादा पसंद था?",
+        "Hinglish": "Sohanlal Dwivedi ka favourite writing topic kya tha?"
+      }
+    },
+    {
+      "id": "F04",
+      "gold": {
+        "document": "fhml101.pdf",
+        "page": 4,
+        "section": "मिलकर करें मिलान"
+      },
+      "expected": "Three rivers",
+      "questions": {
+        "English": "How many rivers meet in a Triveni according to the matching exercise?",
+        "Hindi": "मिलान वाले अभ्यास में त्रिवेणी कितनी नदियों का संगम है?",
+        "Hinglish": "Matching exercise ke hisaab se Triveni mein kitni nadiyan milti hain?"
+      }
+    },
+    {
+      "id": "F05",
+      "gold": {
+        "document": "fhml101.pdf",
+        "page": 5,
+        "section": "कविता की रचना"
+      },
+      "expected": "To improve rhythm and beauty",
+      "questions": {
+        "English": "Why do poets sometimes change a word slightly, as in Yamun instead of Yamuna?",
+        "Hindi": "यमुना को यमुन लिखने जैसे छोटे बदलाव कवि क्यों करते हैं?",
+        "Hinglish": "Poets Yamuna ko Yamun jaise thoda badal ke kyun likhte hain?"
+      }
+    },
+    {
+      "id": "F06",
+      "gold": {
+        "document": "fhml101.pdf",
+        "page": 8,
+        "section": "वंशी-से"
+      },
+      "expected": "By blowing with the mouth",
+      "questions": {
+        "English": "How is the instrument called vanshi played?",
+        "Hindi": "वंशी को किस तरह बजाया जाता है?",
+        "Hinglish": "Vanshi kaise bajate hain?"
+      }
+    },
+    {
+      "id": "F07",
+      "gold": {
+        "document": "fhml101.pdf",
+        "page": 9,
+        "section": "आज की पहेली"
+      },
+      "expected": "महासागर (Mahasagar)",
+      "questions": {
+        "English": "Which word is already solved as the first example in the letter puzzle?",
+        "Hindi": "आज की पहेली में पहला शब्द कौन सा बनाकर दिया गया है?",
+        "Hinglish": "Letters wali paheli mein pehla solved word kya hai?"
+      }
+    },
+    {
+      "id": "F08",
+      "gold": {
+        "document": "fhml101.pdf",
+        "page": 10,
+        "section": "झरोखे से"
+      },
+      "expected": "Bankim Chandra Chattopadhyay",
+      "questions": {
+        "English": "Who wrote Vande Mataram?",
+        "Hindi": "वंदे मातरम् की रचना किसने की थी?",
+        "Hinglish": "Vande Mataram kisne likha hai?"
+      }
+    },
+    {
+      "id": "F09",
+      "gold": {
+        "document": "fhml101.pdf",
+        "page": 12,
+        "section": "पुष्प की अभिलाषा"
+      },
+      "expected": "Makhanlal Chaturvedi",
+      "questions": {
+        "English": "Who is the poet of Pushp Ki Abhilasha?",
+        "Hindi": "पुष्प की अभिलाषा के कवि कौन हैं?",
+        "Hinglish": "Pushp ki Abhilasha ke poet kaun hain?"
+      }
+    },
+    {
+      "id": "F10",
+      "gold": null,
+      "expected": null,
+      "questions": {
+        "English": "In which town was Sohanlal Dwivedi born?",
+        "Hindi": "सोहनलाल द्विवेदी का जन्म किस कस्बे में हुआ था?",
+        "Hinglish": "Sohanlal Dwivedi ka janam kis town mein hua tha?"
+      }
+    },
+    {
+      "id": "F11",
+      "gold": null,
+      "expected": null,
+      "questions": {
+        "English": "Which novel first featured Vande Mataram?",
+        "Hindi": "वंदे मातरम् पहली बार किस उपन्यास में आया था?",
+        "Hinglish": "Vande Mataram sabse pehle kis novel mein aaya tha?"
+      }
+    },
+    {
+      "id": "F12",
+      "gold": null,
+      "expected": null,
+      "questions": {
+        "English": "How many minutes are students given to finish the letter puzzle?",
+        "Hindi": "अक्षरों वाली पहेली हल करने के लिए बच्चों को कितने मिनट मिलते हैं?",
+        "Hinglish": "Letters wali puzzle solve karne ke liye kitne minutes milte hain?"
+      }
+    }
+  ]
+}
