@@ -1,0 +1,1078 @@
+{
+  "synthetic_questions": true,
+  "dataset": "fhml101-regression",
+  "source_sha256": "7e913dbed6dc5de053f1c3ac3385411315133e4b812ace6f361e09edf172c606",
+  "questions_sha256": "d1a8d52e699e784405922bc24d4d0fe30230ecfb07952ae40a8c6bbdbb546769",
+  "model": "qwen3:4b",
+  "bge_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "limits": {
+    "min_cosine": 0.5,
+    "max_rewrites": 0,
+    "max_regenerations": 1,
+    "retrieve_seconds": 180,
+    "model_seconds": 240,
+    "run_seconds": 360
+  },
+  "network": {
+    "events": {
+      "socket.connect": 2,
+      "socket.getaddrinfo": 1
+    },
+    "loopback_hosts": {
+      "127.0.0.1": 3
+    },
+    "httpx": {
+      "/api/tags": 1,
+      "/api/chat": 94
+    },
+    "blocked": 0
+  },
+  "metrics": {
+    "English": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        4,
+        4,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "mrr": 0.6666666666666666,
+      "correct_citations": 6,
+      "answered": 6,
+      "correct_refusals": 3,
+      "mean_ms": 15231.103,
+      "median_ms": 10993.064,
+      "median_retrieval_ms": 370.585,
+      "language_passes": 8,
+      "non_refusals": 6,
+      "non_refusal_language_passes": 2
+    },
+    "Hindi": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mrr": 1.0,
+      "correct_citations": 7,
+      "answered": 7,
+      "correct_refusals": 3,
+      "mean_ms": 16915.09,
+      "median_ms": 13296.642,
+      "median_retrieval_ms": 382.784,
+      "language_passes": 12,
+      "non_refusals": 7,
+      "non_refusal_language_passes": 7
+    },
+    "Hinglish": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "mrr": 0.9444444444444444,
+      "correct_citations": 3,
+      "answered": 3,
+      "correct_refusals": 3,
+      "mean_ms": 8774.386,
+      "median_ms": 9291.274,
+      "median_retrieval_ms": 419.124,
+      "language_passes": 12,
+      "non_refusals": 3,
+      "non_refusal_language_passes": 3
+    }
+  },
+  "rows": [
+    {
+      "case": "F01",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": false,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#1"
+      ],
+      "gold": "fhml101.pdf#1",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#4",
+        "fhml101.pdf#4",
+        "fhml101.pdf#1",
+        "fhml101.pdf#3"
+      ],
+      "rank": 4,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 233.742,
+      "elapsed_ms": 7738.112
+    },
+    {
+      "case": "F01",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#1"
+      ],
+      "gold": "fhml101.pdf#1",
+      "top5": [
+        "fhml101.pdf#1",
+        "fhml101.pdf#3",
+        "fhml101.pdf#4",
+        "fhml101.pdf#6",
+        "fhml101.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 141.345,
+      "elapsed_ms": 12312.825
+    },
+    {
+      "case": "F01",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#1"
+      ],
+      "gold": "fhml101.pdf#1",
+      "top5": [
+        "fhml101.pdf#1",
+        "fhml101.pdf#4",
+        "fhml101.pdf#3",
+        "fhml101.pdf#4",
+        "fhml101.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 152.387,
+      "elapsed_ms": 4756.24
+    },
+    {
+      "case": "F02",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#2"
+      ],
+      "gold": "fhml101.pdf#2",
+      "top5": [
+        "fhml101.pdf#2",
+        "fhml101.pdf#5",
+        "fhml101.pdf#3",
+        "fhml101.pdf#7",
+        "fhml101.pdf#11"
+      ],
+      "rank": 1,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 154.203,
+      "elapsed_ms": 12892.307
+    },
+    {
+      "case": "F02",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#2"
+      ],
+      "gold": "fhml101.pdf#2",
+      "top5": [
+        "fhml101.pdf#2",
+        "fhml101.pdf#3",
+        "fhml101.pdf#7",
+        "fhml101.pdf#3",
+        "fhml101.pdf#11"
+      ],
+      "rank": 1,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 186.209,
+      "elapsed_ms": 9969.457
+    },
+    {
+      "case": "F02",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": false,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#2"
+      ],
+      "gold": "fhml101.pdf#2",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#3",
+        "fhml101.pdf#10",
+        "fhml101.pdf#2",
+        "fhml101.pdf#11"
+      ],
+      "rank": 4,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 178.39,
+      "elapsed_ms": 11543.458
+    },
+    {
+      "case": "F03",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#3"
+      ],
+      "gold": "fhml101.pdf#3",
+      "top5": [
+        "fhml101.pdf#3",
+        "fhml101.pdf#12",
+        "fhml101.pdf#10",
+        "fhml101.pdf#2",
+        "fhml101.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 473.807,
+      "elapsed_ms": 9171.478
+    },
+    {
+      "case": "F03",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#3"
+      ],
+      "gold": "fhml101.pdf#3",
+      "top5": [
+        "fhml101.pdf#3",
+        "fhml101.pdf#2",
+        "fhml101.pdf#12",
+        "fhml101.pdf#3",
+        "fhml101.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 413.789,
+      "elapsed_ms": 8421.334
+    },
+    {
+      "case": "F03",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#3"
+      ],
+      "gold": "fhml101.pdf#3",
+      "top5": [
+        "fhml101.pdf#3",
+        "fhml101.pdf#2",
+        "fhml101.pdf#12",
+        "fhml101.pdf#5",
+        "fhml101.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 404.636,
+      "elapsed_ms": 8156.099
+    },
+    {
+      "case": "F04",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": false,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#4"
+      ],
+      "gold": "fhml101.pdf#4",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#4",
+        "fhml101.pdf#3",
+        "fhml101.pdf#5",
+        "fhml101.pdf#1"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 422.489,
+      "elapsed_ms": 17348.372
+    },
+    {
+      "case": "F04",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#4"
+      ],
+      "gold": "fhml101.pdf#4",
+      "top5": [
+        "fhml101.pdf#4",
+        "fhml101.pdf#1",
+        "fhml101.pdf#5",
+        "fhml101.pdf#8",
+        "fhml101.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 384.141,
+      "elapsed_ms": 13700.977
+    },
+    {
+      "case": "F04",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#4"
+      ],
+      "gold": "fhml101.pdf#4",
+      "top5": [
+        "fhml101.pdf#4",
+        "fhml101.pdf#3",
+        "fhml101.pdf#5",
+        "fhml101.pdf#5",
+        "fhml101.pdf#1"
+      ],
+      "rank": 1,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 420.797,
+      "elapsed_ms": 12324.311
+    },
+    {
+      "case": "F05",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#5"
+      ],
+      "gold": "fhml101.pdf#5",
+      "top5": [
+        "fhml101.pdf#5",
+        "fhml101.pdf#5",
+        "fhml101.pdf#8",
+        "fhml101.pdf#1",
+        "fhml101.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 401.809,
+      "elapsed_ms": 16030.361
+    },
+    {
+      "case": "F05",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#5"
+      ],
+      "gold": "fhml101.pdf#5",
+      "top5": [
+        "fhml101.pdf#5",
+        "fhml101.pdf#4",
+        "fhml101.pdf#3",
+        "fhml101.pdf#12",
+        "fhml101.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 417.451,
+      "elapsed_ms": 8791.139
+    },
+    {
+      "case": "F05",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#5",
+        "fhml101.pdf#8"
+      ],
+      "gold": "fhml101.pdf#5",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#5",
+        "fhml101.pdf#8",
+        "fhml101.pdf#5",
+        "fhml101.pdf#4"
+      ],
+      "rank": 2,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 413.491,
+      "elapsed_ms": 30943.097
+    },
+    {
+      "case": "F06",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": "fhml101.pdf#8",
+      "top5": [
+        "fhml101.pdf#1",
+        "fhml101.pdf#8",
+        "fhml101.pdf#10",
+        "fhml101.pdf#4",
+        "fhml101.pdf#8"
+      ],
+      "rank": 2,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 482.829,
+      "elapsed_ms": 523.015
+    },
+    {
+      "case": "F06",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": "fhml101.pdf#8",
+      "top5": [
+        "fhml101.pdf#8",
+        "fhml101.pdf#10",
+        "fhml101.pdf#10",
+        "fhml101.pdf#6",
+        "fhml101.pdf#11"
+      ],
+      "rank": 1,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 325.216,
+      "elapsed_ms": 354.984
+    },
+    {
+      "case": "F06",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#8"
+      ],
+      "gold": "fhml101.pdf#8",
+      "top5": [
+        "fhml101.pdf#8",
+        "fhml101.pdf#2",
+        "fhml101.pdf#3",
+        "fhml101.pdf#10",
+        "fhml101.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#8"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 358.132,
+      "elapsed_ms": 8270.994
+    },
+    {
+      "case": "F07",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": false,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#9"
+      ],
+      "gold": "fhml101.pdf#9",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#9",
+        "fhml101.pdf#4",
+        "fhml101.pdf#8",
+        "fhml101.pdf#6"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#9"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 382.082,
+      "elapsed_ms": 6383.576
+    },
+    {
+      "case": "F07",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#9"
+      ],
+      "gold": "fhml101.pdf#9",
+      "top5": [
+        "fhml101.pdf#9",
+        "fhml101.pdf#3",
+        "fhml101.pdf#8",
+        "fhml101.pdf#4",
+        "fhml101.pdf#10"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#9"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 375.1,
+      "elapsed_ms": 7305.111
+    },
+    {
+      "case": "F07",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#9"
+      ],
+      "gold": "fhml101.pdf#9",
+      "top5": [
+        "fhml101.pdf#9",
+        "fhml101.pdf#8",
+        "fhml101.pdf#5",
+        "fhml101.pdf#6",
+        "fhml101.pdf#6"
+      ],
+      "rank": 1,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 712.058,
+      "elapsed_ms": 11013.566
+    },
+    {
+      "case": "F08",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#10"
+      ],
+      "gold": "fhml101.pdf#10",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#11",
+        "fhml101.pdf#3",
+        "fhml101.pdf#2",
+        "fhml101.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#10"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 449.381,
+      "elapsed_ms": 8962.451
+    },
+    {
+      "case": "F08",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#10"
+      ],
+      "gold": "fhml101.pdf#10",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#11",
+        "fhml101.pdf#10",
+        "fhml101.pdf#3",
+        "fhml101.pdf#4"
+      ],
+      "rank": 1,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 323.822,
+      "elapsed_ms": 9411.07
+    },
+    {
+      "case": "F08",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#10"
+      ],
+      "gold": "fhml101.pdf#10",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#11",
+        "fhml101.pdf#3",
+        "fhml101.pdf#10",
+        "fhml101.pdf#12"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#10"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 344.215,
+      "elapsed_ms": 10442.67
+    },
+    {
+      "case": "F09",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#12"
+      ],
+      "gold": "fhml101.pdf#12",
+      "top5": [
+        "fhml101.pdf#12",
+        "fhml101.pdf#3",
+        "fhml101.pdf#4",
+        "fhml101.pdf#5",
+        "fhml101.pdf#8"
+      ],
+      "rank": 1,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 371.539,
+      "elapsed_ms": 7362.4
+    },
+    {
+      "case": "F09",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "no_claims",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#12"
+      ],
+      "gold": "fhml101.pdf#12",
+      "top5": [
+        "fhml101.pdf#12",
+        "fhml101.pdf#3",
+        "fhml101.pdf#5",
+        "fhml101.pdf#4",
+        "fhml101.pdf#8"
+      ],
+      "rank": 1,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 220.786,
+      "elapsed_ms": 40733.928
+    },
+    {
+      "case": "F09",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "no_claims",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#12"
+      ],
+      "gold": "fhml101.pdf#12",
+      "top5": [
+        "fhml101.pdf#12",
+        "fhml101.pdf#3",
+        "fhml101.pdf#11",
+        "fhml101.pdf#5",
+        "fhml101.pdf#10"
+      ],
+      "rank": 1,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": false,
+      "retrieval_ms": 338.401,
+      "elapsed_ms": 27451.042
+    },
+    {
+      "case": "F10",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#3"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#3",
+        "fhml101.pdf#2",
+        "fhml101.pdf#4",
+        "fhml101.pdf#12"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 483.116,
+      "elapsed_ms": 24514.138
+    },
+    {
+      "case": "F10",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "no_claims",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#3"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#3",
+        "fhml101.pdf#2",
+        "fhml101.pdf#8",
+        "fhml101.pdf#5",
+        "fhml101.pdf#4"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 381.426,
+      "elapsed_ms": 31198.188
+    },
+    {
+      "case": "F10",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#3"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#3",
+        "fhml101.pdf#2",
+        "fhml101.pdf#12",
+        "fhml101.pdf#4",
+        "fhml101.pdf#10"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 437.892,
+      "elapsed_ms": 12973.566
+    },
+    {
+      "case": "F11",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "no_claims",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#10"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#11",
+        "fhml101.pdf#3",
+        "fhml101.pdf#4",
+        "fhml101.pdf#5"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 400.136,
+      "elapsed_ms": 28698.05
+    },
+    {
+      "case": "F11",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#10"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#12",
+        "fhml101.pdf#10",
+        "fhml101.pdf#10",
+        "fhml101.pdf#11",
+        "fhml101.pdf#4"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 445.214,
+      "elapsed_ms": 9953.337
+    },
+    {
+      "case": "F11",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#10"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#11",
+        "fhml101.pdf#4",
+        "fhml101.pdf#3",
+        "fhml101.pdf#10"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 359.088,
+      "elapsed_ms": 22284.565
+    },
+    {
+      "case": "F12",
+      "language": "Hinglish",
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#8"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#9",
+        "fhml101.pdf#8",
+        "fhml101.pdf#8",
+        "fhml101.pdf#6",
+        "fhml101.pdf#5"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 385.135,
+      "elapsed_ms": 9043.056
+    },
+    {
+      "case": "F12",
+      "language": "English",
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#9",
+        "fhml101.pdf#6",
+        "fhml101.pdf#8",
+        "fhml101.pdf#8",
+        "fhml101.pdf#11"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 453.92,
+      "elapsed_ms": 2064.996
+    },
+    {
+      "case": "F12",
+      "language": "Hindi",
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#9"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#9",
+        "fhml101.pdf#5",
+        "fhml101.pdf#8",
+        "fhml101.pdf#6",
+        "fhml101.pdf#6"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 387.152,
+      "elapsed_ms": 28002.677
+    }
+  ]
+}
