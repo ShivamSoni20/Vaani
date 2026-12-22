@@ -13,11 +13,17 @@ See [known limitations](KNOWN_LIMITATIONS.md).
 
 ## Synthetic results
 
-The [new synthetic observatory evaluation](docs/vaani-evaluation.md#synthetic-held-out-evaluation-of-an-observatory-guide)
-found all 27 answerable pages in the top five. Vaani cited the expected
-page on 21/27 questions, passed 18/27 frozen required-fact checks and
-correctly refused 8/9 unsupported questions. The [walkthrough](docs/vaani-walkthrough.md)
-separates these first-run results from the three regression sets.
+The [four regression sets](docs/vaani-evaluation.md#local-release-candidate--four-synthetic-regression-sets)
+cover 135 typed synthetic questions. Vaani cited the expected page on
+99/99 answerable questions, passed 97/99 required-fact checks and refused
+36/36 unsupported questions. All four sets were used during development.
+
+The [first observatory run](evals/synthetic/observatory/results.json)
+had 21/27 citations, 18/27 required facts and 8/9 refusals. The
+[regression](evals/synthetic/observatory/candidate.json) reached 27/27,
+25/27 and 9/9. See the [walkthrough](docs/vaani-walkthrough.md) for
+remaining limitations and the [local release guide](docs/vaani-release.md)
+for setup.
 
 On **22 December 2026**, Vaani answered **17/27 answerable questions
 with correct citations on the first held-out run** of a

@@ -135,3 +135,12 @@ and cited page 1 of `vaani-phase-1.md`. Chrome stopped and replayed both.
 The English replay reached the end at 3.36 seconds and Hindi at 3.81 seconds.
 Speech and timings vary across runs. This is a check of the review and
 playback workflow. Accurate hands-free Hindi use remains unverified.
+
+### Release candidate repeatability
+
+During the release checks the same Hindi input yielded “बाला पूद करने किसी
+मक कितनी है?” and failed the keyword assertion in the full suite. Repeating
+the two speech tests without changing the code or test produced “पाल ए पूर
+करने कि सीमा कितनी है?” and passed because सीमा survived. Both lost the
+upload terms. The English repeat matched the sentence exactly. Keep manual
+transcript review enabled and use typed questions for the most reliable demo.

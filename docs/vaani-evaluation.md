@@ -668,3 +668,59 @@ The checker still rejects “information center” for सूचना कक्
 English. A room, counter or desk is more specific. No alias was added.
 N09 Hindi used अक्टूबर in this run, matching the frozen spelling. That
 variation does not establish a general fix for Hindi date spelling.
+
+## Local release candidate · four synthetic regression sets
+
+All 135 typed questions have been used during development. Keep the
+original unseen results above for comparison. A citation must match the
+gold page and text offsets. Fact checks use the original deterministic
+patterns. The language check includes refusals. None measures fluency.
+
+| Set | Recall@5 | MRR | Citations before → after | Required facts before → after | Correct refusals before → after | Language before → after | Mean / median seconds after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Library/travel](../evals/synthetic/release-27.json) | 18/18 | 1.000 | 18/18 → 18/18 | 18/18 → 18/18 | 9/9 → 9/9 | 27/27 → 27/27 | 6.67 / 6.18 |
+| [Garden/college](../evals/synthetic/release-36.json) | 27/27 | 0.827 | 27/27 → 27/27 | 27/27 → 27/27 | 9/9 → 9/9 | 36/36 → 36/36 | 7.75 / 7.10 |
+| [Hindi chapter](../evals/fhml101/release.json) | 27/27 | 0.870 | 27/27 → 27/27 | 27/27 → 27/27 | 9/9 → 9/9 | 35/36 → 35/36 | 8.42 / 7.85 |
+| [Observatory](../evals/synthetic/observatory/candidate.json) | 27/27 | 0.759 | 21/27 → 27/27 | 18/27 → 25/27 | 8/9 → 9/9 | 35/36 → 36/36 | 6.72 / 6.58 |
+
+The confirmation run on the committed implementation supersedes the
+26/27 interim fact result. N09 returned “18 अक्टोबर” again and failed
+the original spelling check alongside N04 English. Hinglish passed 9/9
+facts and 9/9 citations, with 3/3 refusals and 12/12 language checks.
+English and Hindi each passed 8/9 facts, 9/9 citations, 3/3 refusals and
+12/12 language checks. Mean observatory latency rose from 6.02 s to 6.72 s.
+
+Across all four sets, citations improved from 93/99 to 99/99, required
+facts from 90/99 to 97/99, refusals from 35/36 to 36/36 and language
+from 133/135 to 134/135. All 135 top-five lists and gold ranks were
+unchanged. Every run recorded zero blocked network attempts. Local
+responses can vary, including in spelling and punctuation.
+
+The original download path for the chapter was missing. The 2,743,223-byte
+[NCERT copy](https://ncert.nic.in/textbook/pdf/fhml101.pdf) matched the
+frozen SHA-256 `7e913dbed6dc5de053f1c3ac3385411315133e4b812ace6f361e09edf172c606`
+before the upload. The file stays outside Git. English F04 returned the
+correct digit `3`, which the language checker cannot classify.
+
+The comparisons use [library/travel](../evals/synthetic/verified-facts-27.json),
+[garden/college](../evals/synthetic/verified-facts-36.json),
+[Hindi chapter](../evals/fhml101/source-fields.json) and the original
+[observatory run](../evals/synthetic/observatory/results.json).
+Timing covers the complete Ask request, including refusals. Local machine
+load varied across runs. These timings do not establish a speed improvement.
+
+### Reproduce from backend
+
+Use new output paths for reruns. The evaluator refuses to overwrite results.
+The legacy `--held-out` switch selects garden/college.
+
+```powershell
+$env:PYTHONUTF8='1'
+$env:HF_HUB_OFFLINE='1'
+$env:HF_HUB_DISABLE_TELEMETRY='1'
+$env:LANGSMITH_TRACING='false'
+.\.venv\Scripts\python.exe -m app.vaani_eval ..\evals\synthetic\release-27.json
+.\.venv\Scripts\python.exe -m app.vaani_eval ..\evals\synthetic\release-36.json --held-out
+.\.venv\Scripts\python.exe -m app.fhml101_eval '..\results\fhml101.pdf' --output ..\evals\fhml101\release.json
+.\.venv\Scripts\python.exe -m app.vaani_eval ..\evals\synthetic\observatory\candidate.json --observatory
+```
