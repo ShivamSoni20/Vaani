@@ -14,7 +14,7 @@ from langsmith import tracing_context
 from pydantic import BaseModel, ConfigDict, Field
 
 from app import document_tools, hindi_passages, library, local_llm, memory
-from app.answer_units import render_units
+from app.answer_units import render_fragment
 
 library_lock = RLock()
 REFUSAL = {
@@ -290,8 +290,10 @@ async def verify(state):
     verdict = await local_llm.verify(state["resolved"], state["claims"], state["evidence"])
     if verdict == "passed" and state["trace"]["style"] == "Hinglish":
         for claim in state["claims"]:
-            if style(claim.text) == "English" and local_llm.copied_english(
-                claim.text, state["evidence"][claim.source]
+            # Render numeric units after verification. Reject copied English prose.
+            if local_llm.DEVANAGARI.search(claim.text) or (
+                style(claim.text) == "English"
+                and local_llm.copied_english(claim.text, state["evidence"][claim.source])
             ):
                 verdict = "wrong_style"
                 break
@@ -316,7 +318,9 @@ async def answer(state):
     sources = [rows[int(key) - 1] for key in dict.fromkeys(c.source for c in claims)]
 
     def render(group):
-        return " ".join(render_units(c.text, language) for c in group)
+        return " ".join(
+            render_fragment(c.text, language, state["evidence"][c.source]) for c in group
+        )
 
     if state["comparison"]:
         lines = []

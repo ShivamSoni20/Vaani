@@ -274,7 +274,8 @@ def test_rewrites_bounded(monkeypatch):
 
 
 def test_rewrite_preserves_scope_and_original_question(monkeypatch):
-    calls = simulate(monkeypatch, [{"query": "better"}, {"claims": [CLAIM]}, OK])
+    claim = dict(CLAIM, text="Amount 42 hai.")
+    calls = simulate(monkeypatch, [{"query": "better"}, {"claims": [claim]}, OK])
     seen = []
 
     def retrieve(q, doc):

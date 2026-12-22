@@ -48,3 +48,19 @@ def render_units(text: str, style: str) -> str:
         return f"{value} {forms[index]}"
 
     return _VALUE_UNIT.sub(replace, text)
+
+
+def render_fragment(text: str, style: str, source: str) -> str:
+    """Give short Hindi-derived Hinglish answers a sentence frame."""
+    from app.local_llm import hinglish_ok
+
+    text = render_units(text, style)
+    if (
+        style == "Hinglish"
+        and re.search(r"[\u0900-\u097f]", source)
+        and len(text.split()) <= 4
+        and re.fullmatch(r"[A-Za-z0-9 ]+", text.strip())
+        and not hinglish_ok(text)
+    ):
+        return f"Iska jawab hai “{text.strip()}”."
+    return text
