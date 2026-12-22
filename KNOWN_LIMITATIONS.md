@@ -16,6 +16,11 @@
   Roman Hindi words guide style selection. Mixed scripts, alternate spellings
   and terse follow-ups can produce the wrong style or topic. The model gets
   only a bounded extract of chat history. Start a new chat to change scope.
+- A short Hindi sentence may appear in Roman letters on a Hinglish retry.
+  Spelling and vowel length can vary. Direction checks cover the four
+  cardinal directions. Hindi words such as उत्तर also have other meanings.
+  The number-word check covers standalone English counts from zero through
+  twenty. Always check compound numbers, names and directions in the source.
 
 ## Inputs and coverage
 

@@ -3,6 +3,16 @@
 Local development milestones, newest first. See the [README](README.md) for
 current setup and measured synthetic results.
 
+## Local release candidate
+
+- Recheck short Hindi passages for Roman Hindi questions. Keep the surrounding
+  passage when a focused sentence omits a count. Preserve written counts and
+  reject unsupported compass directions and timetable answers to agent questions.
+- Retry copied English prose in Hinglish. Keep the selected source sentence
+  available to the verifier on cross-script retries.
+- Add a Windows launcher and a local ZIP builder with bundled UI notices.
+  See the [release guide](docs/vaani-release.md).
+
 ## Phase 5 · Evaluation and runtime audit · Unreleased
 
 - Recovered two synthetic false refusals. Vaani checks individual sentences

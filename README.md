@@ -115,6 +115,15 @@ Omit `--install` to verify them offline.
 
 ## Run on the configured Windows machine
 
+With Ollama running, open a dedicated PowerShell window in the project root.
+Run `.\Start-Vaani.ps1 -CheckOnly` for the local startup checks, then
+`.\Start-Vaani.ps1` to serve the UI and API. See the
+[release guide](docs/vaani-release.md) for the ZIP contents and rollback.
+For a local package, build the UI and run
+`.\backend\.venv\Scripts\python.exe backend\package_vaani.py` from a clean
+checkout. The ZIP and checksum go under `results/`. The package excludes
+models, documents, conversations, evaluations and the Python environment.
+
 If Ollama is already serving the project models, check that `ollama list`
 includes `qwen3:4b`. Otherwise run this in PowerShell from the project root.
 Quit any tray instance using a different model directory first.
