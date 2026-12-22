@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { Vaani } from "../main";
-import type { Trace } from "../RunTrace";
+import { RunTrace, type Trace } from "../RunTrace";
 
 const doc = { id: "fixture", name: "fixture.txt", pages: 1 };
 const trace: Trace = {
@@ -92,6 +92,18 @@ it("shows each retrieval attempt only in developer mode and distinguishes null f
   }
   fireEvent.click(screen.getByLabelText("Developer mode"));
   expect(screen.queryByText(trace.run_id)).not.toBeInTheDocument();
+});
+
+it("shows a sentence check separately from whole-chunk eligibility", () => {
+  const grade = { node: "grade", status: "ok", elapsed_ms: 2 };
+  const spans = [
+    { ...grade, sentence_dense: 0.47, evidence_ids: [] },
+    { ...grade, sentence_dense: 0.58, evidence_ids: ["fixture:1:0"] },
+  ];
+  render(<RunTrace trace={{ ...trace, spans, outcome: "answered" }} />);
+  fireEvent.click(screen.getByText(/Run trace · answered/));
+  expect(screen.getByText("Sentence cosine 0.4700 · No sentence qualified")).toBeVisible();
+  expect(screen.getByText("Sentence cosine 0.5800 · Evidence from fixture:1:0")).toBeVisible();
 });
 
 it("preserves a failed run's trace next to the error", async () => {

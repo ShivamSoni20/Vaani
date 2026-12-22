@@ -22,6 +22,8 @@ export type Trace = {
     elapsed_ms: number;
     status: string;
     hits?: Hit[];
+    sentence_dense?: number;
+    evidence_ids?: string[];
     verification?: string;
   }[];
 };
@@ -41,7 +43,7 @@ function Retrieval({ hits }: { hits: Hit[] }) {
             <th>Dense</th>
             <th>RRF</th>
             <th>Rerank</th>
-            <th>Eligible</th>
+            <th>Chunk eligible</th>
           </tr>
         </thead>
         <tbody>
@@ -91,6 +93,14 @@ export function RunTrace({ trace }: { trace: Trace }) {
             )}{" "}
             · {span.status}
             {span.verification && <> · {span.verification}</>} · {span.elapsed_ms} ms
+            {span.sentence_dense != null && (
+              <p className="mt-1 break-all tabular-nums">
+                Sentence cosine {span.sentence_dense.toFixed(4)} ·{" "}
+                {span.evidence_ids?.length
+                  ? "Evidence from " + span.evidence_ids.join(", ")
+                  : "No sentence qualified"}
+              </p>
+            )}
             {span.hits && <Retrieval hits={span.hits} />}
           </li>
         ))}
