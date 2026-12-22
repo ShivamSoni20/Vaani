@@ -88,6 +88,7 @@ def make_pdf(pages):
 
 def measure(case, language, reply, elapsed_ms, catalog, deeper):
     """Use the real Ask trace. Only expand a miss for full-list MRR, outside timing."""
+    from app.completeness import score
     from app.harness import REFUSAL
 
     trace = reply["trace"]
@@ -132,6 +133,7 @@ def measure(case, language, reply, elapsed_ms, catalog, deeper):
     return dict(
         case=case["id"],
         language=language,
+        completeness_ok=score(case["id"], reply["answer"], refused),
         routed_style=reply["style"],
         language_ok=language_ok(language, reply["answer"]),
         verification=trace.get("verification"),
@@ -180,6 +182,12 @@ def metrics(rows):
             language_passes=sum(r["language_ok"] for r in rows),
             non_refusals=len(replies),
             non_refusal_language_passes=sum(r["language_ok"] for r in replies),
+        )
+    if positives and all(r.get("completeness_ok") is not None for r in positives):
+        result.update(
+            completeness_passes=sum(r["completeness_ok"] for r in positives),
+            completeness_total=len(positives),
+            completeness_method="deterministic required-fact presence only",
         )
     return result
 
@@ -230,6 +238,7 @@ def run_questions(client, cases, catalog):
                 catalog,
                 lambda q=question: library.retrieve(q, depth=50),
             )
+            row["answer"] = reply["answer"]
             rows.append(row)
             print(
                 "Synthetic",
@@ -282,7 +291,7 @@ def main():
     summaries = {lang: metrics([r for r in rows if r["language"] == lang]) for lang in LANGUAGES}
     output = dict(
         synthetic=True,
-        dataset="held-out" if args.held_out else "regression",
+        dataset="garden-college-regression" if args.held_out else "library-travel-regression",
         limitation="AI-generated samples do not replace evaluation with real users.",
         started=started,
         finished=datetime.now().astimezone().isoformat(timespec="seconds"),
