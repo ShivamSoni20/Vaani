@@ -50,6 +50,8 @@ def test_language_adherence_keeps_refusals_separate():
         "multilingual-27.json",
         "multilingual-27-final.json",
         "multilingual-36.json",
+        "evidence-27.json",
+        "evidence-36.json",
     ],
 )
 def test_published_synthetic_run_matches_inputs_and_counts(filename):
@@ -119,6 +121,34 @@ def test_cross_language_runs_preserve_refusals_and_recover_misses(original, reru
         assert new["language_ok"]
         if not old["language_ok"]:
             assert not new["refused"] and new["routed_style"] == new["language"]
+
+
+@pytest.mark.parametrize(
+    "original,rerun,expected_recoveries",
+    [
+        ("multilingual-27-final.json", "evidence-27.json", set()),
+        ("multilingual-36.json", "evidence-36.json", {("H02", "Hindi"), ("H04", "Hinglish")}),
+    ],
+)
+def test_evidence_reruns_preserve_rankings_and_unsupported_refusals(
+    original, rerun, expected_recoveries
+):
+    before, after = [
+        json.loads((synthetic.ROOT / name).read_text(encoding="utf8")) for name in (original, rerun)
+    ]
+    for key in ("questions_sha256", "pages_sha256", "model", "bge_revision", "limits"):
+        assert before[key] == after[key]
+    recovered = set()
+    for old, new in zip(before["rows"], after["rows"], strict=True):
+        for key in ("case", "language", "gold", "rank", "top5", "language_ok"):
+            assert old[key] == new[key]
+        if not new["gold"]:
+            assert old["refusal_ok"] and new["refusal_ok"]
+            continue
+        assert new["citation_ok"] and new["verification"] == "passed"
+        if old["refused"]:
+            recovered.add((new["case"], new["language"]))
+    assert recovered == expected_recoveries
 
 
 def test_sample_questions_match_the_pdf_pages():
