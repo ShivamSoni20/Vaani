@@ -113,13 +113,46 @@ def test_roman_match_still_needs_verification(monkeypatch, supported):
     monkeypatch.setattr(library, "retrieve", lambda q, doc: [row])
     complete = AsyncMock(
         side_effect=[
+            {"roman": "Wrong Name"},
             dict(claims=[dict(text="The poet is Naresh Kumar.", source="1")]),
             dict(quote_id="1", supported=supported, answers_question=True),
         ]
     )
     monkeypatch.setattr(local_llm, "complete", complete)
     reply = asyncio.run(harness.run(QUESTION, limits=harness.Limits(max_regenerations=0)))
-    assert complete.await_count == 2
+    assert complete.await_count == 3
     assert reply["refused"] is not supported
     assert reply["sources"] == ([row] if supported else [])
     assert "नरेश" not in str(reply["trace"])
+
+
+def test_structured_field_excludes_wrong_titles_and_extra_claims():
+    valid = "The author is Naresh Kumar."
+    assert local_llm.grounded_field(QUESTION, VERSE, valid)
+    assert not local_llm.grounded_field("Who is the poet of Mumbai?", VERSE, valid)
+    for name in ("Kumar Naresh", "Naresh Kumar 22", "Naresh Kumar is ill", "Kumar"):
+        assert not local_llm.grounded_field(QUESTION, VERSE, f"The author is {name}.")
+
+
+@pytest.mark.parametrize("selection", ["0", "99", None, []])
+def test_retry_cannot_render_absent_or_invalid_clauses(monkeypatch, selection):
+    complete = AsyncMock(return_value={"clause": selection})
+    monkeypatch.setattr(local_llm, "complete", complete)
+    assert not asyncio.run(local_llm.translated_span(QUESTION, "English", "1", VERSE))
+    assert complete.await_count == 1
+
+
+def test_retry_requires_support_for_the_rendered_answer(monkeypatch):
+    complete = AsyncMock(
+        side_effect=[
+            {"clause": "1"},
+            {"roman_hindi": "Yeh laal hai."},
+            {"quote_id": "1", "supported": False, "answers_question": True},
+        ]
+    )
+    monkeypatch.setattr(local_llm, "complete", complete)
+    passage = "स्कूल\nपरिसर\nपेड़\nहरे\nहैं।"
+    question = "Ped kis rang ke hain?"
+    claims = asyncio.run(local_llm.translated_span(question, "Hinglish", "1", passage))
+    assert complete.await_args_list[1].args[1] == {"hindi": hp.compact(passage).rstrip("।")}
+    assert asyncio.run(local_llm.verify(question, claims, {"1": passage})) == "unsupported"

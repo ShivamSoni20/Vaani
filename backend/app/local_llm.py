@@ -143,6 +143,27 @@ def mark_times(evidence):
     return marked
 
 
+ROMAN_HINDI = re.compile(
+    r"\b(hai|hain|tha|thi|hoga|hogi|hota|hoti|chahiye|sakta|sakti|"
+    r"ka|ki|ke|ko|se|mein|tak|liye|par|aur|nahi|nahin|kar|karna|karta|karti|"
+    r"pehle|baad|din|ghante|ghanta|minat|mahine|rupaye|liye|ek|sakte)\b",
+    re.I,
+)
+ENGLISH_UNITS = re.compile(
+    r"\d+\s*(seconds?|minutes?|hours?|days?|weeks?|months?|years?|rupees?|percent)\b", re.I
+)
+
+
+def hinglish_ok(text):
+    """Check script, common Hindi grammar and numeric unit words."""
+    return bool(
+        not DEVANAGARI.search(text)
+        and ROMAN_HINDI.search(text)
+        and not ENGLISH_UNITS.search(text)
+        and "?" not in text
+    )
+
+
 def copied_english(text, passage):
     """Detect copied English prose, leaving names and short quantities alone."""
     words = " ".join(text.casefold().split()).strip(" .!?")
@@ -166,44 +187,75 @@ def quantity_statement(question):
     return None
 
 
+FIELD_TEMPLATES = {
+    "author": {
+        "Hindi": "रचनाकार {} हैं।",
+        "English": "The author is {}.",
+        "Hinglish": "Iske author {} hain.",
+    },
+    "word": {
+        "Hindi": "पहला शब्द {} है।",
+        "English": "The first word is {}.",
+        "Hinglish": "Pehla shabd {} hai.",
+    },
+}
+
+
+def same_transcription(roman, original):
+    """Require every word of an extracted field, in order, with no extra text."""
+    words = original.split()
+    return (
+        bool(re.fullmatch(r"[a-zA-Z]+(?: [a-zA-Z]+)*", roman))
+        and len(roman.split()) == len(words)
+        and all(
+            hindi.keys(a) and hindi.keys(a) == hindi.keys(b)
+            for a, b in zip(roman.split(), words, strict=True)
+        )
+    )
+
+
+def grounded_field(question, passage, claim):
+    field = hindi.requested_field(question, passage)
+    if not field:
+        return False
+    kind, value = field
+    for language, template in FIELD_TEMPLATES[kind].items():
+        if language == "Hindi":
+            if claim == template.format(value):
+                return True
+            continue
+        prefix, suffix = template.split("{}")
+        if claim.startswith(prefix) and claim.endswith(suffix):
+            rendered = claim[len(prefix) : -len(suffix)].strip()
+            if same_transcription(rendered, value):
+                return True
+    return False
+
+
 async def field_draft(language, source, kind, value):
     """Render an extracted value. The regular verifier still checks relevance and support."""
     if language != "Hindi":
         result = await complete(
             "Transliterate this Hindi name or word into Roman letters. Do not translate "
-            "its meaning. Return only the transliteration.",
+            "its meaning. Preserve vowel positions. Use standard spellings and capitalize "
+            "each name. Return only the transliteration.",
             dict(value=value),
             object_schema(roman={"type": "string", "pattern": r"^[A-Za-z ]+$"}),
         )
         roman = result.get("roman")
-        if (
-            not isinstance(roman, str)
-            or not hindi.keys(value)
-            or (hindi.keys(roman) != hindi.keys(value) or len(roman.split()) != len(value.split()))
-        ):
+        if not isinstance(roman, str) or not same_transcription(roman.strip(), value):
             return []
         value = roman.strip()
-    templates = {
-        "author": {
-            "Hindi": "रचनाकार {} हैं।",
-            "English": "The author is {}.",
-            "Hinglish": "Iske author {} hain.",
-        },
-        "word": {
-            "Hindi": "पहला शब्द {} है।",
-            "English": "The first word is {}.",
-            "Hinglish": "Pehla shabd {} hai.",
-        },
-    }
-    return [Claim(text=templates[kind][language].format(value), source=source)]
+    return [Claim(text=FIELD_TEMPLATES[kind][language].format(value), source=source)]
 
 
 async def layout_draft(question, language, evidence, retry):
     """Read line-wrapped Hindi in context. Never send a generated translation as support."""
-    if retry and len(evidence) == 1:
+    if len(evidence) == 1:
         source, passage = next(iter(evidence.items()))
-        if field := hindi.requested_field(question, passage):
-            return await field_draft(language, source, *field)
+        field = hindi.requested_field(question, passage)
+        if field and (extracted := await field_draft(language, source, *field)):
+            return extracted
     system = (
         "Read this Hindi text. Answer the question directly in one short sentence. "
         "If the requested information is absent, return empty claims. "
@@ -245,6 +297,10 @@ async def layout_draft(question, language, evidence, retry):
         data["evidence"] = {
             k: hindi.compact(hindi.retry_context(question, v)) for k, v in evidence.items()
         }
+        if language != "Hindi" and len(evidence) == 1 and not any(hints.values()):
+            source, passage = next(iter(evidence.items()))
+            if hindi.keys(question) & hindi.keys(passage):
+                return await translated_span(question, language, source, passage)
     if len(hints) == 1 and "terms" in next(iter(hints.values())):
         data = dict(evidence=hints, question=question)
         system = (
@@ -280,6 +336,41 @@ async def layout_draft(question, language, evidence, retry):
     if len(claims) != 1 or (language == "Hinglish" and DEVANAGARI.search(claims[0].text)):
         return []
     return claims
+
+
+async def translated_span(question, language, source, passage):
+    """Anchor a cross-script retry in a literal span before verifying the whole claim."""
+    context = hindi.compact(hindi.retry_context(question, passage))
+    parts = [s.strip() for s in re.split(r"[।,!?]", context) if DEVANAGARI.search(s)]
+    clauses = {str(i): part for i, part in enumerate(parts, 1)}
+    if not clauses:
+        return []
+    selected = await complete(
+        "Select the clause containing the answer itself, even when the subject is in "
+        "an earlier clause. For a how question select the method. Use 0 if absent.",
+        dict(clauses=clauses, question=question),
+        object_schema(clause={"type": "string", "enum": ["0", *clauses]}),
+    )
+    key = selected.get("clause")
+    if not isinstance(key, str) or key not in clauses:
+        return []
+    english = language == "English"
+    target = "english_translation" if english else "roman_hindi"
+    result = await complete(
+        "Give only the requested fact from the selected clause. No preface, no commentary. "
+        "Use English words only."
+        if english
+        else "Convert the Hindi input to Hinglish in Latin letters. Preserve all details. "
+        "For example, 'यह धीरे चलता है' becomes 'Yeh dheere chalta hai'.",
+        dict(question=question, selected_clause=clauses[key])
+        if english
+        else dict(hindi=clauses[key]),
+        object_schema(**{target: {"type": "string", "pattern": r"^[ -~]+$"}}),
+    )
+    answer = result.get(target)
+    if not isinstance(answer, str) or not 1 <= len(answer.strip()) <= 500 or "?" in answer:
+        return []
+    return [Claim(text=answer, source=source)]
 
 
 async def generate(question, language, evidence, retry, *, retry_style=False, retry_echo=False):
@@ -394,11 +485,18 @@ async def verify(question, claims, evidence):
         layout = hindi.multiline(passage)
         if layout and hindi.missing_requested_category(question, passage):
             return "off_topic"
+        if layout and grounded_field(question, passage, claim.text):
+            continue
         hint = hindi.layout_hint(question, passage) if layout else {}
         structured = layout and (hint or hindi.is_table(passage) or hindi.asks_why(question))
         candidates = hindi.blocks(passage) if structured else excerpts(passage)
         if layout and not structured:
             candidates = hindi.with_antecedent(passage, candidates)
+            # A title can occur repeatedly without its attribution. Prefer sentences
+            # containing the claim's distinctive terms as well as the question's.
+            if not DEVANAGARI.search(question):
+                terms = hindi.keys(question) | hindi.keys(claim.text)
+                candidates.sort(key=lambda s: len(terms & hindi.keys(s)), reverse=True)
         if layout and "?" in claim.text:
             return "off_topic"
         if (word := hint.get("filled_word_after_letter_groups")) and (
