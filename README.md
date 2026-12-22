@@ -13,6 +13,12 @@ See [known limitations](KNOWN_LIMITATIONS.md).
 
 ## Synthetic results
 
+The [new synthetic observatory evaluation](docs/vaani-evaluation.md#synthetic-held-out-evaluation-of-an-observatory-guide)
+found all 27 answerable pages in the top five. Vaani cited the expected
+page on 21/27 questions, passed 18/27 frozen required-fact checks and
+correctly refused 8/9 unsupported questions. The [walkthrough](docs/vaani-walkthrough.md)
+separates these first-run results from the three regression sets.
+
 On **22 December 2026**, Vaani answered **17/27 answerable questions
 with correct citations on the first held-out run** of a
 [frozen synthetic set](evals/synthetic/held-out/README.md) of 36 typed
@@ -34,7 +40,7 @@ After using those failures to improve retrieval and Hinglish responses,
 the [36-question regression](evals/synthetic/multilingual-36.json) reached
 27/27 retrieval hits, 25/27 correct citations and 9/9 correct refusals.
 After the two remaining false refusals were addressed, the
-[latest 36-question rerun](evals/synthetic/evidence-36.json) reached
+[36-question rerun](evals/synthetic/evidence-36.json) reached
 27/27 correct citations and kept 9/9 correct refusals. All 9/9 substantive
 Hinglish answers passed the language check. Only the first run measured
 performance on these documents before development.
