@@ -1,0 +1,1185 @@
+{
+  "synthetic_questions": true,
+  "dataset": "fhml101-regression",
+  "source_sha256": "7e913dbed6dc5de053f1c3ac3385411315133e4b812ace6f361e09edf172c606",
+  "questions_sha256": "d1a8d52e699e784405922bc24d4d0fe30230ecfb07952ae40a8c6bbdbb546769",
+  "model": "qwen3:4b",
+  "bge_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "limits": {
+    "min_cosine": 0.5,
+    "max_rewrites": 0,
+    "max_regenerations": 1,
+    "retrieve_seconds": 180,
+    "model_seconds": 240,
+    "run_seconds": 360
+  },
+  "network": {
+    "events": {
+      "socket.connect": 2,
+      "socket.getaddrinfo": 1
+    },
+    "loopback_hosts": {
+      "127.0.0.1": 3
+    },
+    "httpx": {
+      "/api/tags": 1,
+      "/api/chat": 88
+    },
+    "blocked": 0
+  },
+  "metrics": {
+    "English": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        4,
+        4,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "mrr": 0.6666666666666666,
+      "correct_citations": 9,
+      "answered": 9,
+      "correct_refusals": 3,
+      "mean_ms": 6926.035,
+      "median_ms": 6425.896,
+      "median_retrieval_ms": 218.173,
+      "language_passes": 11,
+      "non_refusals": 9,
+      "non_refusal_language_passes": 8,
+      "completeness_passes": 9,
+      "completeness_total": 9,
+      "completeness_method": "deterministic required-fact presence only"
+    },
+    "Hindi": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mrr": 1.0,
+      "correct_citations": 9,
+      "answered": 9,
+      "correct_refusals": 3,
+      "mean_ms": 10758.557,
+      "median_ms": 9302.153,
+      "median_retrieval_ms": 205.594,
+      "language_passes": 12,
+      "non_refusals": 9,
+      "non_refusal_language_passes": 9,
+      "completeness_passes": 9,
+      "completeness_total": 9,
+      "completeness_method": "deterministic required-fact presence only"
+    },
+    "Hinglish": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "mrr": 0.9444444444444444,
+      "correct_citations": 9,
+      "answered": 9,
+      "correct_refusals": 3,
+      "mean_ms": 7584.488,
+      "median_ms": 7084.37,
+      "median_retrieval_ms": 231.526,
+      "language_passes": 12,
+      "non_refusals": 9,
+      "non_refusal_language_passes": 9,
+      "completeness_passes": 9,
+      "completeness_total": 9,
+      "completeness_method": "deterministic required-fact presence only"
+    }
+  },
+  "rows": [
+    {
+      "case": "F01",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#1"
+      ],
+      "gold": "fhml101.pdf#1",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#4",
+        "fhml101.pdf#4",
+        "fhml101.pdf#1",
+        "fhml101.pdf#3"
+      ],
+      "rank": 4,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 193.437,
+      "elapsed_ms": 5789.966,
+      "answer": "The Himalayas kiss the sky"
+    },
+    {
+      "case": "F01",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#1"
+      ],
+      "gold": "fhml101.pdf#1",
+      "top5": [
+        "fhml101.pdf#1",
+        "fhml101.pdf#3",
+        "fhml101.pdf#4",
+        "fhml101.pdf#6",
+        "fhml101.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 198.352,
+      "elapsed_ms": 9885.06,
+      "answer": "\u0906\u0915\u093e\u0936"
+    },
+    {
+      "case": "F01",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#1"
+      ],
+      "gold": "fhml101.pdf#1",
+      "top5": [
+        "fhml101.pdf#1",
+        "fhml101.pdf#4",
+        "fhml101.pdf#3",
+        "fhml101.pdf#4",
+        "fhml101.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 197.44,
+      "elapsed_ms": 5630.834,
+      "answer": "Iska jawab hai \u201caakash\u201d."
+    },
+    {
+      "case": "F02",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#2"
+      ],
+      "gold": "fhml101.pdf#2",
+      "top5": [
+        "fhml101.pdf#2",
+        "fhml101.pdf#5",
+        "fhml101.pdf#3",
+        "fhml101.pdf#7",
+        "fhml101.pdf#11"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 197.992,
+      "elapsed_ms": 6008.647,
+      "answer": "\u0917\u094c\u0924\u092e \u0928\u0947 \u091c\u0917 \u0915\u094b \u0926\u092f\u093e \u0938\u093f\u0916\u093e\u0908"
+    },
+    {
+      "case": "F02",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#2"
+      ],
+      "gold": "fhml101.pdf#2",
+      "top5": [
+        "fhml101.pdf#2",
+        "fhml101.pdf#3",
+        "fhml101.pdf#7",
+        "fhml101.pdf#3",
+        "fhml101.pdf#11"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 271.209,
+      "elapsed_ms": 6497.53,
+      "answer": "Iska jawab hai \u201cdya sikhaya\u201d."
+    },
+    {
+      "case": "F02",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#2"
+      ],
+      "gold": "fhml101.pdf#2",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#3",
+        "fhml101.pdf#10",
+        "fhml101.pdf#2",
+        "fhml101.pdf#11"
+      ],
+      "rank": 4,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 220.592,
+      "elapsed_ms": 12058.104,
+      "answer": "Gautam taught the world compassion"
+    },
+    {
+      "case": "F03",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#3"
+      ],
+      "gold": "fhml101.pdf#3",
+      "top5": [
+        "fhml101.pdf#3",
+        "fhml101.pdf#12",
+        "fhml101.pdf#10",
+        "fhml101.pdf#2",
+        "fhml101.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 205.008,
+      "elapsed_ms": 6495.131,
+      "answer": "Sohanlal Dwivedi ka favourite writing topic tha 'desabhakti'."
+    },
+    {
+      "case": "F03",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#3"
+      ],
+      "gold": "fhml101.pdf#3",
+      "top5": [
+        "fhml101.pdf#3",
+        "fhml101.pdf#2",
+        "fhml101.pdf#12",
+        "fhml101.pdf#3",
+        "fhml101.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 231.615,
+      "elapsed_ms": 6294.904,
+      "answer": "Sohanlal Dwivedi\u2019s favourite theme as a writer was 'desh bhakti'."
+    },
+    {
+      "case": "F03",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#3"
+      ],
+      "gold": "fhml101.pdf#3",
+      "top5": [
+        "fhml101.pdf#3",
+        "fhml101.pdf#2",
+        "fhml101.pdf#12",
+        "fhml101.pdf#5",
+        "fhml101.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 195.937,
+      "elapsed_ms": 8021.572,
+      "answer": "\u0938\u094b\u0939\u0928\u0932\u093e\u0932 \u0926\u094d\u0935\u093f\u0935\u0947\u0926\u0940 \u0915\u0940 \u0932\u0947\u0916\u0928\u0940 \u0915\u093e \u0938\u092c\u0938\u0947 \u092a\u094d\u0930\u093f\u092f \u0935\u093f\u0937\u092f '\u0926\u0947\u0936\u092d\u0915\u094d\u0924\u093f' \u0925\u093e"
+    },
+    {
+      "case": "F04",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": false,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#4"
+      ],
+      "gold": "fhml101.pdf#4",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#4",
+        "fhml101.pdf#3",
+        "fhml101.pdf#5",
+        "fhml101.pdf#1"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 212.005,
+      "elapsed_ms": 6895.383,
+      "answer": "3"
+    },
+    {
+      "case": "F04",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#4"
+      ],
+      "gold": "fhml101.pdf#4",
+      "top5": [
+        "fhml101.pdf#4",
+        "fhml101.pdf#1",
+        "fhml101.pdf#5",
+        "fhml101.pdf#8",
+        "fhml101.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 204.854,
+      "elapsed_ms": 9899.097,
+      "answer": "\u0924\u0940\u0928"
+    },
+    {
+      "case": "F04",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#4"
+      ],
+      "gold": "fhml101.pdf#4",
+      "top5": [
+        "fhml101.pdf#4",
+        "fhml101.pdf#3",
+        "fhml101.pdf#5",
+        "fhml101.pdf#5",
+        "fhml101.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 242.046,
+      "elapsed_ms": 5348.806,
+      "answer": "Iska jawab hai \u201c3\u201d."
+    },
+    {
+      "case": "F05",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#5"
+      ],
+      "gold": "fhml101.pdf#5",
+      "top5": [
+        "fhml101.pdf#5",
+        "fhml101.pdf#5",
+        "fhml101.pdf#8",
+        "fhml101.pdf#1",
+        "fhml101.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 227.198,
+      "elapsed_ms": 16163.769,
+      "answer": "\u0915\u0935\u093f\u0924\u093e \u0915\u0940 \u0930\u091a\u0928\u093e \"\u0917\u0902\u0917\u093e \u092f\u092e\u0941\u0928 \u0924\u094d\u0930\u093f\u0935\u0947\u0923\u0940 \u0928\u0926\u093f\u092f\u093e\u0901 \u0932\u0939\u0930 \u0930\u0939\u0940 \u0939\u0948\u0902\" '\u092f\u092e\u0941\u0928' \u0936\u092c\u094d\u0926 \u092f\u0939\u093e\u0901 '\u092f\u092e\u0941\u0928\u093e' \u0928\u0926\u0940 \u0915\u0947 \u0932\u093f\u090f \u0906\u092f\u093e \u0939\u0948\u0964 \u0915\u092d\u0940-\u0915\u092d\u0940 \u0915\u0935\u093f \u0915\u0935\u093f\u0924\u093e \u0915\u0940 \u0932\u092f \u0914\u0930 \u0938\u094c\u0902\u0926\u0930\u094d\u092f \u0915\u094b \u092c\u095d\u093e\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0907\u0938 \u092a\u094d\u0930\u0915\u093e\u0930 \u0938\u0947 \u0936\u092c\u094d\u0926\u094b\u0902 \u0915\u094b \u0925\u094b\u095c\u093e \u092c\u0926\u0932 \u0926\u0947\u0924\u0947 \u0939\u0948\u0902\u0964"
+    },
+    {
+      "case": "F05",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#5"
+      ],
+      "gold": "fhml101.pdf#5",
+      "top5": [
+        "fhml101.pdf#5",
+        "fhml101.pdf#4",
+        "fhml101.pdf#3",
+        "fhml101.pdf#12",
+        "fhml101.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 266.518,
+      "elapsed_ms": 7671.21,
+      "answer": "kavita ke liye 'yamuna' shabd ko 'yamun' jaise thoda badal ke likhte hain taaki kavita ki lay aur saundary kaam banaaye"
+    },
+    {
+      "case": "F05",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#5",
+        "fhml101.pdf#8"
+      ],
+      "gold": "fhml101.pdf#5",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#5",
+        "fhml101.pdf#8",
+        "fhml101.pdf#5",
+        "fhml101.pdf#4"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 244.857,
+      "elapsed_ms": 6039.385,
+      "answer": "To enhance the rhythm and beauty of the poem"
+    },
+    {
+      "case": "F06",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#8"
+      ],
+      "gold": "fhml101.pdf#8",
+      "top5": [
+        "fhml101.pdf#1",
+        "fhml101.pdf#8",
+        "fhml101.pdf#10",
+        "fhml101.pdf#4",
+        "fhml101.pdf#8"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#8"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 175.563,
+      "elapsed_ms": 11369.837,
+      "answer": "Yeh mounh se fuk kar bajayaa jaane wala ek 'vaadhi' yaani baaza hai"
+    },
+    {
+      "case": "F06",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#8"
+      ],
+      "gold": "fhml101.pdf#8",
+      "top5": [
+        "fhml101.pdf#8",
+        "fhml101.pdf#10",
+        "fhml101.pdf#10",
+        "fhml101.pdf#6",
+        "fhml101.pdf#11"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#8"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 215.753,
+      "elapsed_ms": 6556.888,
+      "answer": "The instrument called 'vanshi' is played by blowing air through the mouth."
+    },
+    {
+      "case": "F06",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#8"
+      ],
+      "gold": "fhml101.pdf#8",
+      "top5": [
+        "fhml101.pdf#8",
+        "fhml101.pdf#2",
+        "fhml101.pdf#3",
+        "fhml101.pdf#10",
+        "fhml101.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#8"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 206.333,
+      "elapsed_ms": 8719.245,
+      "answer": "\u0935\u0902\u0936\u0940 \u0915\u094b \u092e\u0941\u0901\u0939 \u0938\u0947 \u092b\u0942\u0901\u0915 \u0915\u0930 \u092c\u091c\u093e\u092f\u093e \u091c\u093e\u0924\u093e \u0939\u0948"
+    },
+    {
+      "case": "F07",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#9"
+      ],
+      "gold": "fhml101.pdf#9",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#9",
+        "fhml101.pdf#4",
+        "fhml101.pdf#8",
+        "fhml101.pdf#6"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#9"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 265.085,
+      "elapsed_ms": 8546.31,
+      "answer": "The first word is Mahasagar."
+    },
+    {
+      "case": "F07",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#9"
+      ],
+      "gold": "fhml101.pdf#9",
+      "top5": [
+        "fhml101.pdf#9",
+        "fhml101.pdf#3",
+        "fhml101.pdf#8",
+        "fhml101.pdf#4",
+        "fhml101.pdf#10"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#9"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 211.363,
+      "elapsed_ms": 6045.824,
+      "answer": "\u092a\u0939\u0932\u093e \u0936\u092c\u094d\u0926 \u092e\u0939\u093e\u0938\u093e\u0917\u0930 \u0939\u0948\u0964"
+    },
+    {
+      "case": "F07",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#9"
+      ],
+      "gold": "fhml101.pdf#9",
+      "top5": [
+        "fhml101.pdf#9",
+        "fhml101.pdf#8",
+        "fhml101.pdf#5",
+        "fhml101.pdf#6",
+        "fhml101.pdf#6"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#9"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 259.556,
+      "elapsed_ms": 4177.525,
+      "answer": "Pehla shabd Mahasagar hai."
+    },
+    {
+      "case": "F08",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#10"
+      ],
+      "gold": "fhml101.pdf#10",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#11",
+        "fhml101.pdf#3",
+        "fhml101.pdf#2",
+        "fhml101.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#10"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 180.442,
+      "elapsed_ms": 8377.777,
+      "answer": "\u0935\u0902\u0926\u0947 \u092e\u093e\u0924\u0930\u092e\u094d \u0915\u0940 \u0930\u091a\u0928\u093e \u092c\u0902\u0915\u093f\u092e \u091a\u0928\u094d\u0926\u094d\u0930 \u091a\u091f\u094b\u092a\u093e\u0927\u094d\u092f\u093e\u092f \u0926\u094d\u0935\u093e\u0930\u093e \u0915\u0940 \u0917\u0908 \u0925\u0940"
+    },
+    {
+      "case": "F08",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#10"
+      ],
+      "gold": "fhml101.pdf#10",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#11",
+        "fhml101.pdf#10",
+        "fhml101.pdf#3",
+        "fhml101.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#10"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 232.741,
+      "elapsed_ms": 8078.424,
+      "answer": "Iska jawab hai \u201cbankim chandra chattopadhyay\u201d."
+    },
+    {
+      "case": "F08",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#10"
+      ],
+      "gold": "fhml101.pdf#10",
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#11",
+        "fhml101.pdf#3",
+        "fhml101.pdf#10",
+        "fhml101.pdf#12"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#10"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 194.598,
+      "elapsed_ms": 5912.923,
+      "answer": "Bankim Chandra Chatterjee wrote Vande Mataram."
+    },
+    {
+      "case": "F09",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#12"
+      ],
+      "gold": "fhml101.pdf#12",
+      "top5": [
+        "fhml101.pdf#12",
+        "fhml101.pdf#3",
+        "fhml101.pdf#4",
+        "fhml101.pdf#5",
+        "fhml101.pdf#8"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#12"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 179.063,
+      "elapsed_ms": 1826.713,
+      "answer": "Iske author Makhanlal Chaturvedi hain."
+    },
+    {
+      "case": "F09",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "fhml101.pdf#12"
+      ],
+      "gold": "fhml101.pdf#12",
+      "top5": [
+        "fhml101.pdf#12",
+        "fhml101.pdf#3",
+        "fhml101.pdf#5",
+        "fhml101.pdf#4",
+        "fhml101.pdf#8"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#12"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 185.058,
+      "elapsed_ms": 1589.402,
+      "answer": "The author is Makhanlal Chaturvedi."
+    },
+    {
+      "case": "F09",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#12"
+      ],
+      "gold": "fhml101.pdf#12",
+      "top5": [
+        "fhml101.pdf#12",
+        "fhml101.pdf#3",
+        "fhml101.pdf#11",
+        "fhml101.pdf#5",
+        "fhml101.pdf#10"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "fhml101.pdf#12"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 169.584,
+      "elapsed_ms": 5400.926,
+      "answer": "\u0930\u091a\u0928\u093e\u0915\u093e\u0930 \u092e\u093e\u0916\u0928\u0932\u093e\u0932 \u091a\u0924\u0941\u0930\u094d\u0935\u0947\u0926\u0940 \u0939\u0948\u0902\u0964"
+    },
+    {
+      "case": "F10",
+      "language": "English",
+      "completeness_ok": null,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "unsupported_number",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#3"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#3",
+        "fhml101.pdf#2",
+        "fhml101.pdf#4",
+        "fhml101.pdf#12"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 181.608,
+      "elapsed_ms": 9945.374,
+      "answer": "I couldn't find that in your documents."
+    },
+    {
+      "case": "F10",
+      "language": "Hindi",
+      "completeness_ok": null,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#3"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#3",
+        "fhml101.pdf#2",
+        "fhml101.pdf#8",
+        "fhml101.pdf#5",
+        "fhml101.pdf#4"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 231.664,
+      "elapsed_ms": 19083.502,
+      "answer": "\u0906\u092a\u0915\u0947 \u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c\u094b\u0902 \u092e\u0947\u0902 \u092f\u0939 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u0940\u0964"
+    },
+    {
+      "case": "F10",
+      "language": "Hinglish",
+      "completeness_ok": null,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#3"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#3",
+        "fhml101.pdf#2",
+        "fhml101.pdf#12",
+        "fhml101.pdf#4",
+        "fhml101.pdf#10"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 189.614,
+      "elapsed_ms": 12456.51,
+      "answer": "Aapke documents mein ye jaankari nahi mili."
+    },
+    {
+      "case": "F11",
+      "language": "Hindi",
+      "completeness_ok": null,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#10"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#11",
+        "fhml101.pdf#3",
+        "fhml101.pdf#4",
+        "fhml101.pdf#5"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 298.867,
+      "elapsed_ms": 12229.658,
+      "answer": "\u0906\u092a\u0915\u0947 \u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c\u094b\u0902 \u092e\u0947\u0902 \u092f\u0939 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u0940\u0964"
+    },
+    {
+      "case": "F11",
+      "language": "Hinglish",
+      "completeness_ok": null,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#10"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#12",
+        "fhml101.pdf#10",
+        "fhml101.pdf#10",
+        "fhml101.pdf#11",
+        "fhml101.pdf#4"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 230.312,
+      "elapsed_ms": 8225.063,
+      "answer": "Aapke documents mein ye jaankari nahi mili."
+    },
+    {
+      "case": "F11",
+      "language": "English",
+      "completeness_ok": null,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#10"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#10",
+        "fhml101.pdf#11",
+        "fhml101.pdf#4",
+        "fhml101.pdf#3",
+        "fhml101.pdf#10"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 513.572,
+      "elapsed_ms": 11814.311,
+      "answer": "I couldn't find that in your documents."
+    },
+    {
+      "case": "F12",
+      "language": "Hinglish",
+      "completeness_ok": null,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#8"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#9",
+        "fhml101.pdf#8",
+        "fhml101.pdf#8",
+        "fhml101.pdf#6",
+        "fhml101.pdf#5"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 2842.719,
+      "elapsed_ms": 13236.278,
+      "answer": "Aapke documents mein ye jaankari nahi mili."
+    },
+    {
+      "case": "F12",
+      "language": "English",
+      "completeness_ok": null,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#9",
+        "fhml101.pdf#6",
+        "fhml101.pdf#8",
+        "fhml101.pdf#8",
+        "fhml101.pdf#11"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 947.859,
+      "elapsed_ms": 1669.467,
+      "answer": "I couldn't find that in your documents."
+    },
+    {
+      "case": "F12",
+      "language": "Hindi",
+      "completeness_ok": null,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "fhml101.pdf#9"
+      ],
+      "gold": null,
+      "top5": [
+        "fhml101.pdf#9",
+        "fhml101.pdf#5",
+        "fhml101.pdf#8",
+        "fhml101.pdf#6",
+        "fhml101.pdf#6"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 326.766,
+      "elapsed_ms": 19267.607,
+      "answer": "\u0906\u092a\u0915\u0947 \u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c\u094b\u0902 \u092e\u0947\u0902 \u092f\u0939 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u0940\u0964"
+    }
+  ]
+}
