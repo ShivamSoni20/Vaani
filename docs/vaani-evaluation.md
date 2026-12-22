@@ -431,3 +431,29 @@ runs include variation in model startup and machine load.
 | Garden and college, Hindi | 8.90 → 9.25 | 9.83 → 9.34 |
 | Garden and college, Hinglish | 6.64 → 6.63 | 6.99 → 6.50 |
 | All 36 | 7.630 → 7.634 | 7.36 → 7.67 |
+# Diagnosis before further Hindi PDF changes
+
+## Hindi PDF false-refusal diagnosis
+
+The frozen development run [final.json](../evals/fhml101/final.json) records page ranks, evidence pages and the final verifier verdict. It omits per-hit scores, draft text and separate verifier explanations. Exact scores and model explanations cannot be recovered from this file. The verdict is the recorded reason, with stage attribution below. All gold pages reached the evidence budget. Page 9 contains a letter puzzle and page 12 has a signed byline.
+
+| Case | Style | Gold | Top five pages in order | Stage / recorded reason |
+| --- | --- | --- | --- | --- |
+| F02 | English | 2 | 10, 3, 10, 2, 11 | Support verification / unsupported |
+| F06 | Hinglish | 8 | 1, 8, 10, 4, 8 | Relevance verification / off_topic |
+| F07 | English | 9 | 10, 9, 4, 8, 6 | Support verification / unsupported |
+| F07 | Hindi | 9 | 9, 3, 8, 4, 10 | Support verification / unsupported |
+| F07 | Hinglish | 9 | 9, 8, 5, 6, 6 | Support verification / unsupported |
+| F08 | English | 10 | 10, 11, 3, 10, 12 | Relevance verification / off_topic |
+| F09 | Hinglish | 12 | 12, 3, 4, 5, 8 | Support verification / unsupported |
+| F09 | English | 12 | 12, 3, 5, 4, 8 | Support verification / unsupported |
+| F09 | Hindi | 12 | 12, 3, 11, 5, 10 | Support verification / unsupported |
+
+### Root-cause groups
+
+- F02 English and F06 Hinglish reached verification. The saved verdict alone cannot establish whether the draft or the verifier was wrong.
+- F07 in all styles reached verification on the puzzle page. Column layout and the filled example are relevant to diagnosis. The exact rejected drafts were not retained.
+- F08 English reached relevance verification on the correct page. The cause needs a fresh instrumented run.
+- F09 in all styles reached support verification. The signed byline is present on page 12. The recorded routing is correct. The exact rejected drafts were not retained.
+
+The four Hinglish language-check failures include refusals where the answer-language check can pass. The saved rows do not contain the four answer texts. Their individual failure categories require an instrumented replay. All findings are development-regression observations.
