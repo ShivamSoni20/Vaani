@@ -8,6 +8,8 @@ import httpx
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from app import hindi_passages as hindi
+
 MODEL = "qwen3:4b"
 HOST = "http://127.0.0.1:11434"
 DEVANAGARI = re.compile(r"[\u0900-\u097f]")
@@ -164,6 +166,122 @@ def quantity_statement(question):
     return None
 
 
+async def field_draft(language, source, kind, value):
+    """Render an extracted value. The regular verifier still checks relevance and support."""
+    if language != "Hindi":
+        result = await complete(
+            "Transliterate this Hindi name or word into Roman letters. Do not translate "
+            "its meaning. Return only the transliteration.",
+            dict(value=value),
+            object_schema(roman={"type": "string", "pattern": r"^[A-Za-z ]+$"}),
+        )
+        roman = result.get("roman")
+        if (
+            not isinstance(roman, str)
+            or not hindi.keys(value)
+            or (hindi.keys(roman) != hindi.keys(value) or len(roman.split()) != len(value.split()))
+        ):
+            return []
+        value = roman.strip()
+    templates = {
+        "author": {
+            "Hindi": "रचनाकार {} हैं।",
+            "English": "The author is {}.",
+            "Hinglish": "Iske author {} hain.",
+        },
+        "word": {
+            "Hindi": "पहला शब्द {} है।",
+            "English": "The first word is {}.",
+            "Hinglish": "Pehla shabd {} hai.",
+        },
+    }
+    return [Claim(text=templates[kind][language].format(value), source=source)]
+
+
+async def layout_draft(question, language, evidence, retry):
+    """Read line-wrapped Hindi in context. Never send a generated translation as support."""
+    if retry and len(evidence) == 1:
+        source, passage = next(iter(evidence.items()))
+        if field := hindi.requested_field(question, passage):
+            return await field_draft(language, source, *field)
+    system = (
+        "Read this Hindi text. Answer the question directly in one short sentence. "
+        "If the requested information is absent, return empty claims. "
+        "Do not infer missing facts from a name or a related event. "
+        "Copy the meaning of the answer, not the question. " + STYLE[language]
+    )
+    if hindi.asks_why(question):
+        system += " Explain the author's reason or purpose. An example alone is not a reason."
+        reasons = {
+            key: " ".join(s for s in hindi.blocks(text) if hindi.gives_reason(s))
+            for key, text in evidence.items()
+        }
+        evidence = {key: text for key, text in reasons.items() if text}
+        if not evidence:
+            return []
+    if any(hindi.is_table(s) for s in evidence.values()):
+        system += (
+            " Read tables by column. List numbers are not values. Match the term to its "
+            "definition by meaning. A filled example can follow the unsolved rows."
+        )
+    if retry:
+        system += " Previous draft failed. Give just the requested fact, preserving its meaning."
+    if any(hindi.byline(question, s) for s in evidence.values()):
+        system += " The signature after the dash is the author's name. Give that name."
+    text = {"type": "string"}
+    if language in {"Hinglish", "English"}:
+        text["pattern"] = r"^[ -~₹°–—’]+$"
+    hints = {k: hindi.layout_hint(question, s) for k, s in evidence.items()}
+    data = dict(evidence={k: hindi.compact(v) for k, v in evidence.items()}, question=question)
+    if any(hints.values()):
+        data["layout"] = hints
+    if retry and not hindi.asks_why(question):
+        system = (
+            "Answer the question using only this Hindi excerpt. Return empty claims if "
+            "the exact fact requested is absent. Give the shortest answer including "
+            "the requested name, number or action. A signature indicates authorship. "
+            + STYLE[language]
+        )
+        data["evidence"] = {
+            k: hindi.compact(hindi.retry_context(question, v)) for k, v in evidence.items()
+        }
+    if len(hints) == 1 and "terms" in next(iter(hints.values())):
+        data = dict(evidence=hints, question=question)
+        system = (
+            "The exercise contains terms and shuffled definitions. Use meaning, never list "
+            "position. Find the definition that answers the question and give the requested "
+            "value in words. Return empty claims if no definition answers. " + STYLE[language]
+        )
+    field = {
+        "Hinglish": "roman_hindi_answer",
+        "English": "english_answer",
+        "Hindi": "hindi_answer",
+    }[language]
+    if not retry and hindi.asks_why(question) and language != "English":
+        field = "text"
+    else:
+        system += " Give the actual value. Use a statement, never a question."
+    if language == "Hinglish" and re.search(r"\b(kise|kisko)\b", question, re.I):
+        system += " State the object of the action with 'ko'. Do not reverse subject and object."
+    claim = object_schema(source={"type": "string", "enum": list(evidence)}, **{field: text})
+    result = await complete(
+        system,
+        data,
+        object_schema(claims=dict(type="array", items=claim, maxItems=1)),
+    )
+    if isinstance(result.get("claims"), list):
+        for item in result["claims"]:
+            if isinstance(item, dict) and field in item:
+                item["text"] = item.pop(field)
+    try:
+        claims = Draft.model_validate(result).claims
+    except ValidationError:
+        return []
+    if len(claims) != 1 or (language == "Hinglish" and DEVANAGARI.search(claims[0].text)):
+        return []
+    return claims
+
+
 async def generate(question, language, evidence, retry, *, retry_style=False, retry_echo=False):
     romanize = language == "Hinglish" and any(DEVANAGARI.search(s) for s in evidence.values())
     text_schema = {"type": "string"}
@@ -273,7 +391,26 @@ async def verify(question, claims, evidence):
         passage = evidence.get(claim.source)
         if not passage:
             return "invalid_citation"
-        candidates = excerpts(passage)
+        layout = hindi.multiline(passage)
+        if layout and hindi.missing_requested_category(question, passage):
+            return "off_topic"
+        hint = hindi.layout_hint(question, passage) if layout else {}
+        structured = layout and (hint or hindi.is_table(passage) or hindi.asks_why(question))
+        candidates = hindi.blocks(passage) if structured else excerpts(passage)
+        if layout and not structured:
+            candidates = hindi.with_antecedent(passage, candidates)
+        if layout and "?" in claim.text:
+            return "off_topic"
+        if (word := hint.get("filled_word_after_letter_groups")) and (
+            word not in claim.text and not (hindi.keys(word) & hindi.keys(claim.text))
+        ):
+            return "off_topic"
+        if layout and (name := hindi.byline(question, passage)):
+            candidates = [s for s in candidates if name in s]
+        if layout and hindi.asks_why(question):
+            if not hindi.gives_reason(claim.text):
+                return "off_topic"
+            candidates = [s for s in candidates if hindi.gives_reason(s)]
         if not candidates:
             return "invalid_quote"
         # A sentence missing the claimed value cannot support that claim, even
@@ -285,7 +422,7 @@ async def verify(question, claims, evidence):
         # Competing Devanagari strings can be hard to copy in constrained
         # decoding. Keep literal selection elsewhere, where it has been more
         # reliable at rejecting an unsupported claim.
-        use_ids = len(candidates) > 1 and any(DEVANAGARI.search(s) for s in candidates)
+        use_ids = layout or (len(candidates) > 1 and any(DEVANAGARI.search(s) for s in candidates))
         numbered = {str(i): s for i, s in enumerate(candidates, 1)} if use_ids else {}
         selection = (
             "Select one exact quote by its sentence ID. "
@@ -293,6 +430,29 @@ async def verify(question, claims, evidence):
             else "Select one exact quote. "
         )
         field = "quote_id" if numbered else "quote"
+        if structured:
+            selection += (
+                "Read the Hindi text in context. Accept faithful paraphrases, Romanized names, "
+                "an author signed after a dash, and definitions in matching tables. "
+                "A question in a worksheet is not proof of its answer. "
+            )
+        display = (
+            {k: hindi.compact(v) for k, v in numbered.items()} if layout and hint else numbered
+        )
+        data = dict(sentences=display or candidates, question=question, claim=claim.text)
+        if hint:
+            data["layout"] = hint
+        if "terms" in hint:
+            # The full column block is still the literal support candidate.
+            data = dict(sentences={"1": hint}, question=question, claim=claim.text)
+        if hint and hindi.requested_field(question, passage):
+            # Keep the linked title or column label in scope when checking a
+            # name. The raw block and source ID are retained for provenance.
+            selection += (
+                "The layout fields are extracted from this very page. A signature credits "
+                "the work in the heading. The filled word follows the letter groups. "
+                "Check the requested field and its spelling across scripts."
+            )
         result = await complete(
             selection + "Set supported to true only when all facts in the claim "
             "follow from that quote, allowing translations. Set answers_question to true only "
@@ -300,7 +460,7 @@ async def verify(question, claims, evidence):
             "subject, property and units. For a question asking for a specific value, both "
             "must give that value. Merely mentioning the topic or stating that something "
             "exists is insufficient. If unsure, return false.",
-            dict(sentences=numbered or candidates, question=question, claim=claim.text),
+            data,
             object_schema(
                 **{field: {"type": "string", "enum": list(numbered) or candidates}},
                 supported={"type": "boolean"},

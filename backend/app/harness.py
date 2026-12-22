@@ -13,7 +13,7 @@ from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 from pydantic import BaseModel, ConfigDict, Field
 
-from app import document_tools, library, local_llm, memory
+from app import document_tools, hindi_passages, library, local_llm, memory
 from app.answer_units import render_units
 
 library_lock = RLock()
@@ -54,6 +54,7 @@ class State(TypedDict, total=False):
     has_hits: bool
     evidence: dict[str, str]
     focus: str | None
+    cross_script: bool
     claims: list[local_llm.Claim]
     reply: dict
     session: memory.Session | None
@@ -65,6 +66,9 @@ class State(TypedDict, total=False):
 def style(q):
     if local_llm.DEVANAGARI.search(q):
         return "Hindi"
+    # A Romanized title can contain Hindi particles inside an English question.
+    if re.match(r"^\s*(who|what|where|when|why|how)\s+(is|was|are|were|did|do|does)\b", q, re.I):
+        return "English"
     if re.search(
         r"\b(kais[aei]|kya|hai|hain|mein|kab|kitn[aei]|kahan|karu|batao|mujhe|nahi|ka|ki|ke)\b",
         q,
@@ -199,18 +203,26 @@ async def focused_match(state):
 async def grade(state):
     rows = [row for row in state["rows"] if eligible(row, state)]
     focus = None
+    cross_script = False
     if not rows and state["tool"] == "search_documents":
         match = await focused_match(state)
         if match:
             row, focus = match
             rows = [row]
+        elif state["trace"]["style"] != "Hindi" and state["limits"].min_cosine == 0.50:
+            # An independent lexical route for Romanized terms in Hindi layouts.
+            candidate = hindi_passages.matches(state["resolved"], state["rows"])
+            if candidate:
+                rows = [candidate]
+                cross_script = True
+                state["trace"]["spans"][-1]["roman_match"] = candidate["id"]
     evidence = local_llm.evidence_for(rows, balanced=state["tool"] != "search_documents")
     if state["comparison"] and {rows[int(i) - 1]["document_id"] for i in evidence} != set(
         state["comparison"]
     ):
         evidence = {}
     state["trace"]["spans"][-1]["evidence_ids"] = [rows[int(i) - 1]["id"] for i in evidence]
-    return {"rows": rows, "evidence": evidence, "focus": focus}
+    return {"rows": rows, "evidence": evidence, "focus": focus, "cross_script": cross_script}
 
 
 def after_grade(state):
@@ -237,6 +249,12 @@ async def generate(state):
         trace["regenerations"] += 1
 
     async def draft(evidence):
+        if (
+            state["tool"] == "search_documents"
+            and (state["cross_script"] or retry or hindi_passages.asks_why(state["resolved"]))
+            and any(hindi_passages.multiline(s) for s in evidence.values())
+        ):
+            return await local_llm.layout_draft(state["resolved"], trace["style"], evidence, retry)
         return await local_llm.generate(
             state["resolved"],
             trace["style"],

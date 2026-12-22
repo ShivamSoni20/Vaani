@@ -2,7 +2,50 @@
 
 import json
 
-from app import fhml101_eval, synthetic, vaani_eval
+import pytest
+
+from app import fhml101_eval, hindi_passages, library, synthetic, vaani_eval
+
+
+@pytest.mark.parametrize("pages", [synthetic.PAGES, synthetic.HELD_PAGES])
+def test_earlier_fixtures_do_not_trigger_hindi_layout_handling(pages):
+    for name, items in synthetic.source(pages)["documents"].items():
+        for text in library.extract(name, vaani_eval.make_pdf(items)):
+            assert not hindi_passages.multiline(text)
+
+
+@pytest.mark.parametrize(
+    "folder,baseline,rerun",
+    [
+        (synthetic.ROOT, "evidence-27", "hindi-pdf-27"),
+        (synthetic.ROOT, "evidence-36", "hindi-pdf-36"),
+        (fhml101_eval.ROOT, "results", "regression"),
+        (fhml101_eval.ROOT, "results", "layout"),
+        (fhml101_eval.ROOT, "results", "final"),
+    ],
+)
+def test_hindi_layout_regression_records(folder, baseline, rerun):
+    before, after = [
+        json.loads((folder / f"{name}.json").read_bytes()) for name in (baseline, rerun)
+    ]
+    assert after["network"]["blocked"] == 0
+    source_key = "source_sha256" if folder == fhml101_eval.ROOT else "pages_sha256"
+    for key in (source_key, "questions_sha256", "model", "bge_revision", "limits"):
+        assert before[key] == after[key]
+    for lang in synthetic.LANGUAGES:
+        rows = [row for row in after["rows"] if row["language"] == lang]
+        assert after["metrics"][lang] == vaani_eval.metrics(rows)
+    for old, new in zip(before["rows"], after["rows"], strict=True):
+        for key in ("case", "language", "gold", "rank", "top5"):
+            assert old[key] == new[key]
+        if not new["gold"]:
+            assert new["refusal_ok"] and not new["cited"]
+        if new["citation_ok"]:
+            assert new["verification"] == "passed" and set(new["cited"]) == {new["gold"]}
+        if folder == synthetic.ROOT:
+            assert new["citation_ok"] == old["citation_ok"] and new["language_ok"]
+        if new["case"] == "F09":
+            assert new["language"] == new["routed_style"]
 
 
 def test_fhml101_frozen_questions_and_measured_rows():
