@@ -589,3 +589,48 @@ All 99 top-five lists and ranks matched the previous runs
 Recomputing style, required facts and metric summaries from the new rows
 matched the saved results. The original outputs omit answer strings, so
 they cannot be scored retrospectively for completeness.
+
+## Synthetic held-out evaluation of an observatory guide
+
+Freeze **`43e98c1`** contains the [ten synthetic pages](../evals/synthetic/observatory/pages.json),
+[36 synthetic questions and gold pages](../evals/synthetic/observatory/questions.json)
+and the required-fact rules. The runner generated one bilingual PDF from
+those pages, uploaded it to a temporary library and made one Ask call per
+question. This was a single run with no subsequent tuning. It measures
+one new synthetic domain. It does not establish performance with real users.
+
+[Saved results](../evals/synthetic/observatory/results.json) cover nine
+answerable and three unsupported intents in each style. Recall@5, MRR,
+page citations and required facts use the nine answerable questions.
+Refusal accuracy uses the three unsupported questions. Language and
+latency cover all 12 replies per style.
+
+| Style | Recall@5 | MRR | Citations | Required facts | Correct refusals | Language | Mean / median ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| English | 9/9 (100%) | 0.741 | 9/9 (100%) | 8/9 (88.9%) | 3/3 (100%) | 12/12 (100%) | 5845 / 5731 |
+| Hindi | 9/9 (100%) | 0.648 | 8/9 (88.9%) | 6/9 (66.7%) | 2/3 (66.7%) | 12/12 (100%) | 8422 / 8167 |
+| Hinglish | 9/9 (100%) | 0.889 | 4/9 (44.4%) | 4/9 (44.4%) | 3/3 (100%) | 11/12 (91.7%) | 3785 / 5364 |
+
+All gold pages reached the first five results. Only 21/27 answers had
+correct page citations and 18/27 passed the frozen fact check. Eight of
+nine unsupported questions were refused. Hinglish had 3/4 language passes
+on substantive replies. Fast refusals reduced its mean latency. The network
+audit recorded loopback traffic and zero blocked attempts. The default test
+suite overlapped the start of the run.
+
+### Every flagged synthetic reply
+
+| Question | What happened |
+| --- | --- |
+| N01 Hindi | The verifier accepted south, contradicting the east gate on the cited page. |
+| N01 Hinglish | The router chose Hinglish, but the answer copied the English gate sentence. |
+| N02, N04, N06 Hinglish | Gold ranks 1, 2 and 2 respectively. Grading passed no evidence on to generation. The verifier never ran. |
+| N03 Hindi and Hinglish | Gold ranks 3 and 1. Both failed `unsupported_number`. The source spells out “two”. A digit mismatch is plausible, but rejected drafts were not retained. |
+| N08 Hinglish | Rank 1 with the correct page in evidence. The number check failed despite a printed 7. The trace cannot establish which draft number failed. |
+| N04 English | “Information center” missed the frozen location aliases for सूचना कक्ष. This is a possible grading false negative. |
+| N09 Hindi | The date was recognizable as 18 October. The spelling अक्टोबर missed the frozen अक्टूबर pattern. |
+| N12 Hindi | The guide gives the training day but does not name an instructor. The verifier accepted a weekday in response to a who question. |
+
+The two wording and spelling flags remain in the reported scores.
+Input digests, individual language and fact flags, and per-style metrics
+were checked against the stored rows without rerunning Ask.
