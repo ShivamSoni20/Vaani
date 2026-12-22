@@ -31,8 +31,9 @@ def inputs(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
+    parser.add_argument("--output", type=Path, default=ROOT / "results.json")
     args = parser.parse_args()
-    output = ROOT / "results.json"
+    output = args.output
     if output.exists():
         parser.error("Results already exist")
     spec, raw = inputs(args.pdf)
@@ -69,7 +70,7 @@ def main():
     }
     result = dict(
         synthetic_questions=True,
-        dataset="fhml101-held-out",
+        dataset="fhml101-regression" if output != ROOT / "results.json" else "fhml101-held-out",
         source_sha256=spec["sha256"],
         questions_sha256=synthetic.digest(QUESTIONS),
         model=local_llm.MODEL,
