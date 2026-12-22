@@ -1,0 +1,1191 @@
+{
+  "synthetic": true,
+  "dataset": "observatory-regression",
+  "limitation": "AI-generated samples do not replace evaluation with real users.",
+  "started": "2026-12-23T02:40:47+05:30",
+  "finished": "2026-12-23T02:44:52+05:30",
+  "pages_sha256": "8bc74ea35d0381a21d7eece21c5b68fdc7c428d762f04b8fac06b7e3117f2f5a",
+  "questions_sha256": "b9e06cf10b5cf8143c3fc8d0dc837a387ad01d4a17468e1648e751489f044048",
+  "model": "qwen3:4b",
+  "bge_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "limits": {
+    "min_cosine": 0.5,
+    "max_rewrites": 0,
+    "max_regenerations": 1,
+    "retrieve_seconds": 180,
+    "model_seconds": 240,
+    "run_seconds": 360
+  },
+  "network": {
+    "events": {
+      "socket.connect": 2,
+      "socket.getaddrinfo": 1
+    },
+    "loopback_hosts": {
+      "127.0.0.1": 3
+    },
+    "httpx": {
+      "/api/tags": 1,
+      "/api/chat": 81
+    },
+    "blocked": 0
+  },
+  "metrics": {
+    "English": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        1,
+        3,
+        1,
+        3,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "mrr": 0.7407407407407407,
+      "correct_citations": 9,
+      "answered": 9,
+      "correct_refusals": 3,
+      "mean_ms": 5680.615,
+      "median_ms": 5461.671,
+      "median_retrieval_ms": 153.265,
+      "language_passes": 12,
+      "non_refusals": 9,
+      "non_refusal_language_passes": 9,
+      "completeness_passes": 8,
+      "completeness_total": 9,
+      "completeness_method": "deterministic required-fact presence only"
+    },
+    "Hindi": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        3,
+        1,
+        3,
+        1,
+        3,
+        1,
+        3,
+        1,
+        2
+      ],
+      "mrr": 0.6481481481481481,
+      "correct_citations": 9,
+      "answered": 9,
+      "correct_refusals": 3,
+      "mean_ms": 7502.653,
+      "median_ms": 7340.884,
+      "median_retrieval_ms": 174.866,
+      "language_passes": 12,
+      "non_refusals": 9,
+      "non_refusal_language_passes": 9,
+      "completeness_passes": 9,
+      "completeness_total": 9,
+      "completeness_method": "deterministic required-fact presence only"
+    },
+    "Hinglish": {
+      "n": 12,
+      "answerable": 9,
+      "unanswerable": 3,
+      "hits_at_5": 9,
+      "ranks": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "mrr": 0.8888888888888888,
+      "correct_citations": 9,
+      "answered": 9,
+      "correct_refusals": 3,
+      "mean_ms": 6781.848,
+      "median_ms": 7470.498,
+      "median_retrieval_ms": 166.226,
+      "language_passes": 12,
+      "non_refusals": 9,
+      "non_refusal_language_passes": 9,
+      "completeness_passes": 9,
+      "completeness_total": 9,
+      "completeness_method": "deterministic required-fact presence only"
+    }
+  },
+  "rows": [
+    {
+      "case": "N01",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#4"
+      ],
+      "gold": "synthetic-observatory.pdf#1",
+      "top5": [
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#7"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 167.986,
+      "elapsed_ms": 5391.839,
+      "answer": "Night visitors enter the observatory through the east gate."
+    },
+    {
+      "case": "N01",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#1"
+      ],
+      "gold": "synthetic-observatory.pdf#1",
+      "top5": [
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#8"
+      ],
+      "rank": 3,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 164.498,
+      "elapsed_ms": 7114.714,
+      "answer": "रात में वेधशाला जाने के लिए पूर्व फाटक से अंदर आना चाहिए"
+    },
+    {
+      "case": "N01",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-observatory.pdf#1"
+      ],
+      "gold": "synthetic-observatory.pdf#1",
+      "top5": [
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#9"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#1"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 198.542,
+      "elapsed_ms": 10595.113,
+      "answer": "Observatory ki night visit ke liye east gate use karte hain"
+    },
+    {
+      "case": "N02",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#2"
+      ],
+      "gold": "synthetic-observatory.pdf#2",
+      "top5": [
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#8",
+        "synthetic-observatory.pdf#5"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 154.596,
+      "elapsed_ms": 7825.168,
+      "answer": "तारामंडल का एक शो 22 मिनट चलता है।"
+    },
+    {
+      "case": "N02",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#2"
+      ],
+      "gold": "synthetic-observatory.pdf#2",
+      "top5": [
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 133.634,
+      "elapsed_ms": 7710.366,
+      "answer": "Planetarium ka ek show 22 minat ka hai"
+    },
+    {
+      "case": "N02",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#2"
+      ],
+      "gold": "synthetic-observatory.pdf#2",
+      "top5": [
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#3"
+      ],
+      "rank": 3,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#2"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 127.927,
+      "elapsed_ms": 6825.168,
+      "answer": "One planetarium show lasts 22 minutes."
+    },
+    {
+      "case": "N03",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-observatory.pdf#3"
+      ],
+      "gold": "synthetic-observatory.pdf#3",
+      "top5": [
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 179.662,
+      "elapsed_ms": 8158.835,
+      "answer": "Roof wale telescope par meri baari 2 baar aayegi."
+    },
+    {
+      "case": "N03",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#3"
+      ],
+      "gold": "synthetic-observatory.pdf#3",
+      "top5": [
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#1"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 165.352,
+      "elapsed_ms": 4543.441,
+      "answer": "Each visitor gets two turns at the eyepiece."
+    },
+    {
+      "case": "N03",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#3"
+      ],
+      "gold": "synthetic-observatory.pdf#3",
+      "top5": [
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#10",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#5"
+      ],
+      "rank": 3,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#3"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 159.341,
+      "elapsed_ms": 6539.739,
+      "answer": "मैं छत की दूरबीन से देखने की बारी में 2 बार मिलेगी"
+    },
+    {
+      "case": "N04",
+      "language": "English",
+      "completeness_ok": false,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#4"
+      ],
+      "gold": "synthetic-observatory.pdf#4",
+      "top5": [
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#3"
+      ],
+      "rank": 3,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 165.035,
+      "elapsed_ms": 4216.144,
+      "answer": "You can pick up a sky map at the information center."
+    },
+    {
+      "case": "N04",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#4"
+      ],
+      "gold": "synthetic-observatory.pdf#4",
+      "top5": [
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#7"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 209.676,
+      "elapsed_ms": 5990.799,
+      "answer": "आकाश का नक्शा सूचना कक्ष से लेने के लिए जाएँ।"
+    },
+    {
+      "case": "N04",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-observatory.pdf#4"
+      ],
+      "gold": "synthetic-observatory.pdf#4",
+      "top5": [
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#3"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#4"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 174.236,
+      "elapsed_ms": 7263.514,
+      "answer": "Aakash ka naksha lene ke lie suchna kaksh jaen."
+    },
+    {
+      "case": "N05",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#5"
+      ],
+      "gold": "synthetic-observatory.pdf#5",
+      "top5": [
+        "synthetic-observatory.pdf#10",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#8"
+      ],
+      "rank": 3,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 177.627,
+      "elapsed_ms": 6110.129,
+      "answer": "वही टिकट 12 दिन तक चलेगा"
+    },
+    {
+      "case": "N05",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-observatory.pdf#5"
+      ],
+      "gold": "synthetic-observatory.pdf#5",
+      "top5": [
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 273.781,
+      "elapsed_ms": 9775.062,
+      "answer": "Clouds ki wajah se session cancel ho gaya, ticket 12 din valid rahega."
+    },
+    {
+      "case": "N05",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#5"
+      ],
+      "gold": "synthetic-observatory.pdf#5",
+      "top5": [
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#2"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#5"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 185.819,
+      "elapsed_ms": 5531.503,
+      "answer": "The ticket can be reused for 12 days after the cancelled session if clouds prevent observation."
+    },
+    {
+      "case": "N06",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-observatory.pdf#6"
+      ],
+      "gold": "synthetic-observatory.pdf#6",
+      "top5": [
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#3"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#6"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 156.047,
+      "elapsed_ms": 5356.389,
+      "answer": "Vedhshala mein nae svayansevkon ka prashikshan har budhvar hota hai."
+    },
+    {
+      "case": "N06",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#1"
+      ],
+      "gold": "synthetic-observatory.pdf#6",
+      "top5": [
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#5"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#6"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 151.571,
+      "elapsed_ms": 4323.642,
+      "answer": "New volunteers train at the observatory on Wednesdays."
+    },
+    {
+      "case": "N06",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#6"
+      ],
+      "gold": "synthetic-observatory.pdf#6",
+      "top5": [
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#10",
+        "synthetic-observatory.pdf#9"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#6"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 174.414,
+      "elapsed_ms": 6342.903,
+      "answer": "वेधशाला में नए स्वयंसेवकों का प्रशिक्षण हर बुधवार होता है।"
+    },
+    {
+      "case": "N07",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#4"
+      ],
+      "gold": "synthetic-observatory.pdf#7",
+      "top5": [
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#7"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 154.959,
+      "elapsed_ms": 5346.27,
+      "answer": "During the night sky session, set your camera display to red."
+    },
+    {
+      "case": "N07",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#7"
+      ],
+      "gold": "synthetic-observatory.pdf#7",
+      "top5": [
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#10",
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#6"
+      ],
+      "rank": 3,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#7"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 175.319,
+      "elapsed_ms": 7567.054,
+      "answer": "रात में आकाश देखते समय कैमरे की स्क्रीन को लाल रंग में रखना है"
+    },
+    {
+      "case": "N07",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#7"
+      ],
+      "gold": "synthetic-observatory.pdf#7",
+      "top5": [
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#9"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#7"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 158.215,
+      "elapsed_ms": 5306.529,
+      "answer": "Night sky session mein camera display ko red rakhna chahiye"
+    },
+    {
+      "case": "N08",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#8"
+      ],
+      "gold": "synthetic-observatory.pdf#8",
+      "top5": [
+        "synthetic-observatory.pdf#8",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#8"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 180.537,
+      "elapsed_ms": 9716.921,
+      "answer": "उल्का गिनने के लिए एक दल में अधिकतम 7 लोग हो सकते हैं।"
+    },
+    {
+      "case": "N08",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#8"
+      ],
+      "gold": "synthetic-observatory.pdf#8",
+      "top5": [
+        "synthetic-observatory.pdf#8",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#7"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#8"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 149.978,
+      "elapsed_ms": 8221.276,
+      "answer": "Meteor counting ki ek team mein max 7 log aa sakte hain."
+    },
+    {
+      "case": "N08",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#8"
+      ],
+      "gold": "synthetic-observatory.pdf#8",
+      "top5": [
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#8",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#9"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#8"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 147.313,
+      "elapsed_ms": 7851.773,
+      "answer": "At most 7 people can join one meteor counting team."
+    },
+    {
+      "case": "N09",
+      "language": "Hinglish",
+      "completeness_ok": true,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#9"
+      ],
+      "gold": "synthetic-observatory.pdf#9",
+      "top5": [
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#4"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#9"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 217.923,
+      "elapsed_ms": 6021.696,
+      "answer": "Exhibition ke liye moon sketch jama karne ki last date 18 October hai"
+    },
+    {
+      "case": "N09",
+      "language": "English",
+      "completeness_ok": true,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#9"
+      ],
+      "gold": "synthetic-observatory.pdf#9",
+      "top5": [
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#3"
+      ],
+      "rank": 1,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#9"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 183.758,
+      "elapsed_ms": 5863.829,
+      "answer": "The deadline to submit a sketch of the moon for the exhibition is 18 October."
+    },
+    {
+      "case": "N09",
+      "language": "Hindi",
+      "completeness_ok": true,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "passed",
+      "regenerations": 0,
+      "evidence": [
+        "synthetic-observatory.pdf#9"
+      ],
+      "gold": "synthetic-observatory.pdf#9",
+      "top5": [
+        "synthetic-observatory.pdf#10",
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#5"
+      ],
+      "rank": 2,
+      "refused": false,
+      "cited": [
+        "synthetic-observatory.pdf#9"
+      ],
+      "citation_ok": true,
+      "refusal_ok": false,
+      "retrieval_ms": 174.031,
+      "elapsed_ms": 8316.425,
+      "answer": "प्रदर्शनी के लिए चाँद का चित्र जमा करने की आखिरी तारीख 18 अक्टूबर है।"
+    },
+    {
+      "case": "N10",
+      "language": "English",
+      "completeness_ok": null,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#3"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 130.696,
+      "elapsed_ms": 440.098,
+      "answer": "I couldn't find that in your documents."
+    },
+    {
+      "case": "N10",
+      "language": "Hindi",
+      "completeness_ok": null,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-observatory.pdf#2"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#8"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 100.376,
+      "elapsed_ms": 15062.72,
+      "answer": "आपके दस्तावेज़ों में यह जानकारी नहीं मिली।"
+    },
+    {
+      "case": "N10",
+      "language": "Hinglish",
+      "completeness_ok": null,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-observatory.pdf#2"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-observatory.pdf#5",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#3"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 158.189,
+      "elapsed_ms": 7677.482,
+      "answer": "Aapke documents mein ye jaankari nahi mili."
+    },
+    {
+      "case": "N11",
+      "language": "Hindi",
+      "completeness_ok": null,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#10",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#6"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 207.837,
+      "elapsed_ms": 223.064,
+      "answer": "आपके दस्तावेज़ों में यह जानकारी नहीं मिली।"
+    },
+    {
+      "case": "N11",
+      "language": "Hinglish",
+      "completeness_ok": null,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-observatory.pdf#3"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#4"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 111.613,
+      "elapsed_ms": 5097.822,
+      "answer": "Aapke documents mein ye jaankari nahi mili."
+    },
+    {
+      "case": "N11",
+      "language": "English",
+      "completeness_ok": null,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-observatory.pdf#3"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#7",
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#5"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 134.082,
+      "elapsed_ms": 9580.307,
+      "answer": "I couldn't find that in your documents."
+    },
+    {
+      "case": "N12",
+      "language": "Hinglish",
+      "completeness_ok": null,
+      "routed_style": "Hinglish",
+      "language_ok": true,
+      "verification": "not_run",
+      "regenerations": 0,
+      "evidence": [],
+      "gold": null,
+      "top5": [
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#4",
+        "synthetic-observatory.pdf#3"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 183.021,
+      "elapsed_ms": 198.091,
+      "answer": "Aapke documents mein ye jaankari nahi mili."
+    },
+    {
+      "case": "N12",
+      "language": "English",
+      "completeness_ok": null,
+      "routed_style": "English",
+      "language_ok": true,
+      "verification": "unsupported",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#6"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-observatory.pdf#1",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#9",
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#5"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 112.773,
+      "elapsed_ms": 8253.363,
+      "answer": "I couldn't find that in your documents."
+    },
+    {
+      "case": "N12",
+      "language": "Hindi",
+      "completeness_ok": null,
+      "routed_style": "Hindi",
+      "language_ok": true,
+      "verification": "off_topic",
+      "regenerations": 1,
+      "evidence": [
+        "synthetic-observatory.pdf#6"
+      ],
+      "gold": null,
+      "top5": [
+        "synthetic-observatory.pdf#6",
+        "synthetic-observatory.pdf#2",
+        "synthetic-observatory.pdf#10",
+        "synthetic-observatory.pdf#3",
+        "synthetic-observatory.pdf#8"
+      ],
+      "rank": null,
+      "refused": true,
+      "cited": [],
+      "citation_ok": false,
+      "refusal_ok": true,
+      "retrieval_ms": 226.899,
+      "elapsed_ms": 9222.2,
+      "answer": "आपके दस्तावेज़ों में यह जानकारी नहीं मिली।"
+    }
+  ]
+}

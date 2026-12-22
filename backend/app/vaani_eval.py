@@ -261,7 +261,9 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--questions", type=Path, default=QUESTIONS)
     group.add_argument("--held-out", action="store_true", help="Frozen synthetic set b020648")
-    group.add_argument("--observatory", action="store_true", help="Synthetic observatory holdout")
+    group.add_argument(
+        "--observatory", action="store_true", help="Synthetic observatory regression"
+    )
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new results path. Existing files are never overwritten.")
@@ -270,7 +272,7 @@ def main():
     dataset = "garden-college-regression" if args.held_out else "library-travel-regression"
     if args.observatory:
         pages_path, questions = synthetic.OBS_PAGES, synthetic.OBS_QUESTIONS
-        dataset = "observatory-held-out"
+        dataset = "observatory-regression"
     cases = load_cases(questions, pages_path=pages_path)
     audit = NetworkAudit()
     sys.addaudithook(audit)

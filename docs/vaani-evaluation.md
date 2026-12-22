@@ -1,13 +1,16 @@
 # Vaani synthetic evaluation
 
-These two small synthetic evaluations cover **typed** questions. Neither
-measures speech recognition, conversation memory or performance on private
-documents. Both use fictional source material and AI-authored questions.
+These four development sets use **typed synthetic questions**. Three use
+fictional documents, and one uses a real Hindi textbook chapter. They do
+not measure speech recognition, conversation memory or performance on a
+private library. The first runs and subsequent regressions are recorded separately.
 
 | Synthetic set | Documents | Answerable + unsupported per language | Role |
 | --- | --- | --- | --- |
 | [Regression](../evals/synthetic/questions.json) | English library and travel PDFs | 6 + 3, 27 queries total | Used to develop the fixes. |
 | [Originally held out](../evals/synthetic/held-out/questions.json) | English garden rules and Hindi college notice | 9 + 3, 36 queries total | Unseen at the first evaluation. Used for the subsequent cross-language fixes. |
+| [Hindi chapter](../evals/fhml101/questions.json) | Real Hindi textbook PDF | 9 + 3, 36 queries total | Used for layout and author verification fixes. |
+| [Observatory](../evals/synthetic/observatory/questions.json) | Fictional bilingual visitor guide | 9 + 3, 36 queries total | Frozen before its first run. Now used for development. |
 
 ## Synthetic regression set · 27 questions
 
@@ -634,3 +637,34 @@ suite overlapped the start of the run.
 The two wording and spelling flags remain in the reported scores.
 Input digests, individual language and fact flags, and per-style metrics
 were checked against the stored rows without rerunning Ask.
+
+## Observatory investigation and synthetic regression
+
+The [first measurement](../evals/synthetic/observatory/results.json) remains
+the only unseen observatory result. A local replay exposed the drafts and
+sentence selections below. The original trace saved verdicts, so replay
+details describe reproduced failure modes. The fixes in `5aa65e6` leave
+retrieval, the questions, gold pages, scoring rules and retry budget intact.
+
+| Case and style | First failure | Change and observed recovery |
+| --- | --- | --- |
+| N02 Hinglish | Page 2 ranked first. Its Hindi passage missed the evidence cutoff. | Request a sentence ID or abstention from the best dense Hindi passage. Verify the draft against the full evidence. The answer now includes 22 minat. |
+| N03 Hindi | Page 3 ranked third. The number check rejected 2 against “two turns”. | Recognize standalone English count words for quantity questions. The answer gives 2 turns. |
+| N03 Hinglish | Page 3 ranked first. Sentence focus kept the shared telescope but dropped the turn count. The replay supplied 1. | Keep the passage when the focused sentence omits the count. Limit a single-source quantity retry to observed values or abstention. The answer gives 2 turns. |
+| N04 Hinglish | Page 4 ranked second. No evidence reached generation. A replay also showed an unrelated example copied from the style prompt. | Select short Hindi evidence and render the selected sentence in Roman script on retry. The answer includes “suchna kaksh”. |
+| N06 Hinglish | Page 6 ranked second. No evidence reached generation. The replay later echoed the question. | Retry from the selected sentence without repeating the question to the renderer. The answer gives “har budhvar”. |
+| N08 Hinglish | Page 8 ranked first. Focus kept the register instruction. The replay supplied 5 instead of the team limit. | Restore the passage and check the number on the actual support sentence. The answer gives 7 people. |
+| N01 Hindi and Hinglish | The judge accepted south on page 1. The Hinglish answer copied a complete English sentence without a modal verb. | Check compass directions within each support candidate and retry copied English prose. Hindi now says “पूर्व फाटक” and Hinglish says “east gate use karte hain”. |
+| N12 Hindi | A weekday passed verification as an instructor. | Reject agentless timetable evidence for a person question. All three styles refuse. |
+
+The [intermediate run](../evals/synthetic/observatory/regression.json)
+also wrongly attributed the training to the venue in Hinglish. That led to
+checking the source sentence as well as the claim. The
+[next run](../evals/synthetic/observatory/release.json) recovered all six
+false refusals. Its model process started before a final narrowing of the
+Hindi passive-voice guard and a length check on Roman-script retries.
+
+The checker still rejects “information center” for सूचना कक्ष in N04
+English. A room, counter or desk is more specific. No alias was added.
+N09 Hindi used अक्टूबर in this run, matching the frozen spelling. That
+variation does not establish a general fix for Hindi date spelling.
