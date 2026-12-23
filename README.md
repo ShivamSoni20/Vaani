@@ -42,6 +42,20 @@ claims. SQLite stores conversations. After setup, runtime works offline.
 
 ## One-time setup on Windows
 
+Run [Setup-Vaani.ps1](Setup-Vaani.ps1) in a dedicated PowerShell window
+from the checkout root with `.\Setup-Vaani.ps1`. By default it checks
+tools, local Ollama and model assets without downloading anything. It also
+recognizes Python and uv inside the backend environment. The commands below
+assume uv is on PATH.
+
+After installing the tools manually, use `.\Setup-Vaani.ps1 -Download`
+only if you want prompts for missing assets. Review each source and size
+before typing YES. Run the local Ollama server with the model directory
+shown below before pulling Qwen. The tag can change and the script checks
+the digest after pulling. Install the Ollama executable manually if needed.
+The optional speech installer lists individual pinned files during setup.
+Clean-machine installation remains unproven.
+
 Setup is manual. The installer and two core models total about 6.87 GB, or 7.15 GB with voice, before package downloads.
 
 The configured laptop uses 16 GB RAM and a 4 GB RTX 2050. Use Python 3.12
