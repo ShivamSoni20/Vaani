@@ -1,5 +1,7 @@
 # Vaani
 
+[![Vaani checks](https://github.com/ShivamSoni20/Vaani/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ShivamSoni20/Vaani/actions/workflows/ci.yml?query=branch%3Amain)
+
 Talk to your documents. In your language. On your device.
 
 **Ongoing project · local beta · not shipped.** Hindi voice input is experimental.
