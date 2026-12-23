@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "triquery-backend"
+name = "vaani-backend"
 version = "0.1.0"
-description = "Local retrieval and evaluation backend for the TriQuery multilingual study"
+description = "Vaani local multilingual document assistant and evaluation tools"
 requires-python = ">=3.12,<3.14"
 dependencies = [
   "pymupdf>=1.26",

@@ -1,15 +1,18 @@
-# TriQuery frontend
+# Vaani web interface
 
-Static React single-page application built with Vite, TypeScript, Tailwind CSS, and TanStack Router. Fonts are bundled locally with Fontsource.
+The active entry point is [src/main.tsx](src/main.tsx). Upload a PDF, TXT
+or Markdown file, select a document, ask a question and open the citation.
+Saved sessions and optional speech use the real FastAPI service. Review
+experimental Hindi transcripts before sending.
 
-## Commands
+Start the backend using the [Windows guide](../README.md). From this directory
+run `pnpm.cmd install --frozen-lockfile` then `pnpm.cmd dev`. The development
+server proxies /api to 127.0.0.1 on port 8000. It needs the local models for
+document processing. The production build goes to dist and FastAPI serves it.
 
 ```powershell
-pnpm install
-pnpm dev
-pnpm build
-pnpm test
+pnpm.cmd lint
+pnpm.cmd exec tsc --noEmit
+pnpm.cmd test
+pnpm.cmd build
 ```
-
-The Vite development server proxies `/api` to the local FastAPI server at `http://127.0.0.1:8000`. Production files are generated in `frontend/dist`; FastAPI serves that directory at `/` and provides SPA fallback for app routes. Ask and System use the real local API. Compare, Lab, Evals, Failures, and Dataset remain labelled sample-data screens.
-
